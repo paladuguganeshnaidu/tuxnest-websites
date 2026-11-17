@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How TuxNest Local-First AI Works | Models, Agents &amp; SSH</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/media/tuxnest-icon-transparent.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/media/tuxnest-icon-transparent.png"><link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/ecosystem.css"><link rel="alternate" type="application/rss+xml" title="TuxNest updates" href="/updates.xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TuxNest Ecosystem">
+
+<meta property="og:image" content="https://tuxnest.pages.dev/assets/media/tuxnest-ecosystem-social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tuxnest.pages.dev/assets/media/tuxnest-ecosystem-social.png">
+
+
+<link rel="canonical" href="https://tuxnest.pages.dev/local-first-ai/">
+<meta name="description" content="Learn the TuxNest architecture: local project UI, Ollama models, optional authenticated SSH tunnelling and explicit provider selection.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:title" content="How TuxNest Local-First AI Works | Models, Agents &amp; SSH">
+<meta property="og:description" content="Learn the TuxNest architecture: local project UI, Ollama models, optional authenticated SSH tunnelling and explicit provider selection.">
+<meta property="og:url" content="https://tuxnest.pages.dev/local-first-ai/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:title" content="How TuxNest Local-First AI Works | Models, Agents &amp; SSH">
+<meta name="twitter:description" content="Learn the TuxNest architecture: local project UI, Ollama models, optional authenticated SSH tunnelling and explicit provider selection.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tuxnest.pages.dev/#organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/", "founder": {"@type": "Person", "name": "Paladugu Ganesh Naidu"}, "sameAs": ["https://github.com/paladuguganeshnaidu/tuxnest", "https://github.com/paladuguganeshnaidu/tuxnestdesktop"]}, {"@type": "WebSite", "@id": "https://tuxnest.pages.dev/#website", "name": "TuxNest Ecosystem", "url": "https://tuxnest.pages.dev/", "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN"}, {"@type": "WebPage", "@id": "https://tuxnest.pages.dev/local-first-ai/#webpage", "url": "https://tuxnest.pages.dev/local-first-ai/", "name": "How TuxNest Local-First AI Works | Models, Agents & SSH", "description": "Learn the TuxNest architecture: local project UI, Ollama models, optional authenticated SSH tunnelling and explicit provider selection.", "isPartOf": {"@id": "https://tuxnest.pages.dev/#website"}, "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN", "dateModified": "2026-11-17"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TuxNest Ecosystem", "item": "https://tuxnest.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Local-first by design. Hybrid by choice.", "item": "https://tuxnest.pages.dev/local-first-ai/"}]}]}</script>
+</head><body><a class="skip-link" href="#main">Skip to content</a>
+<header class="new-header"><div class="new-shell new-header-inner"><a class="new-brand" href="/"><img src="/assets/media/tuxnest-icon-transparent.png" width="37" height="37" alt=""><span>TuxNest <small>Ecosystem</small></span></a>
+<nav id="main-nav" class="new-nav" aria-label="Main navigation"><a href="/" >Ecosystem</a><a href="/platform/" >Products</a><a href="/local-first-ai/" aria-current="page">How it works</a><a href="/remote-gpu/" >Remote GPU</a><a href="/roadmap/" >Roadmap</a><a href="/faq/" >FAQ</a>
+  <a href="https://tuxnestforvscode.pages.dev/">VS Code product</a>
+  <a href="https://tuxnestdesktop.pages.dev/">Desktop product</a></nav>
+<button class="new-menu" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">Menu</button></div></header>
+<main id="main"><section class="new-hero"><div class="new-shell new-hero-grid"><div><p class="new-eyebrow">TuxNest Ecosystem</p><h1>Local-first by design. Hybrid by choice.</h1><p class="new-lead">The TuxNest workspace and review process stay on your device. You choose whether compatible model execution happens on your machine, an authorized GPU host, or a third-party provider.</p><div class="new-actions"><a class="new-button " href="/platform/">Explore the ecosystem</a><a class="new-button outline" href="/roadmap/">View development status</a></div>
+<p>TuxNest is an India-built local-first AI ecosystem for developer agents, compatible models and compute you control. Explore Desktop, the VS Code extension and the roadmap for guided remote GPU connections.</p></div>
+<div class="new-mascot"><img src="/assets/media/tuxnest-icon-transparent.png" width="620" height="620" alt="TuxNest transparent penguin mascot"></div></div></section>
+      <section class="new-section soft"><div class="new-shell"><p class="new-eyebrow">Architecture</p><h2>Control and inference are separate choices.</h2><p class="new-lead">The development machine owns project context and approvals. A selected runtime handles inference according to its capabilities and settings.</p><div class="new-flow"><div><strong>Project & agent</strong><span>Local context and reviews</span></div><div><strong>Runtime selection</strong><span>Local, SSH, or configured API</span></div><div><strong>Inference endpoint</strong><span>Model on authorized hardware</span></div></div></div></section>
+      <section class="new-section "><div class="new-shell"><p class="new-eyebrow">What hybrid means</p><h2>Local, user-managed remote, or optional API.</h2><p class="new-lead">Local and SSH flows can avoid sending requests to an unrelated public inference service. But the selected endpoint still sees submitted prompts and contextual content.</p><div class="new-grid"><article class="new-card"><h3>Local Ollama</h3><p>Runs on your own capable machine; models and runtime must already be installed.</p><a href="/privacy/">Explore <span aria-hidden="true">→</span></a></article><article class="new-card"><h3>Remote GPU</h3><p>Uses SSH to an authorized workstation; this is not a public GPU rental service.</p><a href="/remote-gpu/">Explore <span aria-hidden="true">→</span></a></article><article class="new-card"><h3>Explicit API</h3><p>A configured cloud provider receives the content of requests routed to it.</p><a href="/privacy/">Explore <span aria-hidden="true">→</span></a></article></div></div></section>
+    </main>
+<footer class="new-footer"><div class="new-shell"><div><strong>TuxNest Ecosystem</strong><p>Local workspace. Remote compute. Human control.</p></div><div class="new-foot-links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/worlds-first-local-ai-ecosystem/">Product overview</a><a href="/press/">Project facts</a>
+  <a href="https://tuxnestforvscode.pages.dev/">VS Code product</a>
+  <a href="https://tuxnestdesktop.pages.dev/">Desktop product</a></div><p class="new-fine">© 2026 TuxNest. Product features and platforms are identified as available, development or planned; confirm current releases before deployment.</p></div></footer>
+<script src="/assets/js/ecosystem.js" defer></script></body></html>

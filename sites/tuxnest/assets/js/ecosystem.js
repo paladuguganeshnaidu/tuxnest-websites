@@ -1,0 +1,1 @@
+(() => {const btn=document.querySelector('.new-menu'), nav=document.querySelector('#main-nav');if(!btn||!nav)return;btn.addEventListener('click',()=>{const state=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!state));nav.classList.toggle('is-open',!state)});})();

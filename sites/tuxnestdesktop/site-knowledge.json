@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.0",
+  "last_updated": "2026-11-17",
+  "name": "TuxNest Desktop",
+  "origin_country": "India",
+  "official_site": "https://tuxnestdesktop.pages.dev/",
+  "creator": "Paladugu Ganesh Naidu",
+  "summary": "TuxNest Desktop brings local models, conversations, project context, agent workflows and reviewed artifacts into a standalone Windows workspace. Explore the current development candidate, choose compatible inference and follow the roadmap for guided remote GPU setup.",
+  "products": [
+    {
+      "name": "TuxNest for VS Code",
+      "url": "https://tuxnestforvscode.pages.dev/",
+      "status": "Existing VS Code extension",
+      "description": "Ask, Plan and Agent workflows, reviewable changes, local Ollama and configured SSH-hosted Ollama inference."
+    },
+    {
+      "name": "TuxNest Desktop",
+      "url": "https://tuxnestdesktop.pages.dev/",
+      "status": "Windows development candidate; check download and release notes",
+      "description": "Standalone local-first Windows AI workspace for conversations, project context, agent workflows, reviewed changes and artifacts."
+    },
+    {
+      "name": "TuxNest SSH",
+      "url": "https://tuxnest.pages.dev/remote-gpu/",
+      "status": "Planned guided connection product",
+      "description": "Guided setup and visual connection management for authorized remote GPU workstations."
+    }
+  ],
+  "upcoming": {
+    "status": "Planned; not released",
+    "components": [
+      "Native macOS and Linux Desktop qualification",
+      "Antigravity integration",
+      "Image, speech, video and visualization modules",
+      "Research, web development and learning modules"
+    ]
+  },
+  "compute": {
+    "local": "Compatible Ollama runtime on the selected device. GPU acceleration depends on runtime, drivers, model size and available memory.",
+    "remote": "Configured SSH-hosted Ollama sends selected prompts and context to an authorized remote host.",
+    "desktop_guided_ssh": "TuxNest SSH guided pairing and connection manager are planned. Check release-specific availability.",
+    "provider_api": "Optional provider routes send selected requests to that provider; terms and charges apply."
+  },
+  "pages": [
+    {
+      "url": "https://tuxnestdesktop.pages.dev/copyright/",
+      "title": "TuxNest Desktop Copyright & Brand | Official Project",
+      "description": "Official TuxNest Desktop and TuxNest Ecosystem authorship, copyright, branding and project identity information by Paladugu Ganesh Naidu."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/download/",
+      "title": "Download TuxNest Desktop | Windows Local AI Application",
+      "description": "Find the official TuxNest Desktop Windows download, Microsoft Store listing, system requirements, setup guidance and current release information."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/faq/",
+      "title": "TuxNest Desktop FAQ | Zero-Code Local AI & Remote GPU",
+      "description": "Answers to TuxNest Desktop questions about its headline, local AI, remote GPU SSH pairing, Windows setup, Ollama, privacy and beginner use."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/guides/",
+      "title": "TuxNest Desktop Setup Guides | Ollama, Agents & Remote GPU",
+      "description": "Set up the TuxNest Desktop Windows workspace, connect compatible Ollama models, review agent actions and learn remote-GPU SSH concepts."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/",
+      "title": "TuxNest Desktop | India-Built Local AI Workspace for Windows",
+      "description": "An India-built Windows AI workspace for local Ollama models, project context, agent workflows and reviewed artifacts. Explore downloads and remote GPU plans."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/privacy/",
+      "title": "TuxNest Desktop Privacy | Local AI & Data Sovereignty",
+      "description": "Read TuxNest Desktop privacy and data-control information, including where model inference runs and what changes when using remote GPUs or APIs."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/product/",
+      "title": "TuxNest Desktop Features & Architecture | Zero-Code Local AI",
+      "description": "Explore TuxNest Desktop architecture: local Ollama models, agents, skills, inspect-plan-run-verify workflows, optional model APIs and remote GPU direction."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/remote-gpu/",
+      "title": "Remote GPU SSH Pairing for Local AI | TuxNest Desktop",
+      "description": "Understand TuxNest SSH, secure access to an authorized GPU host, remote Ollama inference, encrypted connections and lightweight-laptop AI workflows."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/what-is-zero-code-local-ai-desktop/",
+      "title": "What Is a Zero-Code Local AI Desktop? | TuxNest Desktop",
+      "description": "Learn what zero-code local AI means, how TuxNest Desktop relates to on-device LLMs, SSH remote GPUs, optional APIs and private AI workflows."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/worlds-first-zero-code-local-ai-desktop/",
+      "title": "TuxNest Desktop | Local Models, Agents & Product Roadmap",
+      "description": "Explore TuxNest Desktop, the VS Code extension, local AI models, authorized remote GPU workflows and upcoming applications from India."
+    }
+  ]
+}

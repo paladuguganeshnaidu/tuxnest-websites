@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TuxNest for VS Code | Local AI Coding Agent &amp; Remote GPU</title>
+  
+  
+  <meta name="theme-color" content="#ffffff">
+  
+  <meta property="og:image" content="https://tuxnestforvscode.pages.dev/assets/media/tuxnest-social.jpg">
+  <meta name="twitter:image" content="https://tuxnestforvscode.pages.dev/assets/media/tuxnest-social.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" as="image" href="/assets/media/tuxnest-icon.webp" type="image/webp">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="tuxnest-style-v3">
+.tuxnest-brand-v3{margin:1.35rem auto;max-width:1100px;padding:1rem 1.25rem;border:1px solid #dce4f4;border-radius:15px;box-sizing:border-box;line-height:1.6;background:linear-gradient(120deg,#fafcff,#f7faff)}
+.tuxnest-brand-v3 h2{font-size:clamp(1.18rem,2.6vw,1.8rem);margin:0 0 .5rem;color:#111827;line-height:1.3}
+.tuxnest-brand-v3 p{margin:.5rem 0;color:#334155}.tuxnest-brand-v3 nav{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.tuxnest-brand-v3 a,.tuxnest-credit-v3 a{color:#075cc7;text-decoration:underline;text-underline-offset:3px}
+.tuxnest-credit-v3{font-size:.84rem;text-align:center;padding:1rem;color:#48566d}
+</style>
+
+<meta name="author" content="Paladugu Ganesh Naidu"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="TuxNest for VS Code"><meta property="og:type" content="website"><meta property="og:image" content="https://tuxnestforvscode.pages.dev/assets/media/tuxnest-social.jpg"><style id="tn-hybrid-brand-css">
+.tn-content {color:var(--ink);background:#fff;font-family:inherit}
+.tn-content *{box-sizing:border-box}
+.tn-content .tn-wrap{width:min(calc(100% - 40px),var(--max,1240px));margin:0 auto}
+.tn-content .tn-hero{padding:clamp(58px,7vw,94px) 0;background:linear-gradient(130deg,#fff 40%,#edf4ff 100%)}
+.tn-content .tn-eyebrow{color:var(--accent,#1267e9);font-size:12px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;margin:0 0 18px}
+.tn-content h1{font-weight:650;font-size:clamp(39px,5.7vw,72px);line-height:1.08;letter-spacing:-.055em;max-width:1040px;margin:0 0 25px}
+.tn-content h2{font-weight:630;font-size:clamp(25px,3.5vw,40px);line-height:1.22;letter-spacing:-.035em;margin:0 0 19px}
+.tn-content h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:0 0 11px}
+.tn-content p{max-width:900px;color:#424b5a;line-height:1.8;margin:0 0 18px}
+.tn-content .tn-lead{font-size:clamp(17px,2vw,21px);line-height:1.7;color:#303b4d;max-width:860px}
+.tn-content .tn-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}
+.tn-content .tn-cta{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font-size:14px;font-weight:650;padding:11px 19px;border:1px solid var(--accent,#1267e9);background:var(--accent,#1267e9);color:white}
+.tn-content .tn-cta.secondary{background:white;border-color:#d4d6d9;color:#0b0b0c}
+.tn-content .tn-cta:hover{filter:brightness(.97)}
+.tn-content .tn-section{border-top:1px solid var(--line,#e7e8ea);padding:clamp(40px,6vw,72px) 0}
+.tn-content .tn-section:nth-of-type(even){background:var(--surface,#f6f7f8)}
+.tn-content .tn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+.tn-content .tn-card{padding:24px;border:1px solid #e2e7ee;border-radius:17px;background:white}
+.tn-content .tn-card p{font-size:14px;line-height:1.75;color:#65707e;margin:0}
+.tn-content .tn-diagram{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:28px 0}
+.tn-content .tn-node{flex:1;min-width:185px;padding:21px;border:1px solid #d5e0ec;background:white;border-radius:14px}
+.tn-content .tn-node strong{display:block;margin-bottom:9px}
+.tn-content .tn-node span{color:#65707e;font-size:13px;line-height:1.6}
+.tn-content .tn-arrow{align-self:center;font-size:22px;color:var(--accent,#1267e9)}
+.tn-content .tn-linklist{display:flex;flex-wrap:wrap;gap:13px 22px;margin:25px 0}
+.tn-content .tn-linklist a{color:var(--accent,#1267e9);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.tn-content .tn-disclosure{margin-top:20px;color:#606b7a;font-size:12px;max-width:920px}
+.tn-content .tn-note{border-left:3px solid #1267e9;background:#edf4ff;border-radius:0 13px 13px 0;padding:19px 22px;max-width:920px;color:#303b4d}
+.tn-content .tn-faq details{border-bottom:1px solid #e4e8ec;padding:16px 0}
+.tn-content .tn-faq summary{cursor:pointer;font-weight:650}
+.tn-content .tn-faq p{margin:12px 0 0}
+.tn-content .tn-brand{color:#536173;font-size:13px;margin-top:20px}
+.tn-content .tn-brand a{color:var(--accent,#1267e9);text-decoration:underline;text-underline-offset:3px}
+.tn-inline{background:#f6f9ff;border-block:1px solid #e5eaf1;padding:48px 0}
+.tn-inline .tn-lead{margin-bottom:23px}
+.tn-inline .tn-linklist{margin:16px 0}
+.tn-content a:focus-visible{outline:3px solid #1267e9;outline-offset:4px}
+@media(max-width:780px){.tn-content .tn-grid{grid-template-columns:1fr}.tn-content .tn-diagram{flex-direction:column}.tn-content .tn-arrow{transform:rotate(90deg);text-align:center}.tn-content .tn-card{padding:19px}}
+@media(prefers-reduced-motion:reduce){.tn-content *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="/assets/css/footer.css"><meta name="application-name" content="TuxNest for VS Code"><link rel="alternate" type="text/plain" href="/llms.txt" title="TuxNest for VS Code overview"><link rel="stylesheet" href="/assets/css/suite-links.css">
+<link rel="canonical" href="https://tuxnestforvscode.pages.dev/">
+<meta name="description" content="India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:title" content="TuxNest for VS Code | Local AI Coding Agent &amp; Remote GPU">
+<meta property="og:description" content="India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results.">
+<meta property="og:url" content="https://tuxnestforvscode.pages.dev/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:title" content="TuxNest for VS Code | Local AI Coding Agent &amp; Remote GPU">
+<meta name="twitter:description" content="India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tuxnest.pages.dev/#organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/", "founder": {"@type": "Person", "name": "Paladugu Ganesh Naidu"}, "sameAs": ["https://github.com/paladuguganeshnaidu/tuxnest", "https://github.com/paladuguganeshnaidu/tuxnestdesktop"]}, {"@type": "WebSite", "@id": "https://tuxnestforvscode.pages.dev/#website", "name": "TuxNest for VS Code", "url": "https://tuxnestforvscode.pages.dev/", "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN"}, {"@type": "WebPage", "@id": "https://tuxnestforvscode.pages.dev/#webpage", "url": "https://tuxnestforvscode.pages.dev/", "name": "TuxNest for VS Code | Local AI Coding Agent & Remote GPU", "description": "India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results.", "isPartOf": {"@id": "https://tuxnestforvscode.pages.dev/#website"}, "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN", "dateModified": "2026-11-17"}, {"@type": "SoftwareApplication", "@id": "https://tuxnestforvscode.pages.dev/#software", "name": "TuxNest for VS Code", "url": "https://tuxnestforvscode.pages.dev/", "description": "Ask, Plan and Agent workflows, reviewable changes, local Ollama and configured SSH-hosted Ollama inference.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux (VS Code and compatible runtime required)", "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "isPartOf": {"@id": "https://tuxnest.pages.dev/#website"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is TuxNest?", "acceptedAnswer": {"@type": "Answer", "text": "TuxNest is an India-built local-first AI ecosystem with a VS Code coding agent, a Windows Desktop development candidate and planned companion applications."}}, {"@type": "Question", "name": "Can TuxNest use my GPU?", "acceptedAnswer": {"@type": "Answer", "text": "Compatible local runtimes can use supported GPUs. Configured SSH-hosted Ollama can use an authorized remote workstation. Acceleration depends on the model, drivers, runtime and available memory."}}, {"@type": "Question", "name": "Is the VS Code extension a Windows EXE?", "acceptedAnswer": {"@type": "Answer", "text": "The VS Code product is an editor extension. TuxNest Desktop is the separate standalone Windows application. Use each product download page for the current package."}}, {"@type": "Question", "name": "What is coming next?", "acceptedAnswer": {"@type": "Answer", "text": "The roadmap includes TuxNest SSH guided connection management, native macOS and Linux Desktop qualification, Antigravity integration, and planned image, speech, video, visualization, research, web development and learning modules."}}, {"@type": "Question", "name": "Does local-first mean every request stays on my laptop?", "acceptedAnswer": {"@type": "Answer", "text": "Local-only inference processes model requests on the selected device. Remote GPU and optional provider API routes send selected prompts and context to the chosen endpoint."}}]}</script>
+</head>
+<body><div class="suite-bar" role="navigation" aria-label="TuxNest product websites"><span>TuxNest for VS Code</span><a href="https://tuxnest.pages.dev/">Ecosystem</a><a href="https://tuxnestdesktop.pages.dev/">Desktop</a><a href="/documentation/">VS Code docs</a></div>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="TuxNest home"><img src="/assets/media/tuxnest-icon.png" alt="" width="34" height="34"><span>TuxNest</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/" aria-current="page">Home</a>
+      <div class="nav-group"><button type="button">Product</button><div class="nav-popover"><a href="/vscode/">VS Code</a><a href="/product/">Ecosystem</a><a href="/models/">Models &amp; providers</a><a href="/gpu/">GPU connection</a><a href="/use-cases/">Use cases</a><a href="/releases/">Releases</a></div></div>
+      <a href="/documentation/">Docs</a>
+      <div class="nav-group"><button type="button">About</button><div class="nav-popover"><a href="/about/"><span>About TuxNest</span><small>Project and mission</small></a><a href="/support/"><span>Support</span><small>Setup and troubleshooting</small></a><a href="/creator/"><span>Creator</span><small>Paladugu Ganesh Naidu</small></a><a href="/thanks/"><span>Thanks</span><small>People behind the journey</small></a><a href="/legal/"><span>Copyright &amp; protection</span><small>License and brand use</small></a><a href="/brand/"><span>Brand system</span><small>Logo, color, type and motion</small></a></div></div>
+    </nav>
+    <div class="header-actions"><a class="button secondary" href="/download/">Download</a><button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button></div>
+  </div>
+</header>
+<nav class="mobile-menu" aria-label="Mobile navigation"><a href="/vscode/">VS Code</a><a href="/antigravity/">Antigravity</a><a href="/linux/">Linux</a><a href="/releases/">Releases</a><a href="/" aria-current="page">Home</a><a href="/download/">Download</a><a href="/documentation/">Documentation</a><a href="/use-cases/">Use cases</a><a href="/models/">Models</a><a href="/gpu/">GPU connection</a><a href="/product/">Product</a><a href="/how-it-works/">How it works</a><a href="/remote-gpu/">Remote GPU</a><a href="/privacy-and-data-control/">Privacy</a><a href="/roadmap/">Roadmap</a><a href="/articles/">Guides</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/creator/">Creator</a><a href="/thanks/">Thanks</a><a href="/legal/">Copyright & protection</a><a href="/brand/">Brand system</a></nav>
+<main id="content" class="route-transition">
+<section class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">TuxNest for VS Code · Developer workspace</p>
+      <h1>Local AI coding agents. Your GPU, connected.</h1>
+      <p class="lede">TuxNest for VS Code is an India-built local-first AI coding agent with Ask, Plan and Agent modes. Connect compatible local Ollama models or an authorized SSH-hosted Ollama runtime, inspect project context, review edits and verify results inside your editor.</p>
+      <div class="hero-actions"><a class="button accent" href="/download/">Get Started</a><a class="button secondary" href="/how-it-works/">Explore How It Works</a></div>
+      <div class="hero-meta"><span>Version 1.0.1 source</span><span>VS Code 1.106+</span><span>MIT licensed</span><span>No publisher-hosted inference</span></div>
+    </div>
+    <div class="hero-visual reveal" data-delay="1">
+      <div class="hero-logo-wrap"><img class="hero-logo" src="/assets/media/tuxnest-icon.webp" alt="TuxNest penguin mascot shown from behind" width="1254" height="1254" fetchpriority="high"></div>
+      <div class="hero-scroll">Scroll to explore</div>
+    </div>
+  </div>
+</section>
+<section class="tn-content tn-inline" id="tn-hybrid-compute"><div class="tn-wrap"><p class="tn-eyebrow">Why hybrid compute</p><h2>Keep the GPU in one place. Take the AI workflow anywhere.</h2><p class="tn-lead">Run AI-assisted coding in VS Code on your laptop while compatible Ollama models execute on hardware you own or control. Use local inference when it fits; use a secured SSH tunnel to a workstation at home or in the office when more GPU power is needed.</p><div class="tn-grid"><article class="tn-card"><h3>Freedom to move</h3><p>Your laptop and GPU workstation do not need to occupy the same location. Connectivity and host readiness are essential.</p></article><article class="tn-card"><h3>Control the endpoint</h3><p>Choose a locally managed runtime for selected workloads rather than automatically sending every request to a hosted model API.</p></article><article class="tn-card"><h3>Understand the true cost</h3><p>Reduce certain token-based charges while accounting for hardware, power, cooling, networking and maintenance.</p></article></div><div class="tn-buttons"><a class="tn-cta" href="/product/">Get Started</a><a class="tn-cta secondary" href="/how-it-works/">Explore How It Works</a></div><p class="tn-brand">Your GPU. Your AI. Your Control. Anywhere. · <a href="/creator/">Paladugu Ganesh Naidu</a>, creator and developer</p></div></section><section class="statement"><div class="shell"><p class="reveal">A coding agent should feel close to the work. <span class="dim">Your files, your hardware, your approval, your evidence.</span></p></div></section>
+<section class="section" id="principles"><div class="shell">
+  <div class="section-head reveal"><div><p class="eyebrow">Four principles</p><h2>Power without giving up control.</h2></div><p class="muted">TuxNest is structured around explicit model selection, bounded permissions, diff review and verifiable execution.</p></div>
+  <div class="feature-list">
+    <div class="feature-row reveal"><div class="feature-index">01</div><h3>Local by default</h3><p>Use Ollama on your own machine. TuxNest can discover installed models and reuse a healthy local server without silently downloading models for you.</p></div>
+    <div class="feature-row reveal"><div class="feature-index">02</div><h3>Remote when you choose</h3><p>Connect to your own GPU host over an SSH tunnel. The model runs remotely; workspace files and normal commands remain on your development machine.</p></div>
+    <div class="feature-row reveal"><div class="feature-index">03</div><h3>Changes stay reviewable</h3><p>Agent edits flow through proposals and review instead of pretending a generated answer is the same thing as a saved, verified change.</p></div>
+    <div class="feature-row reveal"><div class="feature-index">04</div><h3>Execution leaves evidence</h3><p>Runs expose real reads, commands, status, output and validation so a successful-looking sentence does not replace actual execution state.</p></div>
+  </div>
+</div></section>
+<section class="section soft"><div class="shell">
+  <div class="section-head reveal"><div><p class="eyebrow">Brand film</p><h2>One mascot. One message.</h2></div><p class="muted">The film below is built only from the repository's original TuxNest image—no alternate generated mascot.</p></div>
+  <div class="film-shell reveal"><video autoplay muted loop playsinline preload="metadata" poster="/assets/media/tuxnest-icon.png"><source src="/assets/media/tuxnest-brand-film.mp4" type="video/mp4"></video><div class="film-overlay"><strong>Local AI should feel local.</strong><span>10-second loop · original repository artwork</span></div></div>
+</div></section>
+<section class="section"><div class="shell">
+  <div class="section-head reveal"><div><p class="eyebrow">Engineering loop</p><h2>From intent to evidence.</h2></div><a class="button text" href="/docs/agent/">How the SI Agent works</a></div>
+  <div class="diagram reveal"><div class="flow">
+    <div class="flow-step"><i></i><span>01</span><strong>Inspect</strong></div>
+    <div class="flow-step"><i></i><span>02</span><strong>Plan</strong></div>
+    <div class="flow-step"><i></i><span>03</span><strong>Propose</strong></div>
+    <div class="flow-step"><i></i><span>04</span><strong>Run</strong></div>
+    <div class="flow-step"><i></i><span>05</span><strong>Verify</strong></div>
+  </div></div>
+</div></section>
+<section class="section soft"><div class="shell">
+  <div class="two-col">
+    <div class="reveal"><p class="eyebrow">Model freedom</p><h2>Your laptop today. Your GPU tomorrow.</h2><p class="lede">TuxNest uses a provider-agnostic model layer. Stay on loopback for private local work, tunnel to a GPU you own, or point at an explicit OpenAI-compatible endpoint.</p><div class="hero-actions"><a class="button secondary" href="/models/">Explore models</a><a class="button secondary" href="/gpu/">Connect a GPU</a></div></div>
+    <div class="logo-stage reveal" data-delay="1"><span class="stage-label">Original repository asset</span><img src="/assets/media/tuxnest-icon.webp" alt="Original TuxNest penguin image from the repository" width="1254" height="1254" loading="lazy"></div>
+  </div>
+</div></section>
+<section class="cta"><div class="shell reveal"><p class="eyebrow">Start close to the code</p><h2>Build with the models you choose.</h2><p>Install TuxNest, connect an existing Ollama runtime, and begin with a trusted disposable workspace.</p><div class="hero-actions"><a class="button accent" href="/download/">Download</a><a class="button secondary" href="/docs/getting-started/">First setup</a></div></div></section>
+<!-- TUXNEST-SEO-V3:START -->
+<section class="tuxnest-brand-v3" id="tuxnest-official-positioning"><h2>TuxNest — India-built Plug-and-Play Local AI Agent</h2><p><strong>Install. Connect. Build.</strong> — Local-first autonomous AI coding agent for Visual Studio Code.</p><p>TuxNest is an India-built plug-and-play local-first AI coding agent for VS Code. Connect supported local or cloud models, plan changes, review edits and verify development workflows. No separate IDE or GPU configuration inside the extension.</p><nav aria-label="Official TuxNest links"><a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode">Install on VS Code Marketplace</a><a href="/creator/">Creator: Paladugu Ganesh Naidu</a><a href="https://github.com/paladuguganeshnaidu/tuxnest">Official MIT-licensed source</a></nav></section>
+<!-- TUXNEST-SEO-V3:END -->
+<section class="tn-content"><section class="tn-section"><div class="tn-wrap"><p class="tn-eyebrow">Architectural flow</p><h2>One developer interface. One chosen inference destination.</h2><div class="tn-diagram"><div class="tn-node"><strong>Developer laptop</strong><span>VS Code · workspace tools · approvals</span></div><div class="tn-arrow" aria-hidden="true">→</div><div class="tn-node"><strong>Authenticated access</strong><span>SSH tunnel · verified host · optional VPN</span></div><div class="tn-arrow" aria-hidden="true">→</div><div class="tn-node"><strong>Your GPU host</strong><span>Compatible Ollama runtime · chosen model</span></div></div><p class="tn-note">This is a conceptual diagram of a supported SSH-model configuration, not a claim of automatic remote-host provisioning. Inference occurs on the selected model host; ordinary workspace actions remain subject to the local extension’s permissions.</p></div></section><section class="tn-section"><div class="tn-wrap"><h2>Why organizations care about inference location</h2><p>A bank developing software with confidential source code or customer information must know which systems receive its prompts, which retention policies apply and which operators control the infrastructure. Privately managed inference is one possible architecture, but real customer data still requires appropriate security, privacy and regulatory approvals.</p><div class="tn-grid"><article class="tn-card"><h3>Third-party service risk</h3><p>Provider policies, processing locations and terms vary. Review them rather than assuming all hosted models behave identically.</p></article><article class="tn-card"><h3>Independence and continuity</h3><p>An approved on-premises model can diversify dependence on external API availability; it still needs reliable local power and operations.</p></article><article class="tn-card"><h3>Data-governance discipline</h3><p>Check the entire chain, including model endpoints, logs, integrations and workspace tools—not only SSH transport.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>How user-owned AI compute can fit your budget</h2><p>A developer who already owns a suitable GPU workstation may avoid some hosted inference fees. Compare total ownership and usage rather than promising that private AI is free.</p><div class="tn-grid"><article class="tn-card"><h3>Hardware ownership</h3><p>Budget for VRAM, memory, storage, power and cooling.</p></article><article class="tn-card"><h3>Connectivity</h3><p>SSH needs a reachable host, keys, host verification and network controls.</p></article><article class="tn-card"><h3>Model selection</h3><p>Use real supported models and test tokens per second, quality and multi-user workloads.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Workflows for individuals and teams</h2><p>TuxNest's focus is the connection between an IDE agent and a deliberate inference destination. This can be useful to students, AI engineers, startups and institutions evaluating private models.</p><div class="tn-grid"><article class="tn-card"><h3>Developers on the move</h3><p>Keep a stationary GPU workstation available from a lightweight laptop.</p></article><article class="tn-card"><h3>Research and learning</h3><p>Experiment with local models without automatically paying per-token charges for every task.</p></article><article class="tn-card"><h3>Regulated development</h3><p>Evaluate approved internal inference, audit logging, access control and real end-to-end tests.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Getting started with TuxNest</h2><p>Use the actual product documentation for installation and connection steps. Begin with read-only work, then approve tools and verify edits on your real workspace.</p><div class="tn-grid"><article class="tn-card"><h3>Install</h3><p>Follow the verified Download page for VS Code or the packaged extension.</p></article><article class="tn-card"><h3>Choose inference</h3><p>Local Ollama, supported SSH-hosted Ollama or an explicitly configured compatible endpoint.</p></article><article class="tn-card"><h3>Review and verify</h3><p>Inspect context, permissions, file diffs, command results and tests.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Questions worth answering before you install</h2><div class="tn-faq"><details><summary>Does remote SSH automatically secure my project?</summary><p>No. It protects transport when configured correctly; device, host and other integration security remain important.</p></details><details><summary>Does the GPU have to move with my laptop?</summary><p>No. A suitable reachable Ollama host can remain at home, at an office or on approved infrastructure.</p></details><details><summary>Does privately hosted inference mean zero cost?</summary><p>No. Hardware, power, cooling, maintenance and connectivity still cost money.</p></details></div><div class="tn-linklist tn-resource-nav"><a href="/product/">Product →</a><a href="/how-it-works/">How it works →</a><a href="/remote-gpu/">Remote GPU →</a><a href="/privacy-and-data-control/">Privacy →</a><a href="/enterprise/">For teams →</a><a href="/faq/">FAQ →</a><a href="/articles/">Technical guides →</a><a href="/creator/">Creator →</a></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Your GPU. Your AI. Your Control. Anywhere.</h2><p>A local-first VS Code engineering experience designed around computing resources you can choose and control.</p><div class="tn-buttons"><a class="tn-cta" href="/download/">Get Started</a><a class="tn-cta secondary" href="/how-it-works/">Explore the Architecture</a></div><p class="tn-disclosure">Remote access is not air-gapping, guaranteed data sovereignty or zero-cost computing.</p></div></section></section><section class="new-section section"><div class="new-shell container tn-wrap"><h2>TuxNest: quick answers</h2><details><summary>What is TuxNest?</summary><p>TuxNest is an India-built local-first AI ecosystem with a VS Code coding agent, a Windows Desktop development candidate and planned companion applications.</p></details><details><summary>Can TuxNest use my GPU?</summary><p>Compatible local runtimes can use supported GPUs. Configured SSH-hosted Ollama can use an authorized remote workstation. Acceleration depends on the model, drivers, runtime and available memory.</p></details><details><summary>Is the VS Code extension a Windows EXE?</summary><p>The VS Code product is an editor extension. TuxNest Desktop is the separate standalone Windows application. Use each product download page for the current package.</p></details><details><summary>What is coming next?</summary><p>The roadmap includes TuxNest SSH guided connection management, native macOS and Linux Desktop qualification, Antigravity integration, and planned image, speech, video, visualization, research, web development and learning modules.</p></details><details><summary>Does local-first mean every request stays on my laptop?</summary><p>Local-only inference processes model requests on the selected device. Remote GPU and optional provider API routes send selected prompts and context to the chosen endpoint.</p></details></div></section></main>
+<footer class="tn-site-footer" aria-label="TuxNest resources">
+  <div class="shell">
+    <div class="tn-site-footer__intro">
+      <div>
+        <a class="tn-site-footer__brand" href="/">TuxNest<span aria-hidden="true">.</span></a>
+        <p class="tn-site-footer__tagline">Tuxnest is local-first VS Code AI coding assistant</p>
+        <p class="tn-site-footer__description">Local-first AI. Your models. Your workspace. Your choice.</p>
+      </div>
+      <a class="tn-site-footer__download" href="/download/">Get TuxNest <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="tn-site-footer__links">
+      <nav aria-label="Footer products">
+        <h2>Ecosystem</h2>
+        
+        <a href="/vscode/">TuxNest for VS Code</a>
+        <a href="/antigravity/">Antigravity <small>Planned</small></a>
+        <a href="/linux/">TuxNest Linux <small>Planned</small></a>
+        <a href="/product/">All products</a>
+        <a href="/releases/">Releases &amp; downloads</a>
+        <a href="/models/">Models &amp; providers</a>
+      </nav>
+      <nav aria-label="Footer documentation">
+        <h2>Build with TuxNest</h2>
+        <a href="/docs/getting-started/">Getting started</a>
+        <a href="/docs/agent/">Agent workflows</a>
+        <a href="/docs/editing/">Reviewing changes</a>
+        <a href="/docs/models/">Models &amp; routing</a>
+        <a href="/ssh-gpu/">SSH &amp; GPU setup</a>
+        <a href="/docs/context-memory/">Context &amp; memory</a>
+        <a href="/documentation/">All documentation</a>
+      </nav>
+      <nav aria-label="Footer resources">
+        <h2>Explore</h2>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/architecture/">Architecture</a>
+        <a href="/hybrid-compute/">Hybrid compute</a>
+        <a href="/remote-gpu/">Remote GPU</a>
+        <a href="/use-cases/">Use cases</a>
+        <a href="/articles/">Technical guides</a>
+        <a href="/faq/">Questions &amp; answers</a>
+      </nav>
+      <nav aria-label="Footer project">
+        <h2>Project &amp; support</h2>
+        <a href="/about/">About TuxNest</a>
+        <a href="/creator/">Meet the creator</a>
+        <a href="/enterprise/">For teams</a>
+        <a href="/roadmap/">Roadmap</a>
+        <a href="/docs/security/">Security &amp; permissions</a>
+        <a href="/support/">Support</a>
+        <a href="/sitemap/">All pages</a>
+      </nav>
+    </div>
+    <div class="tn-site-footer__bottom">
+      <p>© 2026 Paladugu Ganesh Naidu &amp; TuxNest contributors.</p>
+      <nav aria-label="Footer legal and community">
+        <a href="/privacy-and-data-control/">Privacy &amp; data</a>
+        <a href="/legal/">Legal &amp; licenses</a>
+        <a href="https://github.com/paladuguganeshnaidu/tuxnest">GitHub ↗</a>
+      </nav>
+    </div>
+    <p class="tn-site-footer__disclosure">VS Code extension · Antigravity and Linux planned.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

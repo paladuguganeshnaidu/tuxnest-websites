@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TuxNest Privacy &amp; Data Flow | Local, Remote SSH and APIs</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/media/tuxnest-icon-transparent.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/media/tuxnest-icon-transparent.png"><link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/ecosystem.css"><link rel="alternate" type="application/rss+xml" title="TuxNest updates" href="/updates.xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TuxNest Ecosystem">
+
+<meta property="og:image" content="https://tuxnest.pages.dev/assets/media/tuxnest-ecosystem-social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tuxnest.pages.dev/assets/media/tuxnest-ecosystem-social.png">
+
+
+<link rel="canonical" href="https://tuxnest.pages.dev/privacy/">
+<meta name="description" content="Understand where data goes in TuxNest local inference, authorized remote Ollama/SSH and optional third-party AI provider routes.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:title" content="TuxNest Privacy &amp; Data Flow | Local, Remote SSH and APIs">
+<meta property="og:description" content="Understand where data goes in TuxNest local inference, authorized remote Ollama/SSH and optional third-party AI provider routes.">
+<meta property="og:url" content="https://tuxnest.pages.dev/privacy/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:title" content="TuxNest Privacy &amp; Data Flow | Local, Remote SSH and APIs">
+<meta name="twitter:description" content="Understand where data goes in TuxNest local inference, authorized remote Ollama/SSH and optional third-party AI provider routes.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tuxnest.pages.dev/#organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/", "founder": {"@type": "Person", "name": "Paladugu Ganesh Naidu"}, "sameAs": ["https://github.com/paladuguganeshnaidu/tuxnest", "https://github.com/paladuguganeshnaidu/tuxnestdesktop"]}, {"@type": "WebSite", "@id": "https://tuxnest.pages.dev/#website", "name": "TuxNest Ecosystem", "url": "https://tuxnest.pages.dev/", "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN"}, {"@type": "WebPage", "@id": "https://tuxnest.pages.dev/privacy/#webpage", "url": "https://tuxnest.pages.dev/privacy/", "name": "TuxNest Privacy & Data Flow | Local, Remote SSH and APIs", "description": "Understand where data goes in TuxNest local inference, authorized remote Ollama/SSH and optional third-party AI provider routes.", "isPartOf": {"@id": "https://tuxnest.pages.dev/#website"}, "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN", "dateModified": "2026-11-17"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TuxNest Ecosystem", "item": "https://tuxnest.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Privacy starts with knowing where inference runs.", "item": "https://tuxnest.pages.dev/privacy/"}]}]}</script>
+</head><body><a class="skip-link" href="#main">Skip to content</a>
+<header class="new-header"><div class="new-shell new-header-inner"><a class="new-brand" href="/"><img src="/assets/media/tuxnest-icon-transparent.png" width="37" height="37" alt=""><span>TuxNest <small>Ecosystem</small></span></a>
+<nav id="main-nav" class="new-nav" aria-label="Main navigation"><a href="/" >Ecosystem</a><a href="/platform/" >Products</a><a href="/local-first-ai/" >How it works</a><a href="/remote-gpu/" >Remote GPU</a><a href="/roadmap/" >Roadmap</a><a href="/faq/" >FAQ</a>
+  <a href="https://tuxnestforvscode.pages.dev/">VS Code product</a>
+  <a href="https://tuxnestdesktop.pages.dev/">Desktop product</a></nav>
+<button class="new-menu" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">Menu</button></div></header>
+<main id="main"><section class="new-hero"><div class="new-shell new-hero-grid"><div><p class="new-eyebrow">TuxNest Ecosystem</p><h1>Privacy starts with knowing where inference runs.</h1><p class="new-lead">Local-first is an architectural preference, not a promise that all traffic stays on one physical device. TuxNest supports distinct inference modes with different data flows.</p><div class="new-actions"><a class="new-button " href="/platform/">Explore the ecosystem</a><a class="new-button outline" href="/roadmap/">View development status</a></div>
+<p>TuxNest is an India-built local-first AI ecosystem for developer agents, compatible models and compute you control. Explore Desktop, the VS Code extension and the roadmap for guided remote GPU connections.</p></div>
+<div class="new-mascot"><img src="/assets/media/tuxnest-icon-transparent.png" width="620" height="620" alt="TuxNest transparent penguin mascot"></div></div></section>
+      <section class="new-section soft"><div class="new-shell"><p class="new-eyebrow">Data flow</p><h2>Three modes. Three boundaries.</h2><p class="new-lead">Check your selected runtime and organization’s policies before sending sensitive code or documents.</p><div class="new-grid"><article class="new-card"><h3>On-device model</h3><p>Prompt and selected context go to a runtime on the local machine.</p><a href="/local-first-ai/">Explore <span aria-hidden="true">→</span></a></article><article class="new-card"><h3>Authorized remote GPU</h3><p>The selected prompt/context goes over the tunnel to your chosen remote inference host.</p><a href="/remote-gpu/">Explore <span aria-hidden="true">→</span></a></article><article class="new-card"><h3>Third-party API</h3><p>The request goes to the configured external service, subject to its own terms and retention.</p><a href="/local-first-ai/">Explore <span aria-hidden="true">→</span></a></article></div></div></section>
+      <section class="new-section "><div class="new-shell"><p class="new-eyebrow">Practical safeguards</p><h2>Protect the system and the information.</h2><p class="new-lead">Review file permissions, endpoints, model licenses, host ownership, API keys and logs. Ask your security team before routing company data outside an approved environment.</p><p class="new-note">No blanket “100% private” claim applies to all configurations. This page describes product modes; it is not a legal privacy policy.</p></div></section>
+    </main>
+<footer class="new-footer"><div class="new-shell"><div><strong>TuxNest Ecosystem</strong><p>Local workspace. Remote compute. Human control.</p></div><div class="new-foot-links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/worlds-first-local-ai-ecosystem/">Product overview</a><a href="/press/">Project facts</a>
+  <a href="https://tuxnestforvscode.pages.dev/">VS Code product</a>
+  <a href="https://tuxnestdesktop.pages.dev/">Desktop product</a></div><p class="new-fine">© 2026 TuxNest. Product features and platforms are identified as available, development or planned; confirm current releases before deployment.</p></div></footer>
+<script src="/assets/js/ecosystem.js" defer></script></body></html>

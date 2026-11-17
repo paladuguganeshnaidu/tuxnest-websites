@@ -1,0 +1,15 @@
+{
+  "name": "TuxNest Ecosystem",
+  "short_name": "TuxNest",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#1267e9",
+  "icons": [
+    {
+      "src": "/assets/media/tuxnest-icon-transparent.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

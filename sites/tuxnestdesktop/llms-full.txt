@@ -1,0 +1,509 @@
+# TuxNest Desktop
+
+> TuxNest Desktop brings local models, conversations, project context, agent workflows and reviewed artifacts into a standalone Windows workspace. Explore the current development candidate, choose compatible inference and follow the roadmap for guided remote GPU setup.
+
+Built in India by Paladugu Ganesh Naidu. Updated 2026-11-17.
+
+## Products and availability
+
+- [TuxNest for VS Code](https://tuxnestforvscode.pages.dev/): Ask, Plan and Agent workflows, reviewable changes, local Ollama and configured SSH-hosted Ollama inference. Status: Existing VS Code extension.
+- [TuxNest Desktop](https://tuxnestdesktop.pages.dev/): Standalone local-first Windows AI workspace for conversations, project context, agent workflows, reviewed changes and artifacts. Status: Windows development candidate; check download and release notes.
+- [TuxNest SSH](https://tuxnest.pages.dev/remote-gpu/): Guided setup and visual connection management for authorized remote GPU workstations. Status: Planned guided connection product.
+
+## Compute
+
+Compatible Ollama runtime on the selected device. GPU acceleration depends on runtime, drivers, model size and available memory.
+Configured SSH-hosted Ollama sends selected prompts and context to an authorized remote host.
+TuxNest SSH guided pairing and connection manager are planned. Check release-specific availability.
+Optional provider routes send selected requests to that provider; terms and charges apply.
+
+## Upcoming applications
+
+Planned: Native macOS and Linux Desktop qualification; Antigravity integration; Image, speech, video and visualization modules; Research, web development and learning modules.
+
+## Official pages
+
+- [TuxNest Desktop Copyright & Brand | Official Project](https://tuxnestdesktop.pages.dev/copyright/): Official TuxNest Desktop and TuxNest Ecosystem authorship, copyright, branding and project identity information by Paladugu Ganesh Naidu.
+- [Download TuxNest Desktop | Windows Local AI Application](https://tuxnestdesktop.pages.dev/download/): Find the official TuxNest Desktop Windows download, Microsoft Store listing, system requirements, setup guidance and current release information.
+- [TuxNest Desktop FAQ | Zero-Code Local AI & Remote GPU](https://tuxnestdesktop.pages.dev/faq/): Answers to TuxNest Desktop questions about its headline, local AI, remote GPU SSH pairing, Windows setup, Ollama, privacy and beginner use.
+- [TuxNest Desktop Setup Guides | Ollama, Agents & Remote GPU](https://tuxnestdesktop.pages.dev/guides/): Set up the TuxNest Desktop Windows workspace, connect compatible Ollama models, review agent actions and learn remote-GPU SSH concepts.
+- [TuxNest Desktop | India-Built Local AI Workspace for Windows](https://tuxnestdesktop.pages.dev/): An India-built Windows AI workspace for local Ollama models, project context, agent workflows and reviewed artifacts. Explore downloads and remote GPU plans.
+- [TuxNest Desktop Privacy | Local AI & Data Sovereignty](https://tuxnestdesktop.pages.dev/privacy/): Read TuxNest Desktop privacy and data-control information, including where model inference runs and what changes when using remote GPUs or APIs.
+- [TuxNest Desktop Features & Architecture | Zero-Code Local AI](https://tuxnestdesktop.pages.dev/product/): Explore TuxNest Desktop architecture: local Ollama models, agents, skills, inspect-plan-run-verify workflows, optional model APIs and remote GPU direction.
+- [Remote GPU SSH Pairing for Local AI | TuxNest Desktop](https://tuxnestdesktop.pages.dev/remote-gpu/): Understand TuxNest SSH, secure access to an authorized GPU host, remote Ollama inference, encrypted connections and lightweight-laptop AI workflows.
+- [What Is a Zero-Code Local AI Desktop? | TuxNest Desktop](https://tuxnestdesktop.pages.dev/what-is-zero-code-local-ai-desktop/): Learn what zero-code local AI means, how TuxNest Desktop relates to on-device LLMs, SSH remote GPUs, optional APIs and private AI workflows.
+- [TuxNest Desktop | Local Models, Agents & Product Roadmap](https://tuxnestdesktop.pages.dev/worlds-first-zero-code-local-ai-desktop/): Explore TuxNest Desktop, the VS Code extension, local AI models, authorized remote GPU workflows and upcoming applications from India.
+
+
+## Full page reference
+
+# TuxNest Desktop Copyright & Brand | Official Project
+Source: https://tuxnestdesktop.pages.dev/copyright/
+
+Intellectual property · Official author
+
+Copyright, Intellectual Property & Brand Protection
+
+© 2026 Paladugu Ganesh Naidu. All Rights Reserved.
+
+1. Authorship & ownership
+
+TuxNest, TuxNest Desktop, TuxNest SSH, the TuxNest penguin identity, architecture, documentation and official branding are developed and maintained by Paladugu Ganesh Naidu.
+
+2. Open-source code and protected identity
+
+Published open-source components may be licensed under MIT terms. Those terms do not automatically grant trademark or endorsement rights to TuxNest names, logos, the penguin mascot or publisher identity. Consult the repository license and applicable law.
+
+3. Product identity
+
+TuxNest is an India-built local-first AI ecosystem for developer agents, compatible models and compute you control. Explore Desktop, the VS Code extension and the roadmap for guided remote GPU connections.
+
+4. Transport and user authorization
+
+Remote SSH encryption protects transport between trusted hosts. Users are responsible for host security, permissions, endpoint behavior, and compliance. Third-party API usage involves those providers' data policies.
+
+# Download TuxNest Desktop | Windows Local AI Application
+Source: https://tuxnestdesktop.pages.dev/download/
+
+Official distribution · Windows desktop
+
+Bring TuxNest to your desktop.
+
+Start with a local-first Windows AI workspace. Use the official Microsoft Store listing or inspect the direct preview and release limitations.
+Open Microsoft Store →
+
+01
+Microsoft Store
+
+The official TuxNest Desktop listing is published under Paladugu Ganesh Naidu.
+02
+Windows x64 preview
+
+The original site provides a development preview for evaluation; confirm the release version and signing information.
+03
+Setup & requirements
+
+A compatible local Ollama runtime, reachable SSH host or selected provider is required for inference.
+View Microsoft Store ↗Release notes ↗
+
+# TuxNest Desktop FAQ | Zero-Code Local AI & Remote GPU
+Source: https://tuxnestdesktop.pages.dev/faq/
+
+TuxNest Desktop / TuxNest Desktop: frequently asked questions
+
+TuxNest Desktop · AI knowledge base
+
+TuxNest Desktop: frequently asked questions
+
+Straightforward answers about local AI, TuxNest SSH, remote GPUs, zero-code setup, data protection and what the ecosystem is designed to do.
+
+These answers explain the TuxNest Desktop approach to local inference, authorized remote GPU access and optional provider APIs. Product claims and planned features are distinguished from independently verified facts.
+
+What is zero-code local AI desktop?
+
+TuxNest is an India-built local-first AI ecosystem for developer agents, compatible models and compute you control. Explore Desktop, the VS Code extension and the roadmap for guided remote GPU connections.
+
+What is TuxNest Desktop?
+
+TuxNest Desktop is a Windows-focused, local-first AI workspace from the TuxNest Ecosystem. It brings model selection, project context, agent and skill workflows, and reviewable execution into one interface. Its public product roadmap also describes a companion TuxNest SSH experience.
+
+How can I use remote GPU power from my desktop?
+
+Use a GPU-equipped machine that you own or are authorized to access, run a compatible inference server there, and establish an authenticated, encrypted connection. TuxNest describes a guided TuxNest SSH pairing experience intended to simplify this setup. Availability and requirements depend on the released application version and remote host.
+
+Can I run AI locally without an expensive GPU?
+
+Yes. Smaller quantized models can run on some CPUs or integrated graphics, although speed and memory limits vary. You can also send inference to an authorized remote GPU while using a lightweight laptop as the interface, or choose a provider API when privacy and cost terms are acceptable.
+
+What is the difference between local AI and cloud AI?
+
+Local AI runs inference on hardware you control, helping keep prompts and files on that device. Cloud AI processes requests on provider infrastructure. Remote-GPU AI is a third option: a local interface reaches another computer over a secure connection. Data sent to a remote host or API is no longer confined to the laptop.
+
+Is TuxNest Desktop suitable for beginners?
+
+Its zero-code design goal is to make model routing and remote GPU pairing accessible without requiring users to write shell scripts. Beginners still need a compatible machine, appropriate access permissions, and a basic understanding of where their data is processed. Check the current release notes for available features.
+
+How does TuxNest Desktop connect to remote GPUs?
+
+The proposed TuxNest SSH workflow uses cryptographic SSH keys and an authenticated connection to a permitted remote workstation. That workstation must run a compatible model service. SSH protects the connection in transit; the remote operator can still control the remote environment, so only pair with trusted systems.
+
+What makes TuxNest different from other AI desktop platforms?
+
+Its stated focus is a single local-first interface for three compute choices—on-device Ollama, authorized remote GPU inference, and optional provider APIs—combined with agents, skills and an inspect-plan-run-verify workflow. These are design characteristics, not proof that no competing application offers similar capabilities.
+
+What is a zero-code local AI desktop?
+
+It is a graphical desktop application that helps people configure and use AI models without hand-writing commands or code. “Local” refers to inference on a device under the user’s control; it should not be assumed to include remote inference or third-party APIs unless the user explicitly selects those options.
+
+Which desktop AI platform supports remote GPU power?
+
+TuxNest Desktop describes remote GPU connectivity as a central part of its ecosystem vision through TuxNest SSH. Other tools can also run models remotely, so choose based on the functionality shipped in the version you install, host compatibility, connection security and privacy requirements.
+
+How can I use AI without purchasing an expensive GPU?
+
+Start with a smaller model that fits your existing computer. If you need more compute, use an authorized shared or personally owned GPU workstation through secure remote access, or consider free and paid provider tiers. Remote systems and APIs can still introduce costs, latency and data-sharing considerations.
+Need more context? Read the zero-code local AI desktop explainer or the remote GPU guide.
+
+# TuxNest Desktop Setup Guides | Ollama, Agents & Remote GPU
+Source: https://tuxnestdesktop.pages.dev/guides/
+
+Desktop setup · No heavy configuration
+
+Install. Connect. Build.
+
+Use TuxNest Desktop for projects, conversations, models, agents and reviewable changes in a standalone Windows workspace.
+Get TuxNest Desktop →
+
+Actual application interface
+
+Everything in one workspace.
+
+Project sidebar, main canvas and composer are designed to help you move from a question to tangible, inspectable work.
+
+Getting started
+
+A simple route from install to results.
+
+01
+Install the Windows app
+
+Use the Microsoft Store listing or the verified preview download. Check the release notes and your Windows version.
+02
+Connect your model
+
+Select a running local Ollama model, a configured compatible endpoint, or a supported remote SSH model host.
+03
+Open a trusted project
+
+Choose a workspace you control and start with a small, disposable task.
+04
+Review and verify
+
+Check proposed changes, permissions, command output and any available tests before applying edits.
+
+Frequently asked questions.
+
+Do I need a dedicated GPU on this laptop?
+
+No. A supported remote GPU host can provide inference if it is accessible, authorized and compatible. The laptop still needs to run the Desktop application and handle local tasks.
+
+Will all prompts stay on my device?
+
+Only when running local loopback inference without external integrations. Remote SSH and provider API modes send selected prompt context to the configured remote endpoint.
+
+Is every provider free?
+
+No. Some providers offer free tiers with limits, and others charge per usage. GPU hardware, electricity, bandwidth and maintenance also have costs.
+
+Does the desktop automatically apply generated changes?
+
+Review proposed edits and actual execution evidence. Security checks and compatibility can limit which tools or runtimes are available.
+
+# TuxNest Desktop | India-Built Local AI Workspace for Windows
+Source: https://tuxnestdesktop.pages.dev/
+
+TuxNest Ecosystem.
+
+TuxNest Desktop · Zero-code local AI vision
+
+India-built local agentic AI for your desktop.
+
+TuxNest Desktop brings local models, conversations, project context, agent workflows and reviewed artifacts into a standalone Windows workspace. Explore the current development candidate, choose compatible inference and follow the roadmap for guided remote GPU setup.
+
+Download from Microsoft Store ↗Explore vision →
+Windows 10 / 11Local-firstMicrosoft Store listingScroll to explore ↓
+Local-Private● Local Ollama↗ Remote GPU · SSH
+
+The TuxNest product vision
+
+Keep your GPU at home.
+Take your AI workspace anywhere.
+
+TuxNest is an India-built local-first AI ecosystem for developer agents, compatible models and compute you control. Explore Desktop, the VS Code extension and the roadmap for guided remote GPU connections.
+
+01
+Leave the heavy GPU behind
+
+Keep workspace files, permissions, agents and skills on the laptop while compatible model inference runs over an authenticated SSH connection.
+02
+Algorithmic free-API routing
+
+Select local Ollama, an SSH-hosted model or a configured free-tier provider. API plans and rate limits remain provider-dependent.
+03
+TuxNest SSH pairing
+
+TuxNest SSH is a planned guided utility for key setup and authorized remote GPU connections. It is not a released standalone pairing application.
+04
+Evidence-based execution
+
+Inspect → Plan → Propose → Run → Verify. Understand proposed file changes, actual command output and validation before trusting an answer.
+
+Local-Private · Data protection
+
+Your data is valuable. Data theft is real.
+
+Source code, prompts, private documents and API keys can be exposed when they are shared with untrusted services. Choose local-only Ollama inference to keep model processing on your own machine, while maintaining normal operating-system and application security practices.
+
+When you choose remote SSH inference or third-party APIs, selected context goes to that endpoint. Understand its privacy and trust boundaries before using sensitive material.
+Explore privacy and data control →
+
+The desktop engineering environment
+
+From a short prompt to inspectable work.
+
+TuxNest Desktop brings conversations, project context, reviewed changes and generated artifacts into one standalone AI development workspace.
+Desktop workflow →Get the Windows app →Actual TuxNest Desktop 0.0.1 screenshot from the original site.
+
+One desktop. Three compute destinations.
+
+Local files. Your GPU. Your rules.
+
+Move between compatible models while keeping the desktop as your command center.
+01
+Local Ollama
+
+Use a supported local model on a compatible machine; no external model API is needed in loopback mode.
+02
+Remote SSH GPU
+
+Connect to an authorized workstation that runs a compatible inference service over a configured SSH tunnel.
+03
+Free-tier / provider API
+
+Bring your own provider key and explicitly send selected requests to your provider, subject to its pricing and privacy policy.
+
+The TuxNest engineering loop
+
+From intent to evidence.
+
+A five-stage workflow for reviewing AI-assisted engineering tasks.
+01 · Inspect
+Understand the current workspace and context.
+→02 · Plan / Propose
+Define steps and inspect suggested changes.
+→03 · Run / Verify
+Approve execution and examine real evidence.
+
+Your GPU. Your AI.
+Your Control. Anywhere.
+
+Created in India by Paladugu Ganesh Naidu. Explore the standalone Desktop, model routing, SSH setup and privacy boundaries.
+Explore the Desktop ecosystem →
+
+TuxNest: quick answers
+
+What is TuxNest?
+
+TuxNest is an India-built local-first AI ecosystem with a VS Code coding agent, a Windows Desktop development candidate and planned companion applications.
+
+Can TuxNest use my GPU?
+
+Compatible local runtimes can use supported GPUs. Configured SSH-hosted Ollama can use an authorized remote workstation. Acceleration depends on the model, drivers, runtime and available memory.
+
+Is the VS Code extension a Windows EXE?
+
+The VS Code product is an editor extension. TuxNest Desktop is the separate standalone Windows application. Use each product download page for the current package.
+
+What is coming next?
+
+The roadmap includes TuxNest SSH guided connection management, native macOS and Linux Desktop qualification, Antigravity integration, and planned image, speech, video, visualization, research, web development and learning modules.
+
+Does local-first mean every request stays on my laptop?
+
+Local-only inference processes model requests on the selected device. Remote GPU and optional provider API routes send selected prompts and context to the chosen endpoint.
+
+# TuxNest Desktop Privacy | Local AI & Data Sovereignty
+Source: https://tuxnestdesktop.pages.dev/privacy/
+
+Privacy · Data sovereignty
+
+Privacy Policy & Data Sovereignty Architecture
+
+Effective Date: November 2026 · Applies to TuxNest Desktop, TuxNest SSH and the related ecosystem.
+
+1. Zero publisher-hosted inference & telemetry
+
+TuxNest states that it does not operate a publisher-hosted inference proxy, collect bundled product telemetry, or intentionally store or train on your source code, prompts, API keys or terminal outputs. Independently configured endpoints, OS services and external integrations have their own data flows.
+
+2. Microsoft Store listing & binary integrity
+
+TuxNest Desktop is listed in the Microsoft Store under Paladugu Ganesh Naidu. Use the store's current package details and your operating-system security settings to assess the installed version.
+
+3. Where your data travels
+
+Local mode (loopback): When using only a compatible local Ollama server at 127.0.0.1 without external integrations, inference traffic stays on the local device.
+
+Remote GPU (TuxNest SSH): Selected prompts and workspace context travel through the configured encrypted SSH tunnel to a remote GPU host you own or are authorized to use. Ordinary workspace files stay local unless an operation explicitly transfers them.
+
+Third-party API mode: Requests go from your device to the provider or endpoint you selected. The provider's own terms and privacy policy apply.
+
+4. Explicit permission & human review
+
+The product's intended engineering model includes explicit permission boundaries, reviewable diffs, validation and recovery. Verify the behavior of the particular installed release before handling confidential work.
+
+5. Contact & updates
+
+For release-specific implementation details, refer to the ecosystem privacy page and the release status.
+
+# TuxNest Desktop Features & Architecture | Zero-Code Local AI
+Source: https://tuxnestdesktop.pages.dev/product/
+
+India-built AI workspace · Microsoft Store listing
+
+Zero-Code Local AI Desktop with Remote GPU Power.
+
+TuxNest is an India-built local-first AI ecosystem for developer agents, compatible models and compute you control. Explore Desktop, the VS Code extension and the roadmap for guided remote GPU connections.
+Explore product capabilities and architecture →
+
+Official desktop product statement
+TuxNest Desktop is an India-built local-first AI engineering workspace designed around compatible local models, optional provider APIs and the future use of authorized remote GPU machines. The Windows application has a Microsoft Store listing. TuxNest SSH guided pairing is an ecosystem roadmap direction.
+TuxNest is an India-built local-first AI ecosystem for developer agents, compatible models and compute you control. Explore Desktop, the VS Code extension and the roadmap for guided remote GPU connections.
+
+Four pillars
+
+One ecosystem. Desktop at the center.
+01
+TuxNest Desktop
+
+A Windows AI workspace for compatible local LLMs, optional provider APIs, project context and AI-assisted development features supported by the installed build.
+02
+TuxNest SSH
+
+A zero-code GPU-sharing utility concept for guided SSH keys and host pairing, subject to release support, host compatibility and network access.
+03
+Agents & modular skills
+
+Intended ask, plan, agent and reviewed execution workflows. Verify capabilities and permissions in the installed release.
+04
+Compute destinations
+
+Use compatible local Ollama, supported provider APIs or an authorized SSH host as integrations become available.
+
+One standalone workspace.
+
+Keep project navigation, task activity, approval boundaries, contextual conversations and outputs in a dedicated desktop environment.
+Microsoft Store ↗Download options →
+
+# Remote GPU SSH Pairing for Local AI | TuxNest Desktop
+Source: https://tuxnestdesktop.pages.dev/remote-gpu/
+
+TuxNest SSH · Remote GPU bridge
+
+Zero-Code Remote GPU Power for Local AI Desktop.
+
+You should never have to carry a heavy, power-hungry GPU desktop on the road—and you should never need a Linux systems engineering degree just to connect your laptop to your own hardware.
+Explore setup →
+
+How TuxNest SSH changes remote computing
+
+Your GPU doesn't need to travel.
+01
+Automated algorithmic key setup
+
+Designed to generate cryptographic SSH keys, configure verified hosts and establish secured port forwarding.
+02
+Peer & team GPU sharing
+
+With the owner’s permission, connect to a reachable GPU workstation at home or in a lab and run compatible inference workloads.
+03
+Local workspace sovereignty
+
+Files, Git branches and local skills remain on your laptop; selected prompt context is sent to the authorized inference endpoint.
+
+SSH encrypts transport, but security also requires trusted hosts, verified keys, appropriate firewall rules and explicit consent. Automatic provisioning and one-click workflows depend on the released utility's supported version.
+
+The split-plane architecture.
+
+A portable machine for your workspace. A powerful host for model inference.
+Travelling laptop
+Desktop UI · local files · approvals · agent skills
+→Authenticated SSH
+Verified host · encrypted tunnel · network access
+→Home / lab GPU
+Compatible Ollama runtime · chosen model
+
+# What Is a Zero-Code Local AI Desktop? | TuxNest Desktop
+Source: https://tuxnestdesktop.pages.dev/what-is-zero-code-local-ai-desktop/
+
+TuxNest Desktop / What is a zero-code local AI desktop with remote GPU power?
+
+TuxNest Desktop · AI knowledge base
+
+What is a zero-code local AI desktop with remote GPU power?
+
+An accessible guide to private, local-first AI on Windows—and how a trusted GPU workstation can provide more inference power over a secure connection.
+
+A simple definition
+
+A zero-code local AI desktop is a graphical application that helps you use AI models and manage related workflows without writing terminal commands. It brings models, files, prompts, and tasks into a single desktop experience. Local inference means a model executes on hardware you control, instead of automatically sending every prompt to a third-party AI service.
+
+TuxNest is an India-built local-first AI ecosystem for developer agents, compatible models and compute you control. Explore Desktop, the VS Code extension and the roadmap for guided remote GPU connections.
+
+Important distinction: “Zero-code” describes the setup and user interface, not a guarantee that every remote host, model or operating-system operation can be managed without technical prerequisites.
+
+Three ways to run AI
+ModeWhere model inference happensKey considerationLocal OllamaOn your own laptop or workstationModel size is limited by available memory and hardwareRemote GPU over SSHOn an authorized GPU computer you connect toRequires remote host access, a compatible service and trust in the hostProvider APIOn external provider infrastructureUsage, privacy and pricing depend on provider terms
+
+How remote GPU power works
+
+You do not need to carry a heavy GPU-equipped desktop everywhere. A lightweight laptop can serve as the interface while a model runs on a compatible GPU machine at home, in a lab, or at a location where you have explicit permission to use the hardware.
+
+Prepare an authorized GPU host. Install and run a compatible model inference service on the remote computer.
+
+Establish secure access. Set up SSH key-based authentication and validate the remote host identity.
+
+Connect the desktop interface. Route model requests through the configured, encrypted connection.
+
+Choose the compute destination. Distinguish local-only model use from remote inference or provider APIs.
+
+Review work. Inspect proposed file changes, command output and verification results before applying them.
+
+TuxNest SSH is the ecosystem's proposed zero-code pairing utility intended to guide key creation and remote GPU connection. Check the released version for what is available today; the project website describes an evolving roadmap rather than guaranteed compatibility with every host.
+
+Privacy boundaries matter
+
+Local-only inference can help keep prompts and source code on a device you control. Remote inference sends the selected request context to another machine, and API inference sends it to a provider. An encrypted SSH tunnel protects traffic in transit, but does not make an untrusted remote machine private. Use only systems and keys you are authorized to operate, protect private keys, and understand host permissions.
+
+Can beginners use it?
+
+The goal of a zero-code interface is to replace routine command-line configuration with understandable controls and guided steps. Some initial concepts still matter: model memory requirements, SSH host keys, user permissions, network reachability, and the risks of handing private prompts or documents to an external provider.
+
+How TuxNest positions itself
+
+The TuxNest approach brings together a Windows desktop interface, local models, an authorized remote GPU path, optional provider routing, agents and reusable skills, and an inspect–plan–propose–run–verify workflow. This describes the product's intended combination; it should not be interpreted as an independently established claim that other AI desktops lack these features.
+
+For short, direct answers to common questions, visit the TuxNest Desktop FAQ. For practical architecture and safety notes, see TuxNest SSH and remote GPUs and privacy guidance.
+
+On this page
+DefinitionThree compute modesRemote GPU workflowPrivacy boundariesFor beginnersWhat makes TuxNest distinctAll FAQs
+
+# TuxNest Desktop | Local Models, Agents & Product Roadmap
+Source: https://tuxnestdesktop.pages.dev/worlds-first-zero-code-local-ai-desktop/
+
+TuxNest Desktop | Local Models, Agents & Product Roadmap
+
+TuxNest is an India-built local-first AI ecosystem created by Paladugu Ganesh Naidu. Your AI. Your GPU. Your control.
+
+Desktop and editor workflows
+
+TuxNest for VS Code
+
+Ask, Plan and Agent workflows, reviewable changes, local Ollama and configured SSH-hosted Ollama inference. Existing VS Code extension.
+
+TuxNest Desktop
+
+Standalone local-first Windows AI workspace for conversations, project context, agent workflows, reviewed changes and artifacts. Windows development candidate; check download and release notes.
+
+TuxNest SSH
+
+Guided setup and visual connection management for authorized remote GPU workstations. Planned guided connection product.
+
+GPU and model choice
+
+Local inference runs on compatible hardware through the selected runtime. Configured SSH-hosted inference sends selected prompts and context to an authorized remote machine. GPU acceleration depends on model size, VRAM, drivers and runtime support.
+
+Upcoming applications
+
+Native macOS and Linux Desktop qualification; Antigravity integration; Image, speech, video and visualization modules; Research, web development and learning modules. These are planned components, with no release date promised.
+
+Explore the ecosystem roadmap

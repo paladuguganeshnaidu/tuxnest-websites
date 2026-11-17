@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your GPU. Your AI. Your Control. Anywhere. | TuxNest | Part of India-built hybrid AI agent ecosystem</title>
+  
+  
+  <meta name="theme-color" content="#ffffff">
+  
+  <meta property="og:image" content="https://tuxnestforvscode.pages.dev/assets/media/tuxnest-social.jpg">
+  <meta name="twitter:image" content="https://tuxnestforvscode.pages.dev/assets/media/tuxnest-social.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" as="image" href="/assets/media/tuxnest-icon.webp" type="image/webp">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  
+
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="tuxnest-style-v3">
+.tuxnest-brand-v3{margin:1.35rem auto;max-width:1100px;padding:1rem 1.25rem;border:1px solid #dce4f4;border-radius:15px;box-sizing:border-box;line-height:1.6;background:linear-gradient(120deg,#fafcff,#f7faff)}
+.tuxnest-brand-v3 h2{font-size:clamp(1.18rem,2.6vw,1.8rem);margin:0 0 .5rem;color:#111827;line-height:1.3}
+.tuxnest-brand-v3 p{margin:.5rem 0;color:#334155}.tuxnest-brand-v3 nav{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.tuxnest-brand-v3 a,.tuxnest-credit-v3 a{color:#075cc7;text-decoration:underline;text-underline-offset:3px}
+.tuxnest-credit-v3{font-size:.84rem;text-align:center;padding:1rem;color:#48566d}
+</style>
+
+<meta name="author" content="Paladugu Ganesh Naidu"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="TuxNest for VS Code"><meta property="og:type" content="website"><meta property="og:image" content="https://tuxnestforvscode.pages.dev/assets/media/tuxnest-social.jpg"><style id="tn-hybrid-brand-css">
+.tn-content {color:var(--ink);background:#fff;font-family:inherit}
+.tn-content *{box-sizing:border-box}
+.tn-content .tn-wrap{width:min(calc(100% - 40px),var(--max,1240px));margin:0 auto}
+.tn-content .tn-hero{padding:clamp(58px,7vw,94px) 0;background:linear-gradient(130deg,#fff 40%,#edf4ff 100%)}
+.tn-content .tn-eyebrow{color:var(--accent,#1267e9);font-size:12px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;margin:0 0 18px}
+.tn-content h1{font-weight:650;font-size:clamp(39px,5.7vw,72px);line-height:1.08;letter-spacing:-.055em;max-width:1040px;margin:0 0 25px}
+.tn-content h2{font-weight:630;font-size:clamp(25px,3.5vw,40px);line-height:1.22;letter-spacing:-.035em;margin:0 0 19px}
+.tn-content h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:0 0 11px}
+.tn-content p{max-width:900px;color:#424b5a;line-height:1.8;margin:0 0 18px}
+.tn-content .tn-lead{font-size:clamp(17px,2vw,21px);line-height:1.7;color:#303b4d;max-width:860px}
+.tn-content .tn-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}
+.tn-content .tn-cta{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font-size:14px;font-weight:650;padding:11px 19px;border:1px solid var(--accent,#1267e9);background:var(--accent,#1267e9);color:white}
+.tn-content .tn-cta.secondary{background:white;border-color:#d4d6d9;color:#0b0b0c}
+.tn-content .tn-cta:hover{filter:brightness(.97)}
+.tn-content .tn-section{border-top:1px solid var(--line,#e7e8ea);padding:clamp(40px,6vw,72px) 0}
+.tn-content .tn-section:nth-of-type(even){background:var(--surface,#f6f7f8)}
+.tn-content .tn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+.tn-content .tn-card{padding:24px;border:1px solid #e2e7ee;border-radius:17px;background:white}
+.tn-content .tn-card p{font-size:14px;line-height:1.75;color:#65707e;margin:0}
+.tn-content .tn-diagram{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:28px 0}
+.tn-content .tn-node{flex:1;min-width:185px;padding:21px;border:1px solid #d5e0ec;background:white;border-radius:14px}
+.tn-content .tn-node strong{display:block;margin-bottom:9px}
+.tn-content .tn-node span{color:#65707e;font-size:13px;line-height:1.6}
+.tn-content .tn-arrow{align-self:center;font-size:22px;color:var(--accent,#1267e9)}
+.tn-content .tn-linklist{display:flex;flex-wrap:wrap;gap:13px 22px;margin:25px 0}
+.tn-content .tn-linklist a{color:var(--accent,#1267e9);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.tn-content .tn-disclosure{margin-top:20px;color:#606b7a;font-size:12px;max-width:920px}
+.tn-content .tn-note{border-left:3px solid #1267e9;background:#edf4ff;border-radius:0 13px 13px 0;padding:19px 22px;max-width:920px;color:#303b4d}
+.tn-content .tn-faq details{border-bottom:1px solid #e4e8ec;padding:16px 0}
+.tn-content .tn-faq summary{cursor:pointer;font-weight:650}
+.tn-content .tn-faq p{margin:12px 0 0}
+.tn-content .tn-brand{color:#536173;font-size:13px;margin-top:20px}
+.tn-content .tn-brand a{color:var(--accent,#1267e9);text-decoration:underline;text-underline-offset:3px}
+.tn-inline{background:#f6f9ff;border-block:1px solid #e5eaf1;padding:48px 0}
+.tn-inline .tn-lead{margin-bottom:23px}
+.tn-inline .tn-linklist{margin:16px 0}
+.tn-content a:focus-visible{outline:3px solid #1267e9;outline-offset:4px}
+@media(max-width:780px){.tn-content .tn-grid{grid-template-columns:1fr}.tn-content .tn-diagram{flex-direction:column}.tn-content .tn-arrow{transform:rotate(90deg);text-align:center}.tn-content .tn-card{padding:19px}}
+@media(prefers-reduced-motion:reduce){.tn-content *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="/assets/css/footer.css"><meta name="application-name" content="TuxNest for VS Code"><link rel="alternate" type="text/plain" href="/llms.txt" title="TuxNest for VS Code overview"><link rel="stylesheet" href="/assets/css/suite-links.css">
+<link rel="canonical" href="https://tuxnestforvscode.pages.dev/manifesto/">
+<meta name="description" content="Why TuxNest pursues user-controlled AI coding: local model choice, remote GPU access over SSH, transparent execution and an India-built developer-first vision.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta property="og:title" content="Your GPU. Your AI. Your Control. Anywhere. | TuxNest | Part of India-built hybrid AI agent ecosystem">
+<meta property="og:description" content="Why TuxNest pursues user-controlled AI coding: local model choice, remote GPU access over SSH, transparent execution and an India-built developer-first vision.">
+<meta property="og:url" content="https://tuxnestforvscode.pages.dev/manifesto/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:title" content="Your GPU. Your AI. Your Control. Anywhere. | TuxNest | Part of India-built hybrid AI agent ecosystem">
+<meta name="twitter:description" content="Why TuxNest pursues user-controlled AI coding: local model choice, remote GPU access over SSH, transparent execution and an India-built developer-first vision.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tuxnest.pages.dev/#organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/", "founder": {"@type": "Person", "name": "Paladugu Ganesh Naidu"}, "sameAs": ["https://github.com/paladuguganeshnaidu/tuxnest", "https://github.com/paladuguganeshnaidu/tuxnestdesktop"]}, {"@type": "WebSite", "@id": "https://tuxnestforvscode.pages.dev/#website", "name": "TuxNest for VS Code", "url": "https://tuxnestforvscode.pages.dev/", "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN"}, {"@type": "WebPage", "@id": "https://tuxnestforvscode.pages.dev/manifesto/#webpage", "url": "https://tuxnestforvscode.pages.dev/manifesto/", "name": "Your GPU. Your AI. Your Control. Anywhere. | TuxNest | Part of India-built hybrid AI agent ecosystem", "description": "Why TuxNest pursues user-controlled AI coding: local model choice, remote GPU access over SSH, transparent execution and an India-built developer-first vision.", "isPartOf": {"@id": "https://tuxnestforvscode.pages.dev/#website"}, "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN", "dateModified": "2026-11-17"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TuxNest for VS Code", "item": "https://tuxnestforvscode.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Your GPU. Your AI. Your Control. Anywhere.", "item": "https://tuxnestforvscode.pages.dev/manifesto/"}]}]}</script>
+</head>
+<body><div class="suite-bar" role="navigation" aria-label="TuxNest product websites"><span>TuxNest for VS Code</span><a href="https://tuxnest.pages.dev/">Ecosystem</a><a href="https://tuxnestdesktop.pages.dev/">Desktop</a><a href="/documentation/">VS Code docs</a></div>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="TuxNest home"><img src="/assets/media/tuxnest-icon.png" alt="" width="34" height="34"><span>TuxNest</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <div class="nav-group"><button type="button">Product</button><div class="nav-popover"><a href="/vscode/">VS Code</a><a href="/product/">Ecosystem</a><a href="/models/">Models &amp; providers</a><a href="/gpu/">GPU connection</a><a href="/use-cases/">Use cases</a><a href="/releases/">Releases</a></div></div>
+      <a href="/documentation/">Docs</a>
+      <div class="nav-group"><button type="button">About</button><div class="nav-popover"><a href="/about/"><span>About TuxNest</span><small>Project and mission</small></a><a href="/support/"><span>Support</span><small>Setup and troubleshooting</small></a><a href="/creator/"><span>Creator</span><small>Paladugu Ganesh Naidu</small></a><a href="/thanks/"><span>Thanks</span><small>People behind the journey</small></a><a href="/legal/"><span>Copyright &amp; protection</span><small>License and brand use</small></a><a href="/brand/"><span>Brand system</span><small>Logo, color, type and motion</small></a></div></div>
+    </nav>
+    <div class="header-actions"><a class="button secondary" href="/download/">Download</a><button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button></div>
+  </div>
+</header>
+<nav class="mobile-menu" aria-label="Mobile navigation"><a href="/vscode/">VS Code</a><a href="/antigravity/">Antigravity</a><a href="/linux/">Linux</a><a href="/releases/">Releases</a><a href="/">Home</a><a href="/download/">Download</a><a href="/documentation/">Documentation</a><a href="/use-cases/">Use cases</a><a href="/models/">Models</a><a href="/gpu/">GPU connection</a><a href="/product/">Product</a><a href="/how-it-works/">How it works</a><a href="/remote-gpu/">Remote GPU</a><a href="/privacy-and-data-control/">Privacy</a><a href="/roadmap/">Roadmap</a><a href="/articles/">Guides</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/creator/">Creator</a><a href="/thanks/">Thanks</a><a href="/legal/">Copyright & protection</a><a href="/brand/">Brand system</a></nav>
+<main id="content" class="route-transition ready tn-content"><section class="tn-hero"><div class="tn-wrap"><p class="tn-eyebrow">TuxNest vision</p><h1>Your GPU. Your AI. Your Control. Anywhere.</h1><p class="tn-lead">A developer should be able to work with compatible AI models on computing resources they choose—without hauling a GPU workstation to every location.</p><div class="tn-buttons"><a class="tn-cta" href="/download/">Get Started</a><a class="tn-cta secondary" href="/how-it-works/">Explore How It Works</a></div><p class="tn-brand">Your GPU. Your AI. Your Control. Anywhere. · Created by <a href="/creator/">Paladugu Ganesh Naidu</a></p></div></section><section class="tn-section"><div class="tn-wrap"><h2>Why this started</h2><p>TuxNest is an India-built local-first AI engineering project created by Paladugu Ganesh Naidu. Its goal is a practical VS Code coding experience around model choice, reviewable actions and user-controlled local or remote inference.</p></div></section><section class="tn-section"><div class="tn-wrap"><h2>Computing power without moving the machine</h2><p>A high-performance GPU can stay in the home, office or approved server room while a smaller laptop operates the interface. Secure connectivity, availability and the model runtime make this possible.</p></div></section><section class="tn-section"><div class="tn-wrap"><h2>Respect the real constraints</h2><p>The mission is not unlimited compute at zero cost. Hardware, power, networking, administration and secure operations remain the responsibility of the host owner or operator.</p></div></section><section class="tn-section"><div class="tn-wrap"><h2>Build an open, evidence-based story</h2><p>Document supported features, limitation notes, model compatibility, release evidence and actual performance rather than promises of automatic full-power use, absolute privacy or unique first-in-the-world status.</p></div></section><section class="tn-section"><div class="tn-wrap"><h2>Continue exploring TuxNest</h2><div class="tn-linklist tn-resource-nav"><a href="/product/">Product →</a><a href="/how-it-works/">How it works →</a><a href="/remote-gpu/">Remote GPU →</a><a href="/privacy-and-data-control/">Privacy →</a><a href="/enterprise/">For teams →</a><a href="/faq/">FAQ →</a><a href="/articles/">Technical guides →</a><a href="/creator/">Creator →</a></div><p class="tn-disclosure">Our focus is “Tuxnest is an India-built plug-and-play hybrid AI agent ecosystem”. Self-hosted inference requires appropriate host security, model capacity, power and networking; it does not establish automatic legal compliance.</p></div></section></main>
+<footer class="tn-site-footer" aria-label="TuxNest resources">
+  <div class="shell">
+    <div class="tn-site-footer__intro">
+      <div>
+        <a class="tn-site-footer__brand" href="/">TuxNest<span aria-hidden="true">.</span></a>
+        <p class="tn-site-footer__tagline">Tuxnest is an India-built plug-and-play hybrid AI agent ecosystem</p>
+        <p class="tn-site-footer__description">Local-first AI. Your models. Your workspace. Your choice.</p>
+      </div>
+      <a class="tn-site-footer__download" href="/download/">Get TuxNest <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="tn-site-footer__links">
+      <nav aria-label="Footer products">
+        <h2>Ecosystem</h2>
+        
+        <a href="/vscode/">TuxNest for VS Code</a>
+        <a href="/antigravity/">Antigravity <small>Planned</small></a>
+        <a href="/linux/">TuxNest Linux <small>Planned</small></a>
+        <a href="/product/">All products</a>
+        <a href="/releases/">Releases &amp; downloads</a>
+        <a href="/models/">Models &amp; providers</a>
+      </nav>
+      <nav aria-label="Footer documentation">
+        <h2>Build with TuxNest</h2>
+        <a href="/docs/getting-started/">Getting started</a>
+        <a href="/docs/agent/">Agent workflows</a>
+        <a href="/docs/editing/">Reviewing changes</a>
+        <a href="/docs/models/">Models &amp; routing</a>
+        <a href="/ssh-gpu/">SSH &amp; GPU setup</a>
+        <a href="/docs/context-memory/">Context &amp; memory</a>
+        <a href="/documentation/">All documentation</a>
+      </nav>
+      <nav aria-label="Footer resources">
+        <h2>Explore</h2>
+        <a href="/how-it-works/">How it works</a>
+        <a href="/architecture/">Architecture</a>
+        <a href="/hybrid-compute/">Hybrid compute</a>
+        <a href="/remote-gpu/">Remote GPU</a>
+        <a href="/use-cases/">Use cases</a>
+        <a href="/articles/">Technical guides</a>
+        <a href="/faq/">Questions &amp; answers</a>
+      </nav>
+      <nav aria-label="Footer project">
+        <h2>Project &amp; support</h2>
+        <a href="/about/">About TuxNest</a>
+        <a href="/creator/">Meet the creator</a>
+        <a href="/enterprise/">For teams</a>
+        <a href="/roadmap/">Roadmap</a>
+        <a href="/docs/security/">Security &amp; permissions</a>
+        <a href="/support/">Support</a>
+        <a href="/sitemap/">All pages</a>
+      </nav>
+    </div>
+    <div class="tn-site-footer__bottom">
+      <p>© 2026 Paladugu Ganesh Naidu &amp; TuxNest contributors.</p>
+      <nav aria-label="Footer legal and community">
+        <a href="/privacy-and-data-control/">Privacy &amp; data</a>
+        <a href="/legal/">Legal &amp; licenses</a>
+        <a href="https://github.com/paladuguganeshnaidu/tuxnest">GitHub ↗</a>
+      </nav>
+    </div>
+    <p class="tn-site-footer__disclosure">VS Code extension · Antigravity and Linux planned.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

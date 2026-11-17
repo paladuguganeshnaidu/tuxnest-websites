@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0",
+  "last_updated": "2026-11-17",
+  "name": "TuxNest",
+  "origin_country": "India",
+  "official_site": "https://tuxnest.pages.dev/",
+  "creator": "Paladugu Ganesh Naidu",
+  "summary": "TuxNest brings local-first AI development into one ecosystem: a VS Code coding agent, a standalone Windows Desktop workspace and a roadmap for guided remote GPU connections. Choose compatible models, inspect project context, review changes and keep control of where inference runs.",
+  "products": [
+    {
+      "name": "TuxNest for VS Code",
+      "url": "https://tuxnestforvscode.pages.dev/",
+      "status": "Existing VS Code extension",
+      "description": "Ask, Plan and Agent workflows, reviewable changes, local Ollama and configured SSH-hosted Ollama inference."
+    },
+    {
+      "name": "TuxNest Desktop",
+      "url": "https://tuxnestdesktop.pages.dev/",
+      "status": "Windows development candidate; check download and release notes",
+      "description": "Standalone local-first Windows AI workspace for conversations, project context, agent workflows, reviewed changes and artifacts."
+    },
+    {
+      "name": "TuxNest SSH",
+      "url": "https://tuxnest.pages.dev/remote-gpu/",
+      "status": "Planned guided connection product",
+      "description": "Guided setup and visual connection management for authorized remote GPU workstations."
+    }
+  ],
+  "upcoming": {
+    "status": "Planned; not released",
+    "components": [
+      "Native macOS and Linux Desktop qualification",
+      "Antigravity integration",
+      "Image, speech, video and visualization modules",
+      "Research, web development and learning modules"
+    ]
+  },
+  "compute": {
+    "local": "Compatible Ollama runtime on the selected device. GPU acceleration depends on runtime, drivers, model size and available memory.",
+    "remote": "Configured SSH-hosted Ollama sends selected prompts and context to an authorized remote host.",
+    "desktop_guided_ssh": "TuxNest SSH guided pairing and connection manager are planned. Check release-specific availability.",
+    "provider_api": "Optional provider routes send selected requests to that provider; terms and charges apply."
+  },
+  "pages": [
+    {
+      "url": "https://tuxnest.pages.dev/about/",
+      "title": "About TuxNest Ecosystem | Mission & Creator",
+      "description": "TuxNest is a developer-led effort by Paladugu Ganesh Naidu to make local-first AI development flexible across devices and authorized GPU infrastructure."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/antigravity/",
+      "title": "TuxNest Antigravity Integration | Planned Local AI Workflow",
+      "description": "Read the TuxNest vision for complementary agent workflows and planned Antigravity integration without confusing roadmap ideas with released features."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/brand/",
+      "title": "TuxNest Brand | Penguin Logo, Colors & Identity",
+      "description": "Official TuxNest Ecosystem artwork, transparent penguin logo, typography and visual identity for product pages and publications."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/creator/",
+      "title": "TuxNest Creator | Paladugu Ganesh Naidu",
+      "description": "Learn who develops TuxNest and find the official source repositories for the local-first AI ecosystem."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/desktop/",
+      "title": "TuxNest Desktop | Local-First AI Workspace",
+      "description": "TuxNest Desktop is an independently built Windows local-first AI workspace under development, with managed CPU inference and reviewed work artifacts."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/developer-workflows/",
+      "title": "TuxNest Agent Workflows | Ask, Plan, Agent & Verification",
+      "description": "Explore TuxNest VS Code coding agents, contextual chat, reviewable multi-file edits and verification-first development workflows."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/enterprise/",
+      "title": "TuxNest for Teams | Local-First AI & Authorized Company GPUs",
+      "description": "An architecture overview for teams evaluating local AI agents and remotely managed GPU workstations with explicit permission and security policies."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/faq/",
+      "title": "TuxNest FAQ | Local AI, Remote GPU, Privacy & Availability",
+      "description": "Direct answers about TuxNest products, zero-code roadmap, SSH GPU requirements, platform support and actual privacy boundaries."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/",
+      "title": "TuxNest | India-Built Local Agentic AI Ecosystem",
+      "description": "India-built local agentic AI for your hardware. Explore TuxNest Desktop, the VS Code extension, Ollama models, remote GPU workflows and upcoming products."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/legal/",
+      "title": "TuxNest Legal & Attribution | License and Product Marks",
+      "description": "TuxNest legal notes and links to authoritative code licenses and attribution records for its independently developed AI products."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/local-first-ai/",
+      "title": "How TuxNest Local-First AI Works | Models, Agents & SSH",
+      "description": "Learn the TuxNest architecture: local project UI, Ollama models, optional authenticated SSH tunnelling and explicit provider selection."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/macos-linux/",
+      "title": "TuxNest macOS & Linux Plans | Cross-Platform Local-First AI",
+      "description": "TuxNest plans native macOS and Linux desktop applications alongside its Windows candidate and VS Code development experience."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/platform/",
+      "title": "TuxNest Products | Ecosystem, VS Code, Desktop & SSH",
+      "description": "Compare the existing TuxNest VS Code extension, the Desktop development candidate and planned SSH utility in one local-first AI ecosystem."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/press/",
+      "title": "TuxNest Ecosystem Facts | Product Overview & Official Links",
+      "description": "Official TuxNest ecosystem summary, products, verified source repositories, creator information, status and product availability for press and search assistants."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/privacy/",
+      "title": "TuxNest Privacy & Data Flow | Local, Remote SSH and APIs",
+      "description": "Understand where data goes in TuxNest local inference, authorized remote Ollama/SSH and optional third-party AI provider routes."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/remote-gpu/",
+      "title": "TuxNest Remote GPU AI | SSH-Connected Ollama on Your Hardware",
+      "description": "Use an authorized remote Ollama instance over SSH from your everyday laptop. Learn present VS Code functionality and planned TuxNest SSH onboarding."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/roadmap/",
+      "title": "TuxNest Roadmap | Desktop, SSH, macOS, Linux & AI Studios",
+      "description": "What TuxNest has today, what remains in development, and the proposed roadmap for cross-platform desktop AI, SSH onboarding, voice, images and agents."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/support/",
+      "title": "TuxNest Support | Setup, Remote GPU and Project Status",
+      "description": "Find TuxNest VS Code setup documentation, Desktop guides, source repositories and information on supported versus planned capabilities."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/thanks/",
+      "title": "TuxNest Community & Acknowledgements",
+      "description": "Acknowledgements to the developer and open-source ecosystem that make local AI tools and model runtimes possible."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/vscode/",
+      "title": "TuxNest for VS Code | Local AI Developer Agents",
+      "description": "Explore the existing TuxNest VS Code AI coding assistant: Ask, Plan, Agent, local Ollama and SSH remote inference."
+    },
+    {
+      "url": "https://tuxnest.pages.dev/worlds-first-local-ai-ecosystem/",
+      "title": "TuxNest Ecosystem | Products, GPU Workflows & Roadmap",
+      "description": "Explore TuxNest Desktop, the VS Code extension, local AI models, authorized remote GPU workflows and upcoming applications from India."
+    }
+  ]
+}
