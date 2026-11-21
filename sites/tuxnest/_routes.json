@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "include": [
+    "/plugin-success",
+    "/plugin-success/",
+    "/plugin-auth",
+    "/plugin-auth/"
+  ],
+  "exclude": []
+}
