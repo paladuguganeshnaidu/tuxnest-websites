@@ -48,3 +48,12 @@ Planned: Native macOS and Linux Desktop qualification; Antigravity integration; 
 - Can I use TuxNest Desktop on Linux? The Linux workspace is a planned product direction. No dedicated Linux installer is offered by the Linux product site. Consult the roadmap and verified downloads.
 
 Source: https://tuxnestdesktop.pages.dev/#product-answers
+
+## Local AI work and evaluation guides
+
+- [Local AI ecosystem for personal assistant, writer, researcher, coder and data analyst](https://tuxnest.pages.dev/local-ai-assistant/)
+- [Best local AI agent ecosystem: how to choose | TuxNest](https://tuxnest.pages.dev/choose-local-ai-agent/)
+- [Offline AI agent for Windows: personal assistant, writer, researcher, coder and data analyst](https://tuxnestdesktop.pages.dev/offline-ai-agent/)
+- [India-built hybrid local AI agent with remote GPU | TuxNest Desktop](https://tuxnestdesktop.pages.dev/hybrid-local-ai-agent/)
+- [India-built local AI agent VS Code extension | TuxNest](https://tuxnestforvscode.pages.dev/local-ai-coding-agent/)
+- [Local AI agent for Linux: personal assistant, writer, researcher, coder and data analyst | Coming soon](https://tuxnestlinux.pages.dev/local-ai-agent/)

@@ -272,6 +272,11 @@
       "url": "https://tuxnestforvscode.pages.dev/vscode/",
       "title": "TuxNest for VS Code for VS Code | India-built hybrid local AI agent extension",
       "description": "The TuxNest VS Code agent is one part of India-built plug-and-play hybrid AI agent ecosystem, created by Paladugu Ganesh Naidu. Run AI coding locally with Ollama or connect to your own remote GPU and compatible endpoint."
+    },
+    {
+      "url": "https://tuxnestforvscode.pages.dev/local-ai-coding-agent/",
+      "title": "India-built local AI agent VS Code extension | TuxNest",
+      "description": "TuxNest for VS Code connects local Ollama or authorized SSH-hosted Ollama to project-aware coding workflows."
     }
   ],
   "official_product_sites": [
@@ -311,6 +316,32 @@
       "question": "What happens to source code when I use remote inference?",
       "answer": "Selected prompts and context are sent to the configured remote endpoint; local inference and remote inference have different data boundaries. Review the security documentation before connecting.",
       "source": "https://tuxnestforvscode.pages.dev/#product-answers"
+    }
+  ],
+  "workflow_guides": [
+    {
+      "url": "https://tuxnest.pages.dev/local-ai-assistant/",
+      "title": "Local AI ecosystem for personal assistant, writer, researcher, coder and data analyst"
+    },
+    {
+      "url": "https://tuxnest.pages.dev/choose-local-ai-agent/",
+      "title": "Best local AI agent ecosystem: how to choose | TuxNest"
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/offline-ai-agent/",
+      "title": "Offline AI agent for Windows: personal assistant, writer, researcher, coder and data analyst"
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/hybrid-local-ai-agent/",
+      "title": "India-built hybrid local AI agent with remote GPU | TuxNest Desktop"
+    },
+    {
+      "url": "https://tuxnestforvscode.pages.dev/local-ai-coding-agent/",
+      "title": "India-built local AI agent VS Code extension | TuxNest"
+    },
+    {
+      "url": "https://tuxnestlinux.pages.dev/local-ai-agent/",
+      "title": "Local AI agent for Linux: personal assistant, writer, researcher, coder and data analyst | Coming soon"
     }
   ]
 }

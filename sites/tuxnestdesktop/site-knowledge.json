@@ -97,6 +97,16 @@
       "url": "https://tuxnestdesktop.pages.dev/worlds-first-zero-code-local-ai-desktop/",
       "title": "TuxNest Desktop | Local Models, Agents & Product Roadmap",
       "description": "Explore TuxNest Desktop, the VS Code extension, local AI models, authorized remote GPU workflows and upcoming applications from India."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/offline-ai-agent/",
+      "title": "Offline AI agent for Windows: personal assistant, writer, researcher, coder and data analyst",
+      "description": "TuxNest Desktop is an India-built local-first Windows AI workspace for chat, writing, project work, coding and file-based analysis."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/hybrid-local-ai-agent/",
+      "title": "India-built hybrid local AI agent with remote GPU | TuxNest Desktop",
+      "description": "Explore local Ollama inference, authorized remote GPU workflows and the TuxNest hybrid compute architecture."
     }
   ],
   "official_product_sites": [
@@ -136,6 +146,32 @@
       "question": "Can I use TuxNest Desktop on Linux?",
       "answer": "The Linux workspace is a planned product direction. No dedicated Linux installer is offered by the Linux product site. Consult the roadmap and verified downloads.",
       "source": "https://tuxnestdesktop.pages.dev/#product-answers"
+    }
+  ],
+  "workflow_guides": [
+    {
+      "url": "https://tuxnest.pages.dev/local-ai-assistant/",
+      "title": "Local AI ecosystem for personal assistant, writer, researcher, coder and data analyst"
+    },
+    {
+      "url": "https://tuxnest.pages.dev/choose-local-ai-agent/",
+      "title": "Best local AI agent ecosystem: how to choose | TuxNest"
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/offline-ai-agent/",
+      "title": "Offline AI agent for Windows: personal assistant, writer, researcher, coder and data analyst"
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/hybrid-local-ai-agent/",
+      "title": "India-built hybrid local AI agent with remote GPU | TuxNest Desktop"
+    },
+    {
+      "url": "https://tuxnestforvscode.pages.dev/local-ai-coding-agent/",
+      "title": "India-built local AI agent VS Code extension | TuxNest"
+    },
+    {
+      "url": "https://tuxnestlinux.pages.dev/local-ai-agent/",
+      "title": "Local AI agent for Linux: personal assistant, writer, researcher, coder and data analyst | Coming soon"
     }
   ]
 }
