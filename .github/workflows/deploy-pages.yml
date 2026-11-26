@@ -52,7 +52,10 @@ jobs:
       - name: Verify Linux crawler files and routes
         if: matrix.project == 'tuxnestlinux'
         run: |
-          for path in / /features/ /hardware/ /faq/ /robots.txt /sitemap.xml /llms.txt /llms-full.txt /site-knowledge.json; do
+          for path in / /features/ /hardware/ /faq/ /local-ai-agent/ /robots.txt /sitemap.xml /llms.txt /llms-full.txt /site-knowledge.json; do
             curl --fail --silent --show-error --retry 3 --max-time 30 "https://tuxnestlinux.pages.dev$path" -o /dev/null
           done
           test "$(curl -s -o /dev/null -w '%{http_code}' https://tuxnestlinux.pages.dev/missing-page-verification-1729)" = 404
+
+      - name: Notify IndexNow after verified deployment
+        run: python3 scripts/submit_indexnow.py ${{ matrix.project }}
