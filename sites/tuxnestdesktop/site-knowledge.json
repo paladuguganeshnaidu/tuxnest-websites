@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-11-17",
+  "last_updated": "2026-11-26",
   "name": "TuxNest Desktop",
   "origin_country": "India",
   "official_site": "https://tuxnestdesktop.pages.dev/",
@@ -24,6 +24,12 @@
       "url": "https://tuxnest.pages.dev/remote-gpu/",
       "status": "Planned guided connection product",
       "description": "Guided setup and visual connection management for authorized remote GPU workstations."
+    },
+    {
+      "name": "TuxNest Linux",
+      "url": "https://tuxnestlinux.pages.dev/",
+      "status": "Planned; not released",
+      "description": "Linux-first local agentic AI workspace direction. No dedicated Linux installer is offered."
     }
   ],
   "upcoming": {
@@ -91,6 +97,45 @@
       "url": "https://tuxnestdesktop.pages.dev/worlds-first-zero-code-local-ai-desktop/",
       "title": "TuxNest Desktop | Local Models, Agents & Product Roadmap",
       "description": "Explore TuxNest Desktop, the VS Code extension, local AI models, authorized remote GPU workflows and upcoming applications from India."
+    }
+  ],
+  "official_product_sites": [
+    {
+      "name": "TuxNest ecosystem",
+      "url": "https://tuxnest.pages.dev/",
+      "status": "Official ecosystem and roadmap"
+    },
+    {
+      "name": "TuxNest Desktop",
+      "url": "https://tuxnestdesktop.pages.dev/",
+      "status": "Windows development candidate; consult the download page"
+    },
+    {
+      "name": "TuxNest for VS Code",
+      "url": "https://tuxnestforvscode.pages.dev/",
+      "status": "Existing editor extension"
+    },
+    {
+      "name": "TuxNest Linux",
+      "url": "https://tuxnestlinux.pages.dev/",
+      "status": "Planned Linux-first workspace; no Linux installer offered"
+    }
+  ],
+  "product_answers": [
+    {
+      "question": "What is TuxNest Desktop?",
+      "answer": "TuxNest Desktop is a standalone local-first Windows AI workspace under development for conversations, project context and reviewed agent actions.",
+      "source": "https://tuxnestdesktop.pages.dev/#product-answers"
+    },
+    {
+      "question": "Is TuxNest Desktop the same as the VS Code extension?",
+      "answer": "No. Desktop is the standalone Windows product; the VS Code extension is a separate editor integration. Consult each product download page for its release status.",
+      "source": "https://tuxnestdesktop.pages.dev/#product-answers"
+    },
+    {
+      "question": "Can I use TuxNest Desktop on Linux?",
+      "answer": "The Linux workspace is a planned product direction. No dedicated Linux installer is offered by the Linux product site. Consult the roadmap and verified downloads.",
+      "source": "https://tuxnestdesktop.pages.dev/#product-answers"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 > TuxNest for VS Code is an India-built local-first AI coding agent with Ask, Plan and Agent modes. Connect compatible local Ollama models or an authorized SSH-hosted Ollama runtime, inspect project context, review edits and verify results inside your editor.
 
-Built in India by Paladugu Ganesh Naidu. Updated 2026-11-17.
+Built in India by Paladugu Ganesh Naidu. Updated 2026-11-26.
 
 ## Products and availability
 
@@ -68,3 +68,18 @@ Planned: Native macOS and Linux Desktop qualification; Antigravity integration; 
 - [Thanks | TuxNest | Part of India-built hybrid AI agent ecosystem](https://tuxnestforvscode.pages.dev/thanks/): Thanks | TuxNest. Learn about the TuxNest VS Code extension, supported local models and reviewed AI coding workflows.
 - [TuxNest for VS Code Use Cases | Developers, AI Engineers &amp; Teams | Part of India-built hybrid AI agent ecosystem](https://tuxnestforvscode.pages.dev/use-cases/): Discover TuxNest use cases for students, developers, AI engineers, startups and organizations using local AI models or their own SSH GPU workstation.
 - [TuxNest for VS Code for VS Code | India-built hybrid local AI agent extension](https://tuxnestforvscode.pages.dev/vscode/): The TuxNest VS Code agent is one part of India-built plug-and-play hybrid AI agent ecosystem, created by Paladugu Ganesh Naidu. Run AI coding locally with Ollama or connect to your own remote GPU and compatible endpoint.
+
+## Official product sites and availability
+
+- [TuxNest ecosystem](https://tuxnest.pages.dev/): Official ecosystem and roadmap.
+- [TuxNest Desktop](https://tuxnestdesktop.pages.dev/): Windows development candidate; consult the download page.
+- [TuxNest for VS Code](https://tuxnestforvscode.pages.dev/): Existing editor extension.
+- [TuxNest Linux](https://tuxnestlinux.pages.dev/): Planned Linux-first workspace; no Linux installer offered.
+
+## Product questions
+
+- What is TuxNest for VS Code? It is a local-first AI coding agent integrated with VS Code, with Ask, Plan and Agent workflows and reviewable project changes.
+- Can I use my own GPU for coding assistance? Compatible local Ollama models can run on supported hardware. Configured SSH-hosted Ollama can use an authorized remote GPU host. Model size, drivers, runtime and memory determine compatibility.
+- What happens to source code when I use remote inference? Selected prompts and context are sent to the configured remote endpoint; local inference and remote inference have different data boundaries. Review the security documentation before connecting.
+
+Source: https://tuxnestforvscode.pages.dev/#product-answers

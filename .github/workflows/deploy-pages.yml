@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [tuxnest, tuxnestdesktop, tuxnestforvscode]
+        project: [tuxnest, tuxnestdesktop, tuxnestforvscode, tuxnestlinux]
     env:
       CLOUDFLARE_ACCOUNT_ID: bff080445a634be21049bdf2b88fcff3
     steps:
@@ -47,4 +47,12 @@ jobs:
           command: pages deploy sites/${{ matrix.project }} --project-name=${{ matrix.project }} --branch=main --commit-hash=${{ github.sha }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
       - name: Verify published pages and crawler files
+        if: matrix.project != 'tuxnestlinux'
         run: python3 scripts/verify_live.py ${{ matrix.project }}
+      - name: Verify Linux crawler files and routes
+        if: matrix.project == 'tuxnestlinux'
+        run: |
+          for path in / /features/ /hardware/ /faq/ /robots.txt /sitemap.xml /llms.txt /llms-full.txt /site-knowledge.json; do
+            curl --fail --silent --show-error --retry 3 --max-time 30 "https://tuxnestlinux.pages.dev$path" -o /dev/null
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://tuxnestlinux.pages.dev/missing-page-verification-1729)" = 404

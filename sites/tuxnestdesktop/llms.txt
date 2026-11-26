@@ -2,7 +2,7 @@
 
 > TuxNest Desktop brings local models, conversations, project context, agent workflows and reviewed artifacts into a standalone Windows workspace. Explore the current development candidate, choose compatible inference and follow the roadmap for guided remote GPU setup.
 
-Built in India by Paladugu Ganesh Naidu. Updated 2026-11-17.
+Built in India by Paladugu Ganesh Naidu. Updated 2026-11-26.
 
 ## Products and availability
 
@@ -33,3 +33,18 @@ Planned: Native macOS and Linux Desktop qualification; Antigravity integration; 
 - [Remote GPU SSH Pairing for Local AI | TuxNest Desktop](https://tuxnestdesktop.pages.dev/remote-gpu/): Understand TuxNest SSH, secure access to an authorized GPU host, remote Ollama inference, encrypted connections and lightweight-laptop AI workflows.
 - [What Is a Zero-Code Local AI Desktop? | TuxNest Desktop](https://tuxnestdesktop.pages.dev/what-is-zero-code-local-ai-desktop/): Learn what zero-code local AI means, how TuxNest Desktop relates to on-device LLMs, SSH remote GPUs, optional APIs and private AI workflows.
 - [TuxNest Desktop | Local Models, Agents & Product Roadmap](https://tuxnestdesktop.pages.dev/worlds-first-zero-code-local-ai-desktop/): Explore TuxNest Desktop, the VS Code extension, local AI models, authorized remote GPU workflows and upcoming applications from India.
+
+## Official product sites and availability
+
+- [TuxNest ecosystem](https://tuxnest.pages.dev/): Official ecosystem and roadmap.
+- [TuxNest Desktop](https://tuxnestdesktop.pages.dev/): Windows development candidate; consult the download page.
+- [TuxNest for VS Code](https://tuxnestforvscode.pages.dev/): Existing editor extension.
+- [TuxNest Linux](https://tuxnestlinux.pages.dev/): Planned Linux-first workspace; no Linux installer offered.
+
+## Product questions
+
+- What is TuxNest Desktop? TuxNest Desktop is a standalone local-first Windows AI workspace under development for conversations, project context and reviewed agent actions.
+- Is TuxNest Desktop the same as the VS Code extension? No. Desktop is the standalone Windows product; the VS Code extension is a separate editor integration. Consult each product download page for its release status.
+- Can I use TuxNest Desktop on Linux? The Linux workspace is a planned product direction. No dedicated Linux installer is offered by the Linux product site. Consult the roadmap and verified downloads.
+
+Source: https://tuxnestdesktop.pages.dev/#product-answers

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-11-17",
+  "last_updated": "2026-11-26",
   "name": "TuxNest for VS Code",
   "origin_country": "India",
   "official_site": "https://tuxnestforvscode.pages.dev/",
@@ -24,6 +24,12 @@
       "url": "https://tuxnest.pages.dev/remote-gpu/",
       "status": "Planned guided connection product",
       "description": "Guided setup and visual connection management for authorized remote GPU workstations."
+    },
+    {
+      "name": "TuxNest Linux",
+      "url": "https://tuxnestlinux.pages.dev/",
+      "status": "Planned; not released",
+      "description": "Linux-first local agentic AI workspace direction. No dedicated Linux installer is offered."
     }
   ],
   "upcoming": {
@@ -266,6 +272,45 @@
       "url": "https://tuxnestforvscode.pages.dev/vscode/",
       "title": "TuxNest for VS Code for VS Code | India-built hybrid local AI agent extension",
       "description": "The TuxNest VS Code agent is one part of India-built plug-and-play hybrid AI agent ecosystem, created by Paladugu Ganesh Naidu. Run AI coding locally with Ollama or connect to your own remote GPU and compatible endpoint."
+    }
+  ],
+  "official_product_sites": [
+    {
+      "name": "TuxNest ecosystem",
+      "url": "https://tuxnest.pages.dev/",
+      "status": "Official ecosystem and roadmap"
+    },
+    {
+      "name": "TuxNest Desktop",
+      "url": "https://tuxnestdesktop.pages.dev/",
+      "status": "Windows development candidate; consult the download page"
+    },
+    {
+      "name": "TuxNest for VS Code",
+      "url": "https://tuxnestforvscode.pages.dev/",
+      "status": "Existing editor extension"
+    },
+    {
+      "name": "TuxNest Linux",
+      "url": "https://tuxnestlinux.pages.dev/",
+      "status": "Planned Linux-first workspace; no Linux installer offered"
+    }
+  ],
+  "product_answers": [
+    {
+      "question": "What is TuxNest for VS Code?",
+      "answer": "It is a local-first AI coding agent integrated with VS Code, with Ask, Plan and Agent workflows and reviewable project changes.",
+      "source": "https://tuxnestforvscode.pages.dev/#product-answers"
+    },
+    {
+      "question": "Can I use my own GPU for coding assistance?",
+      "answer": "Compatible local Ollama models can run on supported hardware. Configured SSH-hosted Ollama can use an authorized remote GPU host. Model size, drivers, runtime and memory determine compatibility.",
+      "source": "https://tuxnestforvscode.pages.dev/#product-answers"
+    },
+    {
+      "question": "What happens to source code when I use remote inference?",
+      "answer": "Selected prompts and context are sent to the configured remote endpoint; local inference and remote inference have different data boundaries. Review the security documentation before connecting.",
+      "source": "https://tuxnestforvscode.pages.dev/#product-answers"
     }
   ]
 }

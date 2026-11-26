@@ -2,7 +2,7 @@
 
 > TuxNest brings local-first AI development into one ecosystem: a VS Code coding agent, a standalone Windows Desktop workspace and a roadmap for guided remote GPU connections. Choose compatible models, inspect project context, review changes and keep control of where inference runs.
 
-Built in India by Paladugu Ganesh Naidu. Updated 2026-11-17.
+Built in India by Paladugu Ganesh Naidu. Updated 2026-11-26.
 
 ## Products and availability
 
@@ -44,3 +44,18 @@ Planned: Native macOS and Linux Desktop qualification; Antigravity integration; 
 - [TuxNest Community & Acknowledgements](https://tuxnest.pages.dev/thanks/): Acknowledgements to the developer and open-source ecosystem that make local AI tools and model runtimes possible.
 - [TuxNest for VS Code | Local AI Developer Agents](https://tuxnest.pages.dev/vscode/): Explore the existing TuxNest VS Code AI coding assistant: Ask, Plan, Agent, local Ollama and SSH remote inference.
 - [TuxNest Ecosystem | Products, GPU Workflows & Roadmap](https://tuxnest.pages.dev/worlds-first-local-ai-ecosystem/): Explore TuxNest Desktop, the VS Code extension, local AI models, authorized remote GPU workflows and upcoming applications from India.
+
+## Official product sites and availability
+
+- [TuxNest ecosystem](https://tuxnest.pages.dev/): Official ecosystem and roadmap.
+- [TuxNest Desktop](https://tuxnestdesktop.pages.dev/): Windows development candidate; consult the download page.
+- [TuxNest for VS Code](https://tuxnestforvscode.pages.dev/): Existing editor extension.
+- [TuxNest Linux](https://tuxnestlinux.pages.dev/): Planned Linux-first workspace; no Linux installer offered.
+
+## Product questions
+
+- What is TuxNest and who builds it? TuxNest is an India-built local-first AI ecosystem created by Paladugu Ganesh Naidu. Its existing VS Code extension and Windows Desktop development track have distinct product sites.
+- Which TuxNest product should I use? Use TuxNest for VS Code for editor-based coding workflows; consult the Desktop download page for the standalone Windows candidate. The Linux site describes a planned Linux workspace, not a released installer.
+- Does TuxNest keep all data on my device? Not in every configuration. Local inference runs on the selected local runtime; authorized remote GPU or provider API routes send selected prompts and context to the chosen endpoint.
+
+Source: https://tuxnest.pages.dev/#product-answers

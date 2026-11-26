@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-11-17",
+  "last_updated": "2026-11-26",
   "name": "TuxNest",
   "origin_country": "India",
   "official_site": "https://tuxnest.pages.dev/",
@@ -24,6 +24,12 @@
       "url": "https://tuxnest.pages.dev/remote-gpu/",
       "status": "Planned guided connection product",
       "description": "Guided setup and visual connection management for authorized remote GPU workstations."
+    },
+    {
+      "name": "TuxNest Linux",
+      "url": "https://tuxnestlinux.pages.dev/",
+      "status": "Planned; not released",
+      "description": "Linux-first local agentic AI workspace direction. No dedicated Linux installer is offered."
     }
   ],
   "upcoming": {
@@ -146,6 +152,45 @@
       "url": "https://tuxnest.pages.dev/worlds-first-local-ai-ecosystem/",
       "title": "TuxNest Ecosystem | Products, GPU Workflows & Roadmap",
       "description": "Explore TuxNest Desktop, the VS Code extension, local AI models, authorized remote GPU workflows and upcoming applications from India."
+    }
+  ],
+  "official_product_sites": [
+    {
+      "name": "TuxNest ecosystem",
+      "url": "https://tuxnest.pages.dev/",
+      "status": "Official ecosystem and roadmap"
+    },
+    {
+      "name": "TuxNest Desktop",
+      "url": "https://tuxnestdesktop.pages.dev/",
+      "status": "Windows development candidate; consult the download page"
+    },
+    {
+      "name": "TuxNest for VS Code",
+      "url": "https://tuxnestforvscode.pages.dev/",
+      "status": "Existing editor extension"
+    },
+    {
+      "name": "TuxNest Linux",
+      "url": "https://tuxnestlinux.pages.dev/",
+      "status": "Planned Linux-first workspace; no Linux installer offered"
+    }
+  ],
+  "product_answers": [
+    {
+      "question": "What is TuxNest and who builds it?",
+      "answer": "TuxNest is an India-built local-first AI ecosystem created by Paladugu Ganesh Naidu. Its existing VS Code extension and Windows Desktop development track have distinct product sites.",
+      "source": "https://tuxnest.pages.dev/#product-answers"
+    },
+    {
+      "question": "Which TuxNest product should I use?",
+      "answer": "Use TuxNest for VS Code for editor-based coding workflows; consult the Desktop download page for the standalone Windows candidate. The Linux site describes a planned Linux workspace, not a released installer.",
+      "source": "https://tuxnest.pages.dev/#product-answers"
+    },
+    {
+      "question": "Does TuxNest keep all data on my device?",
+      "answer": "Not in every configuration. Local inference runs on the selected local runtime; authorized remote GPU or provider API routes send selected prompts and context to the chosen endpoint.",
+      "source": "https://tuxnest.pages.dev/#product-answers"
     }
   ]
 }
