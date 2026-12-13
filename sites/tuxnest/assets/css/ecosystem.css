@@ -17,3 +17,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #82
 @media(max-width:1100px){.new-nav a{font-size:11px;padding:8px}.new-brand{font-size:17px}}
 @media(max-width:800px){.new-menu{display:block}.new-nav{display:none;position:absolute;top:76px;left:0;right:0;background:white;border-bottom:1px solid #dbe3ef;padding:15px 22px;box-shadow:0 20px 30px #0b233414}.new-nav.is-open{display:grid;grid-template-columns:1fr 1fr}.new-nav a{font-size:14px}.new-hero-grid{grid-template-columns:1fr}.new-mascot{max-width:400px;margin:auto}.new-grid,.new-flow,.new-status{grid-template-columns:1fr}.new-hero{padding:48px 0 60px}.new-section{padding:56px 0}}
 @media(prefers-reduced-motion:reduce){.new-mascot img{animation:none}.new-button{transition:none}}
+
+/* PillNav: shared ecosystem navigation, native CSS port of the reference. */
+.new-header-inner{gap:16px}
+.new-header .new-brand{gap:9px}
+.new-header .new-brand img{border-radius:50%;background:#1a1a1b;padding:4px;box-sizing:content-box;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.new-header .new-brand:hover img,.new-header .new-brand:focus-visible img{transform:rotate(360deg)}
+.new-header .new-nav{--pill-base:#1a1a1b;display:flex;flex-wrap:nowrap;gap:4px;padding:6px;background:var(--pill-base);border-radius:999px;justify-content:center;animation:tn-pill-enter .55s cubic-bezier(.22,1,.36,1) both}
+.new-header .new-nav a{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:34px;padding:0 12px;background:#f9f9f9;color:#1a1a1b;font-weight:600;font-size:11px;transition:color .3s;border-radius:999px;text-decoration:none}
+.new-header .new-nav a::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-5%;width:180%;aspect-ratio:1;border-radius:50%;background:var(--pill-base);transform:translateX(-50%) scale(0);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.new-header .new-nav a:hover,.new-header .new-nav a:focus-visible{color:white;background:#f9f9f9}
+.new-header .new-nav a:hover::before,.new-header .new-nav a:focus-visible::before{transform:translateX(-50%) scale(1.2)}
+.new-header .new-nav a[aria-current="page"]::after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;background:currentColor;border-radius:50%;transform:translateX(-50%)}
+@keyframes tn-pill-enter{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:1100px){.new-header .new-menu{display:block;border-radius:999px;background:#1a1a1b;color:#fff;border:0;min-height:44px;padding:0 19px;cursor:pointer}.new-header .new-nav{display:none;position:absolute;top:100%;left:16px;right:16px;padding:8px;border-radius:24px;box-shadow:0 20px 40px #0002}.new-header .new-nav.is-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;animation:tn-pill-enter .25s ease-out}.new-header .new-nav a{white-space:normal;text-align:center;min-height:44px;font-size:13px}}
+@media(max-width:380px){.new-header .new-nav.is-open{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.new-header .new-nav,.new-header .new-nav.is-open{animation:none}.new-header .new-nav a,.new-header .new-nav a::before,.new-header .new-brand img{transition:none}.new-header .new-brand:hover img,.new-header .new-brand:focus-visible img{transform:none}}
