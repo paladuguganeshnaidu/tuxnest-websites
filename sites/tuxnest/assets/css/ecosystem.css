@@ -33,3 +33,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #82
 @media(max-width:1100px){.new-header .new-menu{display:block;border-radius:999px;background:#1a1a1b;color:#fff;border:0;min-height:44px;padding:0 19px;cursor:pointer}.new-header .new-nav{display:none;position:absolute;top:100%;left:16px;right:16px;padding:8px;border-radius:24px;box-shadow:0 20px 40px #0002}.new-header .new-nav.is-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;animation:tn-pill-enter .25s ease-out}.new-header .new-nav a{white-space:normal;text-align:center;min-height:44px;font-size:13px}}
 @media(max-width:380px){.new-header .new-nav.is-open{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.new-header .new-nav,.new-header .new-nav.is-open{animation:none}.new-header .new-nav a,.new-header .new-nav a::before,.new-header .new-brand img{transition:none}.new-header .new-brand:hover img,.new-header .new-brand:focus-visible img{transform:none}}
+
+/* Aurora hero + LightBeam controls: native CSS port, no framework dependencies. */
+@property --tn-beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes tn-beam-spin{to{--tn-beam-angle:360deg}}
+.new-button,.new-button.outline{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;border-radius:999px;background:linear-gradient(#101018,#101018) padding-box,conic-gradient(from var(--tn-beam-angle),#333344 0%,#333344 28%,#8b5cf6 40%,#06b6d4 50%,#8b5cf6 60%,#333344 72%) border-box;color:#fff;min-height:46px;padding:12px 22px;box-shadow:0 5px 22px -9px #8b5cf680;animation:tn-beam-spin 2.8s linear infinite;transition:transform .2s,box-shadow .3s}
+.new-button.outline{background:linear-gradient(#252534,#252534) padding-box,conic-gradient(from var(--tn-beam-angle),#454555 0%,#454555 28%,#8b5cf6 40%,#06b6d4 50%,#8b5cf6 60%,#454555 72%) border-box}
+.new-button::before{content:"";position:absolute;inset:1px;border-radius:inherit;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#8b5cf655,transparent 72%);opacity:0;transition:opacity .35s;pointer-events:none}
+.new-button:hover,.new-button.outline:hover{color:#fff;transform:scale(1.02);box-shadow:0 5px 24px -5px #8b5cf680}
+.new-button:hover::before,.new-button:focus-visible::before{opacity:1}
+.new-button:active{transform:scale(.98)}
+.aurora-hero{background:#faf9f6;overflow:hidden;isolation:isolate}
+.aurora-hero .new-hero-grid{position:relative}
+.aurora-hero .new-mascot::before{background:radial-gradient(ellipse,#d9deff70 0%,transparent 72%);inset:0}
+.aurora-character{display:block;width:100%;max-width:560px;height:auto;overflow:visible;animation:tn-float 9s ease-in-out infinite}
+.aurora-character .aurora-flow{transform-origin:50% 50%;animation:tn-aurora-flow 15s ease-in-out infinite alternate}
+@keyframes tn-aurora-flow{from{transform:rotate(-12deg) scale(.96)}to{transform:rotate(12deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.new-button,.new-button.outline,.aurora-character,.aurora-character .aurora-flow{animation:none;transition:none}.new-button:hover,.new-button:active{transform:none}}
