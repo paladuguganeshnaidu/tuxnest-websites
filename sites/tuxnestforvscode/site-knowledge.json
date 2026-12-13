@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-11-26",
+  "last_updated": "2026-12-13",
   "name": "TuxNest for VS Code",
   "origin_country": "India",
   "official_site": "https://tuxnestforvscode.pages.dev/",
@@ -190,8 +190,8 @@
     },
     {
       "url": "https://tuxnestforvscode.pages.dev/",
-      "title": "TuxNest for VS Code | Local AI Coding Agent & Remote GPU",
-      "description": "India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results."
+      "title": "TuxNest for VS Code | India-Built Plug-and-Play Hybrid AI Coding Agent",
+      "description": "Explore the India-built TuxNest VS Code coding agent: local Ollama, authorized SSH-hosted GPU inference, Ask, Plan and Agent workflows, and reviewed code changes."
     },
     {
       "url": "https://tuxnestforvscode.pages.dev/legal/",
@@ -277,6 +277,26 @@
       "url": "https://tuxnestforvscode.pages.dev/local-ai-coding-agent/",
       "title": "India-built local AI agent VS Code extension | TuxNest",
       "description": "TuxNest for VS Code connects local Ollama or authorized SSH-hosted Ollama to project-aware coding workflows."
+    },
+    {
+      "url": "https://tuxnestforvscode.pages.dev/plugin-and-play/",
+      "title": "TuxNest for VS Code | Plug-and-Play Local AI Agent & Plugin Ecosystem",
+      "description": "Understand TuxNest for VS Code plugin and MCP direction, model selection, permission-aware tools, and hybrid local AI workflows."
+    },
+    {
+      "url": "https://tuxnestforvscode.pages.dev/benchmarks/",
+      "title": "TuxNest for VS Code Benchmarks | Local AI Agent Evaluation & Evidence",
+      "description": "Review the proposed TuxNest benchmark methodology for small local models, remote GPUs, agent completion, recovery, resource use and verified results."
+    },
+    {
+      "url": "https://tuxnestforvscode.pages.dev/enterprise-readiness/",
+      "title": "TuxNest for VS Code Enterprise Readiness | AI Security, Governance & Compute",
+      "description": "Evaluate TuxNest for enterprise local AI: data flow, permissions, remote GPU trust, auditability, recovery and qualification boundaries."
+    },
+    {
+      "url": "https://tuxnestforvscode.pages.dev/choosing-a-local-ai-agent/",
+      "title": "How to Choose the Best Local or Hybrid AI Agent | TuxNest for VS Code",
+      "description": "Compare local AI agents for desktop and VS Code by hardware fit, remote GPU support, plugin permissions, privacy, cost and reproducible performance."
     }
   ],
   "official_product_sites": [
@@ -343,5 +363,11 @@
       "url": "https://tuxnestlinux.pages.dev/local-ai-agent/",
       "title": "Local AI agent for Linux: personal assistant, writer, researcher, coder and data analyst | Coming soon"
     }
-  ]
+  ],
+  "brand_logo": "https://tuxnest.pages.dev/assets/media/tuxnest-icon.png",
+  "enterprise_evaluation": {
+    "status": "Qualification required; not a certification",
+    "benchmark_status": "No measured comparative scores published",
+    "source": "https://github.com/paladuguganeshnaidu/tuxnestdesktop/blob/main/docs/MASTER_DEVELOPMENT_RECORD.md"
+  }
 }

@@ -767,3 +767,10 @@ Source: https://tuxnest.pages.dev/#product-answers
 - [India-built hybrid local AI agent with remote GPU | TuxNest Desktop](https://tuxnestdesktop.pages.dev/hybrid-local-ai-agent/)
 - [India-built local AI agent VS Code extension | TuxNest](https://tuxnestforvscode.pages.dev/local-ai-coding-agent/)
 - [Local AI agent for Linux: personal assistant, writer, researcher, coder and data analyst | Coming soon](https://tuxnestlinux.pages.dev/local-ai-agent/)
+
+## Plugin, benchmark and enterprise evaluation
+- [Plugin & play](https://tuxnest.pages.dev/plugin-and-play/)
+- [Benchmarks & evidence](https://tuxnest.pages.dev/benchmarks/)
+- [Enterprise readiness](https://tuxnest.pages.dev/enterprise-readiness/)
+- [Choosing an AI agent](https://tuxnest.pages.dev/choosing-a-local-ai-agent/)
+India-built product direction; no unsupported India-first, best-agent, benchmark or certification claims. Product-specific qualification and released functionality are distinguished.

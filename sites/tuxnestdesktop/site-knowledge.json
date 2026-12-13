@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-11-26",
+  "last_updated": "2026-12-13",
   "name": "TuxNest Desktop",
   "origin_country": "India",
   "official_site": "https://tuxnestdesktop.pages.dev/",
@@ -70,8 +70,8 @@
     },
     {
       "url": "https://tuxnestdesktop.pages.dev/",
-      "title": "TuxNest Desktop | India-Built Local AI Workspace for Windows",
-      "description": "An India-built Windows AI workspace for local Ollama models, project context, agent workflows and reviewed artifacts. Explore downloads and remote GPU plans."
+      "title": "TuxNest Desktop | India-Built Plug-and-Play Hybrid Local AI Agent",
+      "description": "Explore TuxNest Desktop, an India-built local-first Windows AI agent with plugin and MCP development, reviewed workflows, local models and remote GPU architecture."
     },
     {
       "url": "https://tuxnestdesktop.pages.dev/privacy/",
@@ -107,6 +107,26 @@
       "url": "https://tuxnestdesktop.pages.dev/hybrid-local-ai-agent/",
       "title": "India-built hybrid local AI agent with remote GPU | TuxNest Desktop",
       "description": "Explore local Ollama inference, authorized remote GPU workflows and the TuxNest hybrid compute architecture."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/plugin-and-play/",
+      "title": "TuxNest Desktop | Plug-and-Play Local AI Agent & Plugin Ecosystem",
+      "description": "Understand TuxNest Desktop plugin and MCP direction, model selection, permission-aware tools, and hybrid local AI workflows."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/benchmarks/",
+      "title": "TuxNest Desktop Benchmarks | Local AI Agent Evaluation & Evidence",
+      "description": "Review the proposed TuxNest benchmark methodology for small local models, remote GPUs, agent completion, recovery, resource use and verified results."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/enterprise-readiness/",
+      "title": "TuxNest Desktop Enterprise Readiness | AI Security, Governance & Compute",
+      "description": "Evaluate TuxNest for enterprise local AI: data flow, permissions, remote GPU trust, auditability, recovery and qualification boundaries."
+    },
+    {
+      "url": "https://tuxnestdesktop.pages.dev/choosing-a-local-ai-agent/",
+      "title": "How to Choose the Best Local or Hybrid AI Agent | TuxNest Desktop",
+      "description": "Compare local AI agents for desktop and VS Code by hardware fit, remote GPU support, plugin permissions, privacy, cost and reproducible performance."
     }
   ],
   "official_product_sites": [
@@ -173,5 +193,11 @@
       "url": "https://tuxnestlinux.pages.dev/local-ai-agent/",
       "title": "Local AI agent for Linux: personal assistant, writer, researcher, coder and data analyst | Coming soon"
     }
-  ]
+  ],
+  "brand_logo": "https://tuxnest.pages.dev/assets/media/tuxnest-icon.png",
+  "enterprise_evaluation": {
+    "status": "Qualification required; not a certification",
+    "benchmark_status": "No measured comparative scores published",
+    "source": "https://github.com/paladuguganeshnaidu/tuxnestdesktop/blob/main/docs/MASTER_DEVELOPMENT_RECORD.md"
+  }
 }
