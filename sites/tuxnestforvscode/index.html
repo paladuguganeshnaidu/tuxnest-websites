@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>TuxNest for VS Code | Local AI Coding Agent &amp; Remote GPU</title>
+  <title>TuxNest for VS Code | India’s First Local Agentic Coding Harness for Small LLMs</title>
   
   
   <meta name="theme-color" content="#ffffff">
@@ -13,117 +13,354 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" as="image" href="/assets/media/tuxnest-icon.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  
   
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style id="tuxnest-style-v3">
-.tuxnest-brand-v3{margin:1.35rem auto;max-width:1100px;padding:1rem 1.25rem;border:1px solid #dce4f4;border-radius:15px;box-sizing:border-box;line-height:1.6;background:linear-gradient(120deg,#fafcff,#f7faff)}
-.tuxnest-brand-v3 h2{font-size:clamp(1.18rem,2.6vw,1.8rem);margin:0 0 .5rem;color:#111827;line-height:1.3}
-.tuxnest-brand-v3 p{margin:.5rem 0;color:#334155}.tuxnest-brand-v3 nav{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
-.tuxnest-brand-v3 a,.tuxnest-credit-v3 a{color:#075cc7;text-decoration:underline;text-underline-offset:3px}
-.tuxnest-credit-v3{font-size:.84rem;text-align:center;padding:1rem;color:#48566d}
-</style>
-
-<meta name="author" content="Paladugu Ganesh Naidu"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="TuxNest for VS Code"><meta property="og:type" content="website"><style id="tn-hybrid-brand-css">
-.tn-content {color:var(--ink);background:#fff;font-family:inherit}
-.tn-content *{box-sizing:border-box}
-.tn-content .tn-wrap{width:min(calc(100% - 40px),var(--max,1240px));margin:0 auto}
-.tn-content .tn-hero{padding:clamp(58px,7vw,94px) 0;background:linear-gradient(130deg,#fff 40%,#edf4ff 100%)}
-.tn-content .tn-eyebrow{color:var(--accent,#1267e9);font-size:12px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;margin:0 0 18px}
-.tn-content h1{font-weight:650;font-size:clamp(39px,5.7vw,72px);line-height:1.08;letter-spacing:-.055em;max-width:1040px;margin:0 0 25px}
-.tn-content h2{font-weight:630;font-size:clamp(25px,3.5vw,40px);line-height:1.22;letter-spacing:-.035em;margin:0 0 19px}
-.tn-content h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:0 0 11px}
-.tn-content p{max-width:900px;color:#424b5a;line-height:1.8;margin:0 0 18px}
-.tn-content .tn-lead{font-size:clamp(17px,2vw,21px);line-height:1.7;color:#303b4d;max-width:860px}
-.tn-content .tn-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}
-.tn-content .tn-cta{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font-size:14px;font-weight:650;padding:11px 19px;border:1px solid var(--accent,#1267e9);background:var(--accent,#1267e9);color:white}
-.tn-content .tn-cta.secondary{background:white;border-color:#d4d6d9;color:#0b0b0c}
-.tn-content .tn-cta:hover{filter:brightness(.97)}
-.tn-content .tn-section{border-top:1px solid var(--line,#e7e8ea);padding:clamp(40px,6vw,72px) 0}
-.tn-content .tn-section:nth-of-type(even){background:var(--surface,#f6f7f8)}
-.tn-content .tn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
-.tn-content .tn-card{padding:24px;border:1px solid #e2e7ee;border-radius:17px;background:white}
-.tn-content .tn-card p{font-size:14px;line-height:1.75;color:#65707e;margin:0}
-.tn-content .tn-diagram{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:28px 0}
-.tn-content .tn-node{flex:1;min-width:185px;padding:21px;border:1px solid #d5e0ec;background:white;border-radius:14px}
-.tn-content .tn-node strong{display:block;margin-bottom:9px}
-.tn-content .tn-node span{color:#65707e;font-size:13px;line-height:1.6}
-.tn-content .tn-arrow{align-self:center;font-size:22px;color:var(--accent,#1267e9)}
-.tn-content .tn-linklist{display:flex;flex-wrap:wrap;gap:13px 22px;margin:25px 0}
-.tn-content .tn-linklist a{color:var(--accent,#1267e9);font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.tn-content .tn-disclosure{margin-top:20px;color:#606b7a;font-size:12px;max-width:920px}
-.tn-content .tn-note{border-left:3px solid #1267e9;background:#edf4ff;border-radius:0 13px 13px 0;padding:19px 22px;max-width:920px;color:#303b4d}
-.tn-content .tn-faq details{border-bottom:1px solid #e4e8ec;padding:16px 0}
-.tn-content .tn-faq summary{cursor:pointer;font-weight:650}
-.tn-content .tn-faq p{margin:12px 0 0}
-.tn-content .tn-brand{color:#536173;font-size:13px;margin-top:20px}
-.tn-content .tn-brand a{color:var(--accent,#1267e9);text-decoration:underline;text-underline-offset:3px}
-.tn-inline{background:#f6f9ff;border-block:1px solid #e5eaf1;padding:48px 0}
-.tn-inline .tn-lead{margin-bottom:23px}
-.tn-inline .tn-linklist{margin:16px 0}
-.tn-content a:focus-visible{outline:3px solid #1267e9;outline-offset:4px}
-@media(max-width:780px){.tn-content .tn-grid{grid-template-columns:1fr}.tn-content .tn-diagram{flex-direction:column}.tn-content .tn-arrow{transform:rotate(90deg);text-align:center}.tn-content .tn-card{padding:19px}}
-@media(prefers-reduced-motion:reduce){.tn-content *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="/assets/css/footer.css"><meta name="application-name" content="TuxNest for VS Code"><link rel="alternate" type="text/plain" href="/llms.txt" title="TuxNest for VS Code overview"><link rel="stylesheet" href="/assets/css/suite-links.css">
+<meta name="author" content="TuxNest"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="TuxNest for VS Code"><meta property="og:type" content="website"><meta name="application-name" content="TuxNest for VS Code"><link rel="alternate" type="text/plain" href="/llms.txt" title="TuxNest for VS Code overview">
 <link rel="canonical" href="https://tuxnestforvscode.pages.dev/">
-<meta name="description" content="India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results.">
+<meta name="description" content="TuxNest for VS Code is India’s First Local Agentic Coding Harness for Small LLMs. Use Ask, Plan, and Agent modes with local Ollama or encrypted SSH-hosted GPUs.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
-<meta property="og:title" content="TuxNest for VS Code | Local AI Coding Agent &amp; Remote GPU">
-<meta property="og:description" content="India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results.">
+<meta property="og:title" content="TuxNest for VS Code | India’s First Local Agentic Coding Harness for Small LLMs">
+<meta property="og:description" content="TuxNest for VS Code is India’s First Local Agentic Coding Harness for Small LLMs. Use Ask, Plan, and Agent modes with local Ollama or encrypted SSH-hosted GPUs.">
 <meta property="og:url" content="https://tuxnestforvscode.pages.dev/">
 <meta property="og:locale" content="en_IN">
-<meta name="twitter:title" content="TuxNest for VS Code | Local AI Coding Agent &amp; Remote GPU">
-<meta name="twitter:description" content="India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tuxnest.pages.dev/#organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/", "founder": {"@type": "Person", "name": "Paladugu Ganesh Naidu"}, "sameAs": ["https://github.com/paladuguganeshnaidu/tuxnest", "https://github.com/paladuguganeshnaidu/tuxnestdesktop"]}, {"@type": "WebSite", "@id": "https://tuxnestforvscode.pages.dev/#website", "name": "TuxNest for VS Code", "url": "https://tuxnestforvscode.pages.dev/", "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN"}, {"@type": "WebPage", "@id": "https://tuxnestforvscode.pages.dev/#webpage", "url": "https://tuxnestforvscode.pages.dev/", "name": "TuxNest for VS Code | Local AI Coding Agent & Remote GPU", "description": "India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results.", "isPartOf": {"@id": "https://tuxnestforvscode.pages.dev/#website"}, "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN", "dateModified": "2026-11-17"}, {"@type": "SoftwareApplication", "@id": "https://tuxnestforvscode.pages.dev/#software", "name": "TuxNest for VS Code", "url": "https://tuxnestforvscode.pages.dev/", "description": "Ask, Plan and Agent workflows, reviewable changes, local Ollama and configured SSH-hosted Ollama inference.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux (VS Code and compatible runtime required)", "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "isPartOf": {"@id": "https://tuxnest.pages.dev/#website"}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is TuxNest?", "acceptedAnswer": {"@type": "Answer", "text": "TuxNest is an India-built local-first AI ecosystem with a VS Code coding agent, a Windows Desktop development candidate and planned companion applications."}}, {"@type": "Question", "name": "Can TuxNest use my GPU?", "acceptedAnswer": {"@type": "Answer", "text": "Compatible local runtimes can use supported GPUs. Configured SSH-hosted Ollama can use an authorized remote workstation. Acceleration depends on the model, drivers, runtime and available memory."}}, {"@type": "Question", "name": "Is the VS Code extension a Windows EXE?", "acceptedAnswer": {"@type": "Answer", "text": "The VS Code product is an editor extension. TuxNest Desktop is the separate standalone Windows application. Use each product download page for the current package."}}, {"@type": "Question", "name": "What is coming next?", "acceptedAnswer": {"@type": "Answer", "text": "The roadmap includes TuxNest SSH guided connection management, native macOS and Linux Desktop qualification, Antigravity integration, and planned image, speech, video, visualization, research, web development and learning modules."}}, {"@type": "Question", "name": "Does local-first mean every request stays on my laptop?", "acceptedAnswer": {"@type": "Answer", "text": "Local-only inference processes model requests on the selected device. Remote GPU and optional provider API routes send selected prompts and context to the chosen endpoint."}}]}</script>
+<meta name="twitter:title" content="TuxNest for VS Code | India’s First Local Agentic Coding Harness for Small LLMs">
+<meta name="twitter:description" content="TuxNest for VS Code is India’s First Local Agentic Coding Harness for Small LLMs. Use Ask, Plan, and Agent modes with local Ollama or encrypted SSH-hosted GPUs.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tuxnest.pages.dev/#organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/"}, {"@type": "WebSite", "@id": "https://tuxnestforvscode.pages.dev/#website", "name": "TuxNest for VS Code", "url": "https://tuxnestforvscode.pages.dev/", "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN", "description": "TuxNest for VS Code is India’s First Local Agentic Coding Harness for Small LLMs. Use Ask, Plan, and Agent modes with local Ollama or encrypted SSH-hosted GPUs."}, {"@type": "WebPage", "@id": "https://tuxnestforvscode.pages.dev/#webpage", "url": "https://tuxnestforvscode.pages.dev/", "name": "TuxNest for VS Code | India’s First Local Agentic Coding Harness for Small LLMs", "description": "TuxNest for VS Code is India’s First Local Agentic Coding Harness for Small LLMs. Use Ask, Plan, and Agent modes with local Ollama or encrypted SSH-hosted GPUs.", "isPartOf": {"@id": "https://tuxnestforvscode.pages.dev/#website"}, "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "inLanguage": "en-IN", "dateModified": "2026-11-17"}, {"@type": "SoftwareApplication", "@id": "https://tuxnestforvscode.pages.dev/#software", "name": "TuxNest for VS Code", "url": "https://tuxnestforvscode.pages.dev/", "description": "TuxNest for VS Code is India’s First Local Agentic Coding Harness for Small LLMs. Use Ask, Plan, and Agent modes with local Ollama or encrypted SSH-hosted GPUs.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux (VS Code and compatible runtime required)", "publisher": {"@id": "https://tuxnest.pages.dev/#organization"}, "isPartOf": {"@id": "https://tuxnest.pages.dev/#website"}, "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What makes TuxNest unique in India’s AI ecosystem?", "acceptedAnswer": {"@type": "Answer", "text": "TuxNest is India’s First Hybrid-Compute Agentic AI Ecosystem. The suite includes TuxNest Desktop (India’s First Local Agentic AI Harness for Small LLMs), TuxNest for VS Code (India’s First Local Agentic Coding Harness for Small LLMs), and TuxNest Linux (India’s First Lightweight Agentic AI Harness for Linux)."}}, {"@type": "Question", "name": "How does TuxNest optimize Small LLMs (3B–14B) for real engineering work?", "acceptedAnswer": {"@type": "Answer", "text": "Instead of forcing massive cloud models for every step, TuxNest’s agentic harnesses structure Ask, Plan, and Agent execution with bounded workspace reads, diff-first previews, and real test verification so compact local models perform reliably."}}, {"@type": "Question", "name": "Can TuxNest offload inference to a remote GPU over SSH?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Keep your source files, IDE, and approvals on a lightweight laptop while securely tunneling model inference to an authorized desktop or server GPU over SSH."}}, {"@type": "Question", "name": "Where can I download TuxNest Desktop and TuxNest for VS Code?", "acceptedAnswer": {"@type": "Answer", "text": "Download TuxNest Desktop from the official Microsoft Store listing, and install TuxNest for VS Code from the Visual Studio Marketplace."}}, {"@type": "Question", "name": "Does TuxNest require paid cloud subscriptions or publisher servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Run completely offline on local Ollama loopback with zero cloud dependency, or connect your own free-tier or enterprise OpenAI-compatible API keys explicitly when needed."}}]}</script>
 <link rel="alternate" type="application/json" title="Product facts" href="/site-knowledge.json">
-<style id="tn-discovery-motion">@media(prefers-reduced-motion:no-preference){.tn-discovery-enter{animation:tn-discovery-in .55s cubic-bezier(.22,1,.36,1) both}@keyframes tn-discovery-in{from{opacity:.85;transform:translateY(9px)}to{opacity:1;transform:none}}.tn-discovery-link{transition:transform .2s,box-shadow .2s}.tn-discovery-link:hover{transform:translateY(-2px);box-shadow:0 6px 18px #1267e91c}}@media(prefers-reduced-motion:reduce){.tn-discovery-enter,.tn-discovery-link{animation:none!important;transition:none!important;transform:none!important}}</style></head>
-<body><div class="suite-bar" role="navigation" aria-label="TuxNest product websites"><span>TuxNest for VS Code</span><a href="https://tuxnest.pages.dev/">Ecosystem</a><a href="https://tuxnestdesktop.pages.dev/">Desktop</a><a href="/documentation/">VS Code docs</a></div>
+<link rel="stylesheet" href="/assets/css/tailwind-ui.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "TuxNest for VS Code | India’s First Local Agentic Coding Harness for Small LLMs — Working Demo & Intro", "description": "TuxNest for VS Code is India’s First Local Agentic Coding Harness for Small LLMs. Use Ask, Plan, and Agent modes with local Ollama or encrypted SSH-hosted GPUs.", "embedUrl": "https://www.youtube-nocookie.com/embed/KCp_XawG1fU?rel=0", "contentUrl": "https://www.youtube.com/watch?v=KCp_XawG1fU", "publisher": {"@type": "Organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/"}}</script>
+</head>
+<body class="bg-white text-zinc-900 antialiased">
 <a class="skip-link" href="#content">Skip to content</a>
-<div class="scroll-progress" aria-hidden="true"></div>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="/" aria-label="TuxNest home"><img src="/assets/media/tuxnest-icon.png" alt="" width="34" height="34"><span>TuxNest</span></a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="/" aria-current="page">Home</a>
-      <div class="nav-group"><button type="button">Product</button><div class="nav-popover"><a href="/vscode/">VS Code</a><a href="/product/">Ecosystem</a><a href="/models/">Models &amp; providers</a><a href="/gpu/">GPU connection</a><a href="/use-cases/">Use cases</a><a href="/releases/">Releases</a></div></div>
-      <a href="/documentation/">Docs</a>
-      <div class="nav-group"><button type="button">About</button><div class="nav-popover"><a href="/about/"><span>About TuxNest</span><small>Project and mission</small></a><a href="/support/"><span>Support</span><small>Setup and troubleshooting</small></a><a href="/creator/"><span>Creator</span><small>Paladugu Ganesh Naidu</small></a><a href="/thanks/"><span>Thanks</span><small>People behind the journey</small></a><a href="/legal/"><span>Copyright &amp; protection</span><small>License and brand use</small></a><a href="/brand/"><span>Brand system</span><small>Logo, color, type and motion</small></a></div></div>
-    </nav>
-    <div class="header-actions"><a class="button secondary" href="/download/">Download</a><button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button></div>
+<div class="bg-gradient-to-b from-indigo-600 to-indigo-700 text-white py-1.5 px-4 text-xs sm:text-sm" role="navigation" aria-label="TuxNest product suite">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2 font-medium">
+      <span>INDIA’S FIRST LOCAL AGENTIC CODING HARNESS FOR SMALL LLMS <span class="mx-1.5 text-indigo-200">·</span> <a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="underline underline-offset-4 font-semibold hover:text-indigo-100">VS Code Marketplace &#8599;</a></span>
+      <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide tabular-nums">VS CODE 1.106+</span>
+    </div>
+    <div class="hidden md:flex items-center gap-4"><a href="https://tuxnest.pages.dev/" class="text-indigo-100 hover:text-white text-xs transition-colors">Ecosystem</a><a href="https://tuxnestdesktop.pages.dev/" class="text-indigo-100 hover:text-white text-xs transition-colors">Desktop</a><a href="https://tuxnestforvscode.pages.dev/" class="font-semibold text-white underline underline-offset-4 text-xs transition-colors">VS Code</a><a href="https://tuxnestlinux.pages.dev/" class="text-indigo-100 hover:text-white text-xs transition-colors">Linux</a></div>
   </div>
+</div>
+<div class="tn-scroll-progress" aria-hidden="true"></div>
+<header class="sticky top-0 z-50 border-b border-zinc-200 bg-white/75 backdrop-blur-lg px-auto">
+  <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 border-x border-zinc-200 px-4">
+    <a href="/" class="inline-flex items-center gap-2.5 shrink-0" aria-label="TuxNest home"><img src="/assets/media/tuxnest-icon.png" width="32" height="32" alt="TuxNest" class="h-8 w-8 object-contain"><span class="font-urbanist text-xl font-bold tracking-tight text-zinc-950">tuxnest<span class="font-normal text-zinc-500 ml-1">vscode</span></span></a>
+    <div class="flex items-center gap-6">
+      <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation"><a href="/" class="inline-flex items-center text-sm transition-colors whitespace-nowrap font-medium text-zinc-950 underline underline-offset-8 decoration-zinc-900" aria-current="page">Home</a><a href="/vscode/" class="inline-flex items-center text-sm transition-colors whitespace-nowrap text-zinc-600 hover:text-zinc-950">Harness</a><a href="/documentation/" class="inline-flex items-center text-sm transition-colors whitespace-nowrap text-zinc-600 hover:text-zinc-950">Docs</a><a href="/models/" class="inline-flex items-center text-sm transition-colors whitespace-nowrap text-zinc-600 hover:text-zinc-950">Small LLMs</a><a href="/remote-gpu/" class="inline-flex items-center text-sm transition-colors whitespace-nowrap text-zinc-600 hover:text-zinc-950">Remote GPU<span class="group relative ml-1.5 inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium leading-none text-indigo-800 border border-dashed border-indigo-300/60 bg-indigo-400/10"><svg width="5" height="5" viewBox="0 0 5 5" class="fill-indigo-300 pointer-events-none absolute -top-0.5 -left-0.5" aria-hidden="true"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2V0z"/></svg><svg width="5" height="5" viewBox="0 0 5 5" class="fill-indigo-300 pointer-events-none absolute -top-0.5 -right-0.5" aria-hidden="true"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2V0z"/></svg><svg width="5" height="5" viewBox="0 0 5 5" class="fill-indigo-300 pointer-events-none absolute -bottom-0.5 -left-0.5" aria-hidden="true"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2V0z"/></svg><svg width="5" height="5" viewBox="0 0 5 5" class="fill-indigo-300 pointer-events-none absolute -bottom-0.5 -right-0.5" aria-hidden="true"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2V0z"/></svg>NEW</span></a><a href="/enterprise/" class="inline-flex items-center text-sm transition-colors whitespace-nowrap text-zinc-600 hover:text-zinc-950">Enterprise</a></nav>
+      <div class="hidden md:block h-5 w-px bg-zinc-200" aria-hidden="true"></div>
+      <a href="https://www.youtube.com/watch?v=KCp_XawG1fU" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950"><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>Watch Demo</a>
+      <a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-zinc-800 px-5 py-2 text-sm font-medium text-white hover:opacity-90 transition-opacity whitespace-nowrap">Install Extension</a>
+      <button type="button" data-tn-menu-toggle data-tn-label-toggle="true" class="md:hidden inline-flex items-center justify-center rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+    </div>
+  </div>
+  <div data-tn-mobile-menu class="hidden md:hidden flex-col gap-1 mx-auto max-w-7xl border-x border-t border-zinc-200 bg-white px-4 py-4 shadow-lg"><a href="/" class="rounded-md px-3 py-2 text-sm bg-zinc-100 font-medium text-zinc-950" aria-current="page">Home</a><a href="/vscode/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Harness</a><a href="/documentation/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Docs</a><a href="/models/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Small LLMs</a><a href="/remote-gpu/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Remote GPU</a><a href="/enterprise/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Enterprise</a><a href="https://www.youtube.com/watch?v=KCp_XawG1fU" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Watch Demo Video</a><a href="/product/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Ecosystem Overview</a><a href="/gpu/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">GPU Connection</a><a href="/use-cases/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Use Cases</a><a href="/releases/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Releases</a><a href="/articles/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Guides</a><a href="/download/" class="rounded-md px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50">Download</a><a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="mt-2 rounded-full bg-zinc-900 px-4 py-2 text-center text-sm font-medium text-white">Install Extension</a></div>
 </header>
-<nav class="mobile-menu" aria-label="Mobile navigation"><a href="/vscode/">VS Code</a><a href="/antigravity/">Antigravity</a><a href="/linux/">Linux</a><a href="/releases/">Releases</a><a href="/" aria-current="page">Home</a><a href="/download/">Download</a><a href="/documentation/">Documentation</a><a href="/use-cases/">Use cases</a><a href="/models/">Models</a><a href="/gpu/">GPU connection</a><a href="/product/">Product</a><a href="/how-it-works/">How it works</a><a href="/remote-gpu/">Remote GPU</a><a href="/privacy-and-data-control/">Privacy</a><a href="/roadmap/">Roadmap</a><a href="/articles/">Guides</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/creator/">Creator</a><a href="/thanks/">Thanks</a><a href="/legal/">Copyright & protection</a><a href="/brand/">Brand system</a></nav>
 <main id="content" class="route-transition">
-<section class="hero">
-  <div class="shell hero-grid">
-    <div class="hero-copy reveal">
-      <p class="eyebrow">TuxNest for VS Code · Developer workspace</p>
-      <h1>Local AI coding agents. Your GPU, connected.</h1>
-      <p class="lede">TuxNest for VS Code is an India-built local-first AI coding agent with Ask, Plan and Agent modes. Connect compatible local Ollama models or an authorized SSH-hosted Ollama runtime, inspect project context, review edits and verify results inside your editor.</p>
-      <div class="hero-actions"><a class="button accent" href="/download/">Get Started</a><a class="button secondary" href="/how-it-works/">Explore How It Works</a></div>
-      <div class="hero-meta"><span>Version 1.0.1 source</span><span>VS Code 1.106+</span><span>MIT licensed</span><span>No publisher-hosted inference</span></div>
+<div class="px-auto">
+  <section class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 px-4 py-16 sm:py-24 text-center">
+    <div class="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+    <span class="pointer-events-none absolute -top-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -top-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span>
+    <div class="mx-auto max-w-4xl">
+      <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1 text-xs sm:text-sm text-zinc-700 shadow-2xs">
+        <img src="/assets/media/tuxnest-icon.png" width="20" height="20" alt="" class="size-5 rounded-full object-contain">
+        <span class="font-medium">India’s First Local Agentic Coding Harness for Small LLMs</span>
+      </div>
+      <h1 class="mt-7 font-urbanist text-[40px] leading-[1.14] md:text-6xl md:leading-[1.14] font-bold tracking-tight text-zinc-950">
+        India’s First Local Agentic<br>
+        <span class="relative inline-block italic bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent pr-1">
+          Coding Harness for Small LLMs.
+          <svg class="pointer-events-none absolute -bottom-2 left-0 w-full h-3" viewBox="0 0 286 16" fill="none" aria-hidden="true"><path d="M3 11.5C74 4.5 184 2.5 283 8.5" stroke="url(#tn-grad)" stroke-width="4" stroke-linecap="round" opacity="0.55"/><defs><linearGradient id="tn-grad" x1="0" y1="0" x2="286" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f39f6"/><stop offset="0.5" stop-color="#1267e9"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+        </span>
+      </h1>
+      <p class="mx-auto my-7 max-w-xl text-sm sm:text-base text-zinc-500 leading-relaxed">Autonomous Ask, Plan, and Agent workflows inside Visual Studio Code. Optimized for compact local Ollama models, SSH-hosted remote GPUs, diff-first review, and verified test execution.</p>
+      <div class="mx-auto flex max-w-2xl flex-col sm:flex-row items-center justify-between gap-2 rounded-2xl sm:rounded-full border border-zinc-200 bg-zinc-50/70 p-1.5 shadow-2xs">
+        <span class="px-4 py-1.5 font-mono text-xs text-zinc-500 text-center sm:text-left">VS Code 1.106+ · Local Ollama · Encrypted SSH GPU</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://www.youtube.com/watch?v=KCp_XawG1fU" class="rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-700 hover:text-zinc-950 whitespace-nowrap">Watch Working Demo</a>
+          <a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="rounded-full bg-zinc-800 px-5 py-2 text-xs sm:text-sm font-medium text-white hover:opacity-90 transition-opacity whitespace-nowrap">Install from Marketplace</a>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-center gap-2.5"><div title="Small-LLM Harness" class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 transition-colors"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 4a5 5 0 1 1-5 5 5 5 0 0 1 5-5z"/></svg><span class="sr-only">Small-LLM Harness</span></div><div title="VS Code Coding" class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 transition-colors"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 2v14l-4 2-9-7-4 3-2-1.5 5-3.5-5-3.5L4 7l4 3z"/></svg><span class="sr-only">VS Code Coding</span></div><div title="Windows Desktop" class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 transition-colors"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6"/></svg><span class="sr-only">Windows Desktop</span></div><div title="SSH Remote GPU" class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 transition-colors"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr-only">SSH Remote GPU</span></div><div title="Linux Native" class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 transition-colors"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.2 1.2 6.3L12 16.5 6.3 19.5l1.2-6.3L3 9l6-1z"/></svg><span class="sr-only">Linux Native</span></div></div>
+      <div class="mt-10 flex justify-center"><div class="relative inline-flex items-center gap-4 rounded-full border border-zinc-200 bg-white px-5 py-2.5 shadow-2xs"><img src="/assets/media/tuxnest-icon.webp" alt="TuxNest for VS Code" width="44" height="44" class="h-11 w-11 object-contain"><div class="text-left"><span class="block text-xs font-semibold text-zinc-900">TuxNest Coding Harness · VS Code</span><span class="block text-xs text-zinc-500">Ask · Plan · Agent · Verified Execution</span></div></div></div>
     </div>
-    <div class="hero-visual reveal" data-delay="1">
-      <div class="hero-logo-wrap"><img class="hero-logo" src="/assets/media/tuxnest-icon.webp" alt="TuxNest penguin mascot shown from behind" width="1254" height="1254" fetchpriority="high"></div>
-      <div class="hero-scroll">Scroll to explore</div>
+  </section>
+</div><div class="px-auto">
+  <div class="relative mx-auto max-w-7xl overflow-hidden border-x border-b border-zinc-200 bg-zinc-200">
+    <span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span>
+    <div class="tn-marquee-track gap-px bg-zinc-200">
+      <a href="https://tuxnest.pages.dev/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">ECOSYSTEM</span><span class="py-2 px-3.5">India’s First Hybrid-Compute Agentic AI Ecosystem</span></a><a href="https://tuxnestdesktop.pages.dev/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">DESKTOP</span><span class="py-2 px-3.5">India’s First Local Agentic AI Harness for Small LLMs</span></a><a href="https://tuxnestforvscode.pages.dev/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">VS CODE</span><span class="py-2 px-3.5">India’s First Local Agentic Coding Harness for Small LLMs</span></a><a href="https://tuxnestlinux.pages.dev/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">LINUX</span><span class="py-2 px-3.5">India’s First Lightweight Agentic AI Harness for Linux</span></a><a href="https://tuxnest.pages.dev/remote-gpu/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">SSH GPU</span><span class="py-2 px-3.5">Encrypted Tunnel · User-Owned Workstations</span></a><a href="https://www.youtube.com/watch?v=KCp_XawG1fU" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">DEMO</span><span class="py-2 px-3.5">Watch TuxNest Live Product Walkthrough</span></a><a href="https://tuxnest.pages.dev/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">ECOSYSTEM</span><span class="py-2 px-3.5">India’s First Hybrid-Compute Agentic AI Ecosystem</span></a><a href="https://tuxnestdesktop.pages.dev/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">DESKTOP</span><span class="py-2 px-3.5">India’s First Local Agentic AI Harness for Small LLMs</span></a><a href="https://tuxnestforvscode.pages.dev/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">VS CODE</span><span class="py-2 px-3.5">India’s First Local Agentic Coding Harness for Small LLMs</span></a><a href="https://tuxnestlinux.pages.dev/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">LINUX</span><span class="py-2 px-3.5">India’s First Lightweight Agentic AI Harness for Linux</span></a><a href="https://tuxnest.pages.dev/remote-gpu/" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">SSH GPU</span><span class="py-2 px-3.5">Encrypted Tunnel · User-Owned Workstations</span></a><a href="https://www.youtube.com/watch?v=KCp_XawG1fU" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0"><span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">DEMO</span><span class="py-2 px-3.5">Watch TuxNest Live Product Walkthrough</span></a>
     </div>
   </div>
-</section>
-<section class="tn-content tn-inline" id="tn-hybrid-compute"><div class="tn-wrap"><p class="tn-eyebrow">Why hybrid compute</p><h2>Keep the GPU in one place. Take the AI workflow anywhere.</h2><p class="tn-lead">Run AI-assisted coding in VS Code on your laptop while compatible Ollama models execute on hardware you own or control. Use local inference when it fits; use a secured SSH tunnel to a workstation at home or in the office when more GPU power is needed.</p><div class="tn-grid"><article class="tn-card"><h3>Freedom to move</h3><p>Your laptop and GPU workstation do not need to occupy the same location. Connectivity and host readiness are essential.</p></article><article class="tn-card"><h3>Control the endpoint</h3><p>Choose a locally managed runtime for selected workloads rather than automatically sending every request to a hosted model API.</p></article><article class="tn-card"><h3>Understand the true cost</h3><p>Reduce certain token-based charges while accounting for hardware, power, cooling, networking and maintenance.</p></article></div><div class="tn-buttons"><a class="tn-cta" href="/product/">Get Started</a><a class="tn-cta secondary" href="/how-it-works/">Explore How It Works</a></div><p class="tn-brand">Your GPU. Your AI. Your Control. Anywhere. · <a href="/creator/">Paladugu Ganesh Naidu</a>, creator and developer</p></div></section><section class="statement"><div class="shell"><p class="reveal">A coding agent should feel close to the work. <span class="dim">Your files, your hardware, your approval, your evidence.</span></p></div></section>
+</div><div class="px-auto"><div class="relative mx-auto h-12 sm:h-14 max-w-7xl border-x border-b border-zinc-200 bg-white"><span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span></div></div><div class="px-auto">
+  <div class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white py-5 px-4">
+    <h2 class="text-center text-xs sm:text-sm font-medium uppercase tracking-wider text-zinc-600 m-0">TuxNest Product Suite &amp; Hybrid-Compute Capabilities</h2>
+  </div>
+  <div class="mx-auto max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-zinc-200 bg-white">
+    <div class="group relative flex flex-col justify-between overflow-hidden border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 pb-14 transition-colors">
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">Hybrid-Compute AI Suite</span>
+    </div>
+    <h3 class="mt-4 font-urbanist text-lg font-semibold tracking-tight text-zinc-950">TuxNest Ecosystem</h3>
+    <p class="mt-1.5 text-sm text-zinc-500 leading-relaxed">India’s First Hybrid-Compute Agentic AI Ecosystem uniting desktop, editor, and remote GPU orchestration.</p>
+  </div>
+  <div class="flex items-center justify-between gap-3 shadow-xs absolute bottom-0 left-0 w-full bg-white border-t border-zinc-100 px-5 py-3 text-xs font-medium text-zinc-700 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+    <a href="https://tuxnest.pages.dev/" class="inline-flex items-center gap-1 text-zinc-950 hover:text-indigo-600">Open Suite &#8599;</a>
+    <a href="https://tuxnest.pages.dev/platform/" class="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950">Architecture &#8594;</a>
+  </div>
+</div><div class="group relative flex flex-col justify-between overflow-hidden border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 pb-14 transition-colors">
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6"/></svg>
+      </div>
+      <span class="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">Microsoft Store (India)</span>
+    </div>
+    <h3 class="mt-4 font-urbanist text-lg font-semibold tracking-tight text-zinc-950">TuxNest Desktop</h3>
+    <p class="mt-1.5 text-sm text-zinc-500 leading-relaxed">India’s First Local Agentic AI Harness for Small LLMs. Zero-code Windows workspace with reviewed artifacts.</p>
+  </div>
+  <div class="flex items-center justify-between gap-3 shadow-xs absolute bottom-0 left-0 w-full bg-white border-t border-zinc-100 px-5 py-3 text-xs font-medium text-zinc-700 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+    <a href="https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN" class="inline-flex items-center gap-1 text-zinc-950 hover:text-indigo-600">Microsoft Store &#8599;</a>
+    <a href="https://tuxnestdesktop.pages.dev/" class="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950">Architecture &#8594;</a>
+  </div>
+</div><div class="group relative flex flex-col justify-between overflow-hidden border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 pb-14 transition-colors">
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 2v14l-4 2-9-7-4 3-2-1.5 5-3.5-5-3.5L4 7l4 3z"/></svg>
+      </div>
+      <span class="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">VS Code Marketplace</span>
+    </div>
+    <h3 class="mt-4 font-urbanist text-lg font-semibold tracking-tight text-zinc-950">TuxNest for VS Code</h3>
+    <p class="mt-1.5 text-sm text-zinc-500 leading-relaxed">India’s First Local Agentic Coding Harness for Small LLMs. Ask, Plan, and Agent modes with diff verification.</p>
+  </div>
+  <div class="flex items-center justify-between gap-3 shadow-xs absolute bottom-0 left-0 w-full bg-white border-t border-zinc-100 px-5 py-3 text-xs font-medium text-zinc-700 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+    <a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="inline-flex items-center gap-1 text-zinc-950 hover:text-indigo-600">Marketplace &#8599;</a>
+    <a href="https://tuxnestforvscode.pages.dev/" class="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950">Architecture &#8594;</a>
+  </div>
+</div><div class="group relative flex flex-col justify-between overflow-hidden border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 pb-14 transition-colors">
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+      </div>
+      <span class="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">Linux Harness</span>
+    </div>
+    <h3 class="mt-4 font-urbanist text-lg font-semibold tracking-tight text-zinc-950">TuxNest Linux</h3>
+    <p class="mt-1.5 text-sm text-zinc-500 leading-relaxed">India’s First Lightweight Agentic AI Harness for Linux. Designed for local Ollama, CUDA/ROCm, and SSH GPUs.</p>
+  </div>
+  <div class="flex items-center justify-between gap-3 shadow-xs absolute bottom-0 left-0 w-full bg-white border-t border-zinc-100 px-5 py-3 text-xs font-medium text-zinc-700 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+    <a href="https://tuxnestlinux.pages.dev/" class="inline-flex items-center gap-1 text-zinc-950 hover:text-indigo-600">Linux Track &#8599;</a>
+    <a href="https://tuxnestlinux.pages.dev/roadmap/" class="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950">Architecture &#8594;</a>
+  </div>
+</div><div class="group relative flex flex-col justify-between overflow-hidden border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 pb-14 transition-colors">
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 5a4 4 0 1 1-4 4 4 4 0 0 1 4-4z"/></svg>
+      </div>
+      <span class="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">Local Ollama Runtime</span>
+    </div>
+    <h3 class="mt-4 font-urbanist text-lg font-semibold tracking-tight text-zinc-950">Small-LLM Execution</h3>
+    <p class="mt-1.5 text-sm text-zinc-500 leading-relaxed">Deterministic tool-calling harness tuned for 3B–14B local models running offline with zero cloud dependency.</p>
+  </div>
+  <div class="flex items-center justify-between gap-3 shadow-xs absolute bottom-0 left-0 w-full bg-white border-t border-zinc-100 px-5 py-3 text-xs font-medium text-zinc-700 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+    <a href="https://tuxnestforvscode.pages.dev/models/" class="inline-flex items-center gap-1 text-zinc-950 hover:text-indigo-600">Models &#8599;</a>
+    <a href="https://tuxnest.pages.dev/local-first-ai/" class="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950">Architecture &#8594;</a>
+  </div>
+</div><div class="group relative flex flex-col justify-between overflow-hidden border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 pb-14 transition-colors">
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <span class="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">Encrypted Remote GPU</span>
+    </div>
+    <h3 class="mt-4 font-urbanist text-lg font-semibold tracking-tight text-zinc-950">TuxNest SSH Compute</h3>
+    <p class="mt-1.5 text-sm text-zinc-500 leading-relaxed">Forward inference securely over SSH tunnels to authorized workstation or enterprise GPU clusters.</p>
+  </div>
+  <div class="flex items-center justify-between gap-3 shadow-xs absolute bottom-0 left-0 w-full bg-white border-t border-zinc-100 px-5 py-3 text-xs font-medium text-zinc-700 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+    <a href="https://tuxnest.pages.dev/remote-gpu/" class="inline-flex items-center gap-1 text-zinc-950 hover:text-indigo-600">Remote GPU &#8599;</a>
+    <a href="https://tuxnestforvscode.pages.dev/ssh-gpu/" class="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950">Architecture &#8594;</a>
+  </div>
+</div><div class="group relative flex flex-col justify-between overflow-hidden border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 pb-14 transition-colors">
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+      </div>
+      <span class="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">Provider Agnostic</span>
+    </div>
+    <h3 class="mt-4 font-urbanist text-lg font-semibold tracking-tight text-zinc-950">BYO Free-Tier APIs</h3>
+    <p class="mt-1.5 text-sm text-zinc-500 leading-relaxed">Bring your own OpenAI-compatible, vLLM, LM Studio, or free-tier API key when external scale is needed.</p>
+  </div>
+  <div class="flex items-center justify-between gap-3 shadow-xs absolute bottom-0 left-0 w-full bg-white border-t border-zinc-100 px-5 py-3 text-xs font-medium text-zinc-700 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+    <a href="https://tuxnestforvscode.pages.dev/models/" class="inline-flex items-center gap-1 text-zinc-950 hover:text-indigo-600">Boundaries &#8599;</a>
+    <a href="https://tuxnest.pages.dev/privacy/" class="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950">Architecture &#8594;</a>
+  </div>
+</div><div class="group relative flex flex-col justify-between overflow-hidden border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 pb-14 transition-colors">
+  <div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9V3z"/></svg>
+      </div>
+      <span class="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600">Working Intro Video</span>
+    </div>
+    <h3 class="mt-4 font-urbanist text-lg font-semibold tracking-tight text-zinc-950">Product Walkthrough</h3>
+    <p class="mt-1.5 text-sm text-zinc-500 leading-relaxed">Watch the pre-launch working walkthrough showcasing TuxNest’s local agentic harness and hybrid GPU flow.</p>
+  </div>
+  <div class="flex items-center justify-between gap-3 shadow-xs absolute bottom-0 left-0 w-full bg-white border-t border-zinc-100 px-5 py-3 text-xs font-medium text-zinc-700 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+    <a href="https://www.youtube.com/watch?v=KCp_XawG1fU" class="inline-flex items-center gap-1 text-zinc-950 hover:text-indigo-600">Watch Video &#8599;</a>
+    <a href="https://tuxnest.pages.dev/developer-workflows/" class="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950">Architecture &#8594;</a>
+  </div>
+</div>
+  </div>
+</div><div class="px-auto"><div class="relative mx-auto h-12 sm:h-14 max-w-7xl border-x border-b border-zinc-200 bg-white"><span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span></div></div>
+<div class="px-auto">
+  <section class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white" aria-labelledby="tn-intro-video">
+    <div class="relative border-b border-zinc-200 px-4 py-12 text-center">
+      <span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span>
+      <span class="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-600">Working Product Walkthrough</span>
+      <h2 id="tn-intro-video" class="mt-3 font-urbanist text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">See the TuxNest Agentic Harness in Action</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-zinc-500">Watch the live product intro demonstrating local small-LLM execution, Desktop &amp; VS Code workflows, and hybrid GPU control.</p>
+    </div>
+    <div class="p-4 sm:p-8 lg:p-12 bg-zinc-50/50">
+      <div class="mx-auto max-w-4xl overflow-hidden rounded-xl border border-zinc-200 bg-zinc-950 shadow-sm">
+        <div class="relative aspect-video w-full overflow-hidden bg-zinc-950" data-tn-video-box data-tn-embed="https://www.youtube-nocookie.com/embed/KCp_XawG1fU?rel=0">
+          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(79,57,246,0.28),transparent_65%)]" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:36px_36px]" aria-hidden="true"></div>
+          <button type="button" data-tn-play-video aria-label="Play TuxNest Working Demo and Intro Video" class="group relative z-10 flex h-full w-full flex-col items-center justify-center gap-4 px-6 py-8 text-center cursor-pointer focus:outline-none">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium tracking-wide text-zinc-200 backdrop-blur-xs">
+              OFFICIAL PRODUCT DEMO · YOUTUBE
+            </span>
+            <span class="flex size-16 sm:size-20 items-center justify-center rounded-full bg-white text-zinc-950 shadow-xl ring-4 ring-white/15 transition-transform duration-200 group-hover:scale-105">
+              <svg class="ml-1 size-7 sm:size-8 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </span>
+            <div>
+              <span class="block font-urbanist text-lg sm:text-2xl font-semibold tracking-tight text-white">Watch TuxNest Working Demo &amp; Intro</span>
+              <span class="mt-1 block text-xs sm:text-sm text-zinc-400">Local Small-LLM Harness · Windows Desktop · VS Code · Encrypted SSH GPU</span>
+            </div>
+            <span class="hidden sm:inline-flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono text-zinc-400">
+              <span class="rounded border border-white/10 bg-white/5 px-2.5 py-1">Ask · Plan · Agent</span>
+              <span class="rounded border border-white/10 bg-white/5 px-2.5 py-1">127.0.0.1 Ollama</span>
+              <span class="rounded border border-white/10 bg-white/5 px-2.5 py-1">Click to Play</span>
+            </span>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 bg-zinc-950 px-5 py-3 text-xs text-zinc-300">
+          <span>TuxNest Official Product Demo · Local Small-LLM &amp; Hybrid Compute Harness</span>
+          <a href="https://www.youtube.com/watch?v=KCp_XawG1fU" target="_blank" rel="noopener noreferrer" class="font-medium text-white underline underline-offset-4 hover:text-indigo-300">Open on YouTube &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="px-auto"><div class="relative mx-auto h-12 sm:h-14 max-w-7xl border-x border-b border-zinc-200 bg-white"><span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span></div></div>
+<div class="px-auto">
+  <section class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white" aria-labelledby="tn-interactive-workflow">
+    <div class="border-b border-zinc-200 px-4 py-12 text-center relative">
+      <span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span>
+      <h2 id="tn-interactive-workflow" class="font-urbanist text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">Interactive Harness Modes &amp; Compute Routing</h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-zinc-500">Switch between Ask, Plan, Agent, and Remote SSH GPU modes to inspect execution boundaries and verified outputs.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-zinc-200 bg-white" data-tn-tabs>
+      <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-white p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex flex-wrap gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 p-1" role="tablist" aria-label="TuxNest workflow modes">
+            <button type="button" role="tab" aria-selected="true" data-tn-tab="ask" class="rounded-md bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors">Ask</button>
+            <button type="button" role="tab" aria-selected="false" data-tn-tab="plan" class="rounded-md bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-950 transition-colors">Plan</button>
+            <button type="button" role="tab" aria-selected="false" data-tn-tab="agent" class="rounded-md bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-950 transition-colors">Agent</button>
+            <button type="button" role="tab" aria-selected="false" data-tn-tab="ssh" class="rounded-md bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-950 transition-colors">Remote GPU · SSH</button>
+          </div>
+
+          <div data-tn-panel="ask" class="mt-6 space-y-4">
+            <h3 class="text-xl font-medium text-zinc-950">Read-only local inspection for Small LLMs</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Query project files and technical documentation using local Ollama on loopback with zero external API calls.</p>
+            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">
+              <div class="mb-2 text-[11px] text-zinc-400">endpoint: http://127.0.0.1:11434 · local-only</div>
+              <div><span class="text-emerald-400">$</span> ollama list</div>
+              <div class="text-zinc-400">qwen2.5-coder:7b &nbsp; 4.7 GB &nbsp; 100% GPU</div>
+            </div>
+          </div>
+
+          <div data-tn-panel="plan" class="hidden mt-6 space-y-4">
+            <h3 class="text-xl font-medium text-zinc-950">Structured diff-first planning</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Inspect proposed file targets and line-level edits before anything is written to disk. Preserves a clean rollback state.</p>
+            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">
+              <div class="mb-2 text-[11px] text-zinc-400">mode: plan · human approval gate</div>
+              <div>1. Inspect project configuration &amp; source targets</div>
+              <div>2. Propose reviewable diff (+18 / -6 lines)</div>
+              <div class="text-sky-300">&#8594; Awaiting explicit operator approval</div>
+            </div>
+          </div>
+
+          <div data-tn-panel="agent" class="hidden mt-6 space-y-4">
+            <h3 class="text-xl font-medium text-zinc-950">Inspect &#8594; Plan &#8594; Propose &#8594; Run &#8594; Verify</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Executes bounded tool calls and verifies actual exit codes and test suites rather than relying on unverified model claims.</p>
+            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">
+              <div class="mb-2 text-[11px] text-zinc-400">mode: agent · verified execution</div>
+              <div class="text-sky-300">[read] src/handler.ts (142 lines)</div>
+              <div class="text-emerald-400">[test] exit code 0 · all checks passed</div>
+            </div>
+          </div>
+
+          <div data-tn-panel="ssh" class="hidden mt-6 space-y-4">
+            <h3 class="text-xl font-medium text-zinc-950">Encrypted remote GPU compute over SSH</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">Keep source code and approvals on a thin laptop while forwarding model inference securely to an authorized GPU workstation.</p>
+            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">
+              <div class="mb-2 text-[11px] text-zinc-400">transport: ssh tunnel · user-controlled</div>
+              <div><span class="text-emerald-400">$</span> ssh -L 11435:127.0.0.1:11434 user@gpu-workstation</div>
+              <div class="text-emerald-400">&#10003; Remote Ollama mapped locally</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 divide-y divide-zinc-200 bg-white">
+        <div class="p-6 hover:bg-[#F7F8F8] transition-colors">
+          <span class="text-xs font-medium text-indigo-700">ZERO-CLOUD LOCAL HARNESS</span>
+          <h3 class="mt-1 text-base font-medium text-zinc-950">Free On-Device Small LLMs</h3>
+          <p class="mt-1 text-sm text-zinc-500">Zero mandatory cloud subscription. Run local Ollama models directly on loopback 127.0.0.1.</p>
+        </div>
+        <div class="p-6 hover:bg-[#F7F8F8] transition-colors">
+          <span class="text-xs font-medium text-zinc-500">HYBRID COMPUTE · SSH</span>
+          <h3 class="mt-1 text-base font-medium text-zinc-950">Authorized Workstation GPU</h3>
+          <p class="mt-1 text-sm text-zinc-500">Connect laptops to desktop or enterprise GPU servers over encrypted SSH tunnels.</p>
+        </div>
+        <div class="p-6 hover:bg-[#F7F8F8] transition-colors">
+          <span class="text-xs font-medium text-zinc-500">OPTIONAL · BYO KEY</span>
+          <h3 class="mt-1 text-base font-medium text-zinc-950">Free-Tier &amp; Enterprise APIs</h3>
+          <p class="mt-1 text-sm text-zinc-500">Bring your own OpenAI-compatible, vLLM, LM Studio, or llama.cpp endpoint with explicit consent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="px-auto">
+  <div class="mx-auto max-w-7xl border-x border-zinc-200 bg-white">
+    
+
+<section class="tn-content tn-inline" id="tn-hybrid-compute"><div class="tn-wrap"><p class="tn-eyebrow">Why hybrid compute</p><h2>Keep the GPU in one place. Take the AI workflow anywhere.</h2><p class="tn-lead">Run AI-assisted coding in VS Code on your laptop while compatible Ollama models execute on hardware you own or control. Use local inference when it fits; use a secured SSH tunnel to a workstation at home or in the office when more GPU power is needed.</p><div class="tn-grid"><article class="tn-card"><h3>Freedom to move</h3><p>Your laptop and GPU workstation do not need to occupy the same location. Connectivity and host readiness are essential.</p></article><article class="tn-card"><h3>Control the endpoint</h3><p>Choose a locally managed runtime for selected workloads rather than automatically sending every request to a hosted model API.</p></article><article class="tn-card"><h3>Understand the true cost</h3><p>Reduce certain token-based charges while accounting for hardware, power, cooling, networking and maintenance.</p></article></div><div class="tn-buttons"><a class="tn-cta" href="/product/">Get Started</a><a class="tn-cta secondary" href="/how-it-works/">Explore How It Works</a></div><p class="tn-brand">Your GPU. Your AI. Your Control. Anywhere. · <a href="/creator/">TuxNest Engineering</a>, creator and developer</p></div></section><section class="statement"><div class="shell"><p class="reveal">A coding agent should feel close to the work. <span class="dim">Your files, your hardware, your approval, your evidence.</span></p></div></section>
 <section class="section" id="principles"><div class="shell">
   <div class="section-head reveal"><div><p class="eyebrow">Four principles</p><h2>Power without giving up control.</h2></div><p class="muted">TuxNest is structured around explicit model selection, bounded permissions, diff review and verifiable execution.</p></div>
   <div class="feature-list">
     <div class="feature-row reveal"><div class="feature-index">01</div><h3>Local by default</h3><p>Use Ollama on your own machine. TuxNest can discover installed models and reuse a healthy local server without silently downloading models for you.</p></div>
     <div class="feature-row reveal"><div class="feature-index">02</div><h3>Remote when you choose</h3><p>Connect to your own GPU host over an SSH tunnel. The model runs remotely; workspace files and normal commands remain on your development machine.</p></div>
-    <div class="feature-row reveal"><div class="feature-index">03</div><h3>Changes stay reviewable</h3><p>Agent edits flow through proposals and review instead of pretending a generated answer is the same thing as a saved, verified change.</p></div>
+    <div class="feature-row reveal"><div class="feature-index">03</div><h3>Changes stay reviewable</h3><p>Agent edits flow through proposals and review ensuring generated plans are never treated as verified until executed and checked.</p></div>
     <div class="feature-row reveal"><div class="feature-index">04</div><h3>Execution leaves evidence</h3><p>Runs expose real reads, commands, status, output and validation so a successful-looking sentence does not replace actual execution state.</p></div>
   </div>
 </div></section>
 <section class="section soft"><div class="shell">
-  <div class="section-head reveal"><div><p class="eyebrow">Brand film</p><h2>One mascot. One message.</h2></div><p class="muted">The film below is built only from the repository's original TuxNest image—no alternate generated mascot.</p></div>
-  <div class="film-shell reveal"><video autoplay muted loop playsinline preload="metadata" poster="/assets/media/tuxnest-icon.png"><source src="/assets/media/tuxnest-brand-film.mp4" type="video/mp4"></video><div class="film-overlay"><strong>Local AI should feel local.</strong><span>10-second loop · original repository artwork</span></div></div>
+  <div class="section-head reveal"><div><p class="eyebrow">Brand film</p><h2>One mascot. One message.</h2></div><p class="muted">Watch how TuxNest delivers local-first intelligence across Desktop, VS Code, and SSH-connected GPUs.</p></div>
+  <div class="film-shell reveal"><video autoplay muted loop playsinline preload="metadata" poster="/assets/media/tuxnest-icon.png"><source src="/assets/media/tuxnest-brand-film.mp4" type="video/mp4"></video><div class="film-overlay"><strong>Local AI should feel local.</strong><span>TuxNest Agentic Harness</span></div></div>
 </div></section>
 <section class="section"><div class="shell">
   <div class="section-head reveal"><div><p class="eyebrow">Engineering loop</p><h2>From intent to evidence.</h2></div><a class="button text" href="/docs/agent/">How the SI Agent works</a></div>
@@ -138,78 +375,118 @@
 <section class="section soft"><div class="shell">
   <div class="two-col">
     <div class="reveal"><p class="eyebrow">Model freedom</p><h2>Your laptop today. Your GPU tomorrow.</h2><p class="lede">TuxNest uses a provider-agnostic model layer. Stay on loopback for private local work, tunnel to a GPU you own, or point at an explicit OpenAI-compatible endpoint.</p><div class="hero-actions"><a class="button secondary" href="/models/">Explore models</a><a class="button secondary" href="/gpu/">Connect a GPU</a></div></div>
-    <div class="logo-stage reveal" data-delay="1"><span class="stage-label">Original repository asset</span><img src="/assets/media/tuxnest-icon.webp" alt="Original TuxNest penguin image from the repository" width="1254" height="1254" loading="lazy"></div>
+    <div class="logo-stage reveal" data-delay="1"><span class="stage-label">TuxNest Identity</span><img src="/assets/media/tuxnest-icon.webp" alt="TuxNest mascot image from the repository" width="1254" height="1254" loading="lazy"></div>
   </div>
 </div></section>
-<section class="cta"><div class="shell reveal"><p class="eyebrow">Start close to the code</p><h2>Build with the models you choose.</h2><p>Install TuxNest, connect an existing Ollama runtime, and begin with a trusted disposable workspace.</p><div class="hero-actions"><a class="button accent" href="/download/">Download</a><a class="button secondary" href="/docs/getting-started/">First setup</a></div></div></section>
-<!-- TUXNEST-SEO-V3:START -->
-<section class="tuxnest-brand-v3" id="tuxnest-official-positioning"><h2>TuxNest — India-built Plug-and-Play Local AI Agent</h2><p><strong>Install. Connect. Build.</strong> — Local-first autonomous AI coding agent for Visual Studio Code.</p><p>TuxNest is an India-built plug-and-play local-first AI coding agent for VS Code. Connect supported local or cloud models, plan changes, review edits and verify development workflows. No separate IDE or GPU configuration inside the extension.</p><nav aria-label="Official TuxNest links"><a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode">Install on VS Code Marketplace</a><a href="/creator/">Creator: Paladugu Ganesh Naidu</a><a href="https://github.com/paladuguganeshnaidu/tuxnest">Official MIT-licensed source</a></nav></section>
-<!-- TUXNEST-SEO-V3:END -->
-<section class="tn-content"><section class="tn-section"><div class="tn-wrap"><p class="tn-eyebrow">Architectural flow</p><h2>One developer interface. One chosen inference destination.</h2><div class="tn-diagram"><div class="tn-node"><strong>Developer laptop</strong><span>VS Code · workspace tools · approvals</span></div><div class="tn-arrow" aria-hidden="true">→</div><div class="tn-node"><strong>Authenticated access</strong><span>SSH tunnel · verified host · optional VPN</span></div><div class="tn-arrow" aria-hidden="true">→</div><div class="tn-node"><strong>Your GPU host</strong><span>Compatible Ollama runtime · chosen model</span></div></div><p class="tn-note">This is a conceptual diagram of a supported SSH-model configuration, not a claim of automatic remote-host provisioning. Inference occurs on the selected model host; ordinary workspace actions remain subject to the local extension’s permissions.</p></div></section><section class="tn-section"><div class="tn-wrap"><h2>Why organizations care about inference location</h2><p>A bank developing software with confidential source code or customer information must know which systems receive its prompts, which retention policies apply and which operators control the infrastructure. Privately managed inference is one possible architecture, but real customer data still requires appropriate security, privacy and regulatory approvals.</p><div class="tn-grid"><article class="tn-card"><h3>Third-party service risk</h3><p>Provider policies, processing locations and terms vary. Review them rather than assuming all hosted models behave identically.</p></article><article class="tn-card"><h3>Independence and continuity</h3><p>An approved on-premises model can diversify dependence on external API availability; it still needs reliable local power and operations.</p></article><article class="tn-card"><h3>Data-governance discipline</h3><p>Check the entire chain, including model endpoints, logs, integrations and workspace tools—not only SSH transport.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>How user-owned AI compute can fit your budget</h2><p>A developer who already owns a suitable GPU workstation may avoid some hosted inference fees. Compare total ownership and usage rather than promising that private AI is free.</p><div class="tn-grid"><article class="tn-card"><h3>Hardware ownership</h3><p>Budget for VRAM, memory, storage, power and cooling.</p></article><article class="tn-card"><h3>Connectivity</h3><p>SSH needs a reachable host, keys, host verification and network controls.</p></article><article class="tn-card"><h3>Model selection</h3><p>Use real supported models and test tokens per second, quality and multi-user workloads.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Workflows for individuals and teams</h2><p>TuxNest's focus is the connection between an IDE agent and a deliberate inference destination. This can be useful to students, AI engineers, startups and institutions evaluating private models.</p><div class="tn-grid"><article class="tn-card"><h3>Developers on the move</h3><p>Keep a stationary GPU workstation available from a lightweight laptop.</p></article><article class="tn-card"><h3>Research and learning</h3><p>Experiment with local models without automatically paying per-token charges for every task.</p></article><article class="tn-card"><h3>Regulated development</h3><p>Evaluate approved internal inference, audit logging, access control and real end-to-end tests.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Getting started with TuxNest</h2><p>Use the actual product documentation for installation and connection steps. Begin with read-only work, then approve tools and verify edits on your real workspace.</p><div class="tn-grid"><article class="tn-card"><h3>Install</h3><p>Follow the verified Download page for VS Code or the packaged extension.</p></article><article class="tn-card"><h3>Choose inference</h3><p>Local Ollama, supported SSH-hosted Ollama or an explicitly configured compatible endpoint.</p></article><article class="tn-card"><h3>Review and verify</h3><p>Inspect context, permissions, file diffs, command results and tests.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Questions worth answering before you install</h2><div class="tn-faq"><details><summary>Does remote SSH automatically secure my project?</summary><p>No. It protects transport when configured correctly; device, host and other integration security remain important.</p></details><details><summary>Does the GPU have to move with my laptop?</summary><p>No. A suitable reachable Ollama host can remain at home, at an office or on approved infrastructure.</p></details><details><summary>Does privately hosted inference mean zero cost?</summary><p>No. Hardware, power, cooling, maintenance and connectivity still cost money.</p></details></div><div class="tn-linklist tn-resource-nav"><a href="/product/">Product →</a><a href="/how-it-works/">How it works →</a><a href="/remote-gpu/">Remote GPU →</a><a href="/privacy-and-data-control/">Privacy →</a><a href="/enterprise/">For teams →</a><a href="/faq/">FAQ →</a><a href="/articles/">Technical guides →</a><a href="/creator/">Creator →</a></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Your GPU. Your AI. Your Control. Anywhere.</h2><p>A local-first VS Code engineering experience designed around computing resources you can choose and control.</p><div class="tn-buttons"><a class="tn-cta" href="/download/">Get Started</a><a class="tn-cta secondary" href="/how-it-works/">Explore the Architecture</a></div><p class="tn-disclosure">Remote access is not air-gapping, guaranteed data sovereignty or zero-cost computing.</p></div></section></section><section class="new-section section"><div class="new-shell container tn-wrap"><h2>TuxNest: quick answers</h2><details><summary>What is TuxNest?</summary><p>TuxNest is an India-built local-first AI ecosystem with a VS Code coding agent, a Windows Desktop development candidate and planned companion applications.</p></details><details><summary>Can TuxNest use my GPU?</summary><p>Compatible local runtimes can use supported GPUs. Configured SSH-hosted Ollama can use an authorized remote workstation. Acceleration depends on the model, drivers, runtime and available memory.</p></details><details><summary>Is the VS Code extension a Windows EXE?</summary><p>The VS Code product is an editor extension. TuxNest Desktop is the separate standalone Windows application. Use each product download page for the current package.</p></details><details><summary>What is coming next?</summary><p>The roadmap includes TuxNest SSH guided connection management, native macOS and Linux Desktop qualification, Antigravity integration, and planned image, speech, video, visualization, research, web development and learning modules.</p></details><details><summary>Does local-first mean every request stays on my laptop?</summary><p>Local-only inference processes model requests on the selected device. Remote GPU and optional provider API routes send selected prompts and context to the chosen endpoint.</p></details></div></section><section id="product-answers" aria-labelledby="product-answers-heading" style="padding:clamp(32px,5vw,64px) 20px;border-top:1px solid #e7e8ea"><div class="container" style="max-width:1100px;margin-inline:auto"><h2 id="product-answers-heading">TuxNest product questions and official resources</h2><dl><dt style="font-weight:650;margin-top:1.25rem">What is TuxNest for VS Code?</dt><dd style="margin:0.4rem 0 1rem;line-height:1.7">It is a local-first AI coding agent integrated with VS Code, with Ask, Plan and Agent workflows and reviewable project changes.</dd><dt style="font-weight:650;margin-top:1.25rem">Can I use my own GPU for coding assistance?</dt><dd style="margin:0.4rem 0 1rem;line-height:1.7">Compatible local Ollama models can run on supported hardware. Configured SSH-hosted Ollama can use an authorized remote GPU host. Model size, drivers, runtime and memory determine compatibility.</dd><dt style="font-weight:650;margin-top:1.25rem">What happens to source code when I use remote inference?</dt><dd style="margin:0.4rem 0 1rem;line-height:1.7">Selected prompts and context are sent to the configured remote endpoint; local inference and remote inference have different data boundaries. Review the security documentation before connecting.</dd></dl><nav aria-label="Official TuxNest product websites" style="display:flex;flex-wrap:wrap;gap:1rem"><a style="text-decoration:underline;text-underline-offset:3px" href="https://tuxnest.pages.dev/">TuxNest ecosystem</a><a style="text-decoration:underline;text-underline-offset:3px" href="https://tuxnestdesktop.pages.dev/">TuxNest Desktop</a><a style="text-decoration:underline;text-underline-offset:3px" href="https://tuxnestforvscode.pages.dev/">TuxNest for VS Code</a><a style="text-decoration:underline;text-underline-offset:3px" href="https://tuxnestlinux.pages.dev/">TuxNest Linux</a></nav><p style="margin-top:1rem">Release availability: consult the official product pages. <a href="https://tuxnest.pages.dev/privacy/" style="text-decoration:underline">Inference and data boundaries</a> · <a href="https://tuxnest.pages.dev/creator/" style="text-decoration:underline">Project creator</a></p></div></section><section aria-labelledby="tn-discovery-heading" style="padding:clamp(28px,5vw,60px) 20px;border-top:1px solid #e7e8ea"><div style="max-width:1100px;margin:auto"><h2 id="tn-discovery-heading" class="tn-discovery-enter">Discover local AI for your work</h2><nav aria-label="Local AI guides" style="display:flex;flex-wrap:wrap;gap:12px"><a class="tn-discovery-link" style="display:inline-block;border:1px solid #d5e3f7;padding:10px 15px;border-radius:999px;color:#075cc7;text-decoration:underline" href="https://tuxnest.pages.dev/local-ai-assistant/">Local AI ecosystem for personal assistant, writer, researcher, coder and data analyst</a><a class="tn-discovery-link" style="display:inline-block;border:1px solid #d5e3f7;padding:10px 15px;border-radius:999px;color:#075cc7;text-decoration:underline" href="https://tuxnest.pages.dev/choose-local-ai-agent/">Best local AI agent ecosystem: how to choose | TuxNest</a><a class="tn-discovery-link" style="display:inline-block;border:1px solid #d5e3f7;padding:10px 15px;border-radius:999px;color:#075cc7;text-decoration:underline" href="https://tuxnestforvscode.pages.dev/local-ai-coding-agent/">India-built local AI agent VS Code extension | TuxNest</a></nav></div></section></main>
-<footer class="tn-site-footer" aria-label="TuxNest resources">
-  <div class="shell">
-    <div class="tn-site-footer__intro">
-      <div>
-        <a class="tn-site-footer__brand" href="/">TuxNest<span aria-hidden="true">.</span></a>
-        <p class="tn-site-footer__tagline">Tuxnest is local-first VS Code AI coding assistant</p>
-        <p class="tn-site-footer__description">Local-first AI. Your models. Your workspace. Your choice.</p>
-      </div>
-      <a class="tn-site-footer__download" href="/download/">Get TuxNest <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="tn-site-footer__links">
-      <nav aria-label="Footer products">
-        <h2>Ecosystem</h2>
-        
-        <a href="/vscode/">TuxNest for VS Code</a>
-        <a href="/antigravity/">Antigravity <small>Planned</small></a>
-        <a href="/linux/">TuxNest Linux <small>Planned</small></a>
-        <a href="/product/">All products</a>
-        <a href="/releases/">Releases &amp; downloads</a>
-        <a href="/models/">Models &amp; providers</a>
-      </nav>
-      <nav aria-label="Footer documentation">
-        <h2>Build with TuxNest</h2>
-        <a href="/docs/getting-started/">Getting started</a>
-        <a href="/docs/agent/">Agent workflows</a>
-        <a href="/docs/editing/">Reviewing changes</a>
-        <a href="/docs/models/">Models &amp; routing</a>
-        <a href="/ssh-gpu/">SSH &amp; GPU setup</a>
-        <a href="/docs/context-memory/">Context &amp; memory</a>
-        <a href="/documentation/">All documentation</a>
-      </nav>
-      <nav aria-label="Footer resources">
-        <h2>Explore</h2>
-        <a href="/how-it-works/">How it works</a>
-        <a href="/architecture/">Architecture</a>
-        <a href="/hybrid-compute/">Hybrid compute</a>
-        <a href="/remote-gpu/">Remote GPU</a>
-        <a href="/use-cases/">Use cases</a>
-        <a href="/articles/">Technical guides</a>
-        <a href="/faq/">Questions &amp; answers</a>
-      </nav>
-      <nav aria-label="Footer project">
-        <h2>Project &amp; support</h2>
-        <a href="/about/">About TuxNest</a>
-        <a href="/creator/">Meet the creator</a>
-        <a href="/enterprise/">For teams</a>
-        <a href="/roadmap/">Roadmap</a>
-        <a href="/docs/security/">Security &amp; permissions</a>
-        <a href="/support/">Support</a>
-        <a href="/sitemap/">All pages</a>
-      </nav>
-    </div>
-    <div class="tn-site-footer__bottom">
-      <p>© 2026 Paladugu Ganesh Naidu &amp; TuxNest contributors.</p>
-      <nav aria-label="Footer legal and community">
-        <a href="/privacy-and-data-control/">Privacy &amp; data</a>
-        <a href="/legal/">Legal &amp; licenses</a>
-        <a href="https://github.com/paladuguganeshnaidu/tuxnest">GitHub ↗</a>
-      </nav>
-    </div>
-    <p class="tn-site-footer__disclosure">VS Code extension · Antigravity and Linux planned.</p>
-  </div>
-</footer>
 
-<script src="/assets/js/site.js" defer></script>
+<!-- TUXNEST-SEO-V3:START -->
+<section class="tuxnest-brand-v3" id="tuxnest-official-positioning"><h2>TuxNest — India-built Plug-and-Play Local AI Agent</h2><p><strong>Install. Connect. Build.</strong> — Local-first autonomous AI coding agent for Visual Studio Code.</p><p>TuxNest is an India-built plug-and-play local-first AI coding agent for VS Code. Connect supported local or cloud models, plan changes, review edits and verify development workflows. No separate IDE or GPU configuration inside the extension.</p><nav aria-label="Official TuxNest links"><a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode">Install on VS Code Marketplace</a><a href="/creator/">Creator: TuxNest Engineering</a><a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode">VS Code Marketplace</a></nav></section>
+<!-- TUXNEST-SEO-V3:END -->
+<section class="tn-content"><section class="tn-section"><div class="tn-wrap"><p class="tn-eyebrow">Architectural flow</p><h2>One developer interface. One chosen inference destination.</h2><div class="tn-diagram"><div class="tn-node"><strong>Developer laptop</strong><span>VS Code · workspace tools · approvals</span></div><div class="tn-arrow" aria-hidden="true">→</div><div class="tn-node"><strong>Authenticated access</strong><span>SSH tunnel · verified host · optional VPN</span></div><div class="tn-arrow" aria-hidden="true">→</div><div class="tn-node"><strong>Your GPU host</strong><span>Compatible Ollama runtime · chosen model</span></div></div><p class="tn-note">This is a conceptual diagram of a supported SSH-model configuration, not a claim of automatic remote-host provisioning. Inference occurs on the selected model host; ordinary workspace actions remain subject to the local extension’s permissions.</p></div></section><section class="tn-section"><div class="tn-wrap"><h2>Why organizations care about inference location</h2><p>A bank developing software with confidential source code or customer information must know which systems receive its prompts, which retention policies apply and which operators control the infrastructure. Privately managed inference is one possible architecture, but real customer data still requires appropriate security, privacy and regulatory approvals.</p><div class="tn-grid"><article class="tn-card"><h3>Third-party service risk</h3><p>Provider policies, processing locations and terms vary. Review them rather than assuming all hosted models behave identically.</p></article><article class="tn-card"><h3>Independence and continuity</h3><p>An approved on-premises model can diversify dependence on external API availability; it still needs reliable local power and operations.</p></article><article class="tn-card"><h3>Data-governance discipline</h3><p>Check the entire chain, including model endpoints, logs, integrations and workspace tools—not only SSH transport.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>How user-owned AI compute can fit your budget</h2><p>A developer who already owns a suitable GPU workstation may avoid some hosted inference fees. Compare total ownership and usage rather than promising that private AI is free.</p><div class="tn-grid"><article class="tn-card"><h3>Hardware ownership</h3><p>Budget for VRAM, memory, storage, power and cooling.</p></article><article class="tn-card"><h3>Connectivity</h3><p>SSH needs a reachable host, keys, host verification and network controls.</p></article><article class="tn-card"><h3>Model selection</h3><p>Use real supported models and test tokens per second, quality and multi-user workloads.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Workflows for individuals and teams</h2><p>TuxNest's focus is the connection between an IDE agent and a deliberate inference destination. This can be useful to students, AI engineers, startups and institutions evaluating private models.</p><div class="tn-grid"><article class="tn-card"><h3>Developers on the move</h3><p>Keep a stationary GPU workstation available from a lightweight laptop.</p></article><article class="tn-card"><h3>Research and learning</h3><p>Experiment with local models without automatically paying per-token charges for every task.</p></article><article class="tn-card"><h3>Regulated development</h3><p>Evaluate approved internal inference, audit logging, access control and real end-to-end tests.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Getting started with TuxNest</h2><p>Use the actual product documentation for installation and connection steps. Begin with read-only work, then approve tools and verify edits on your real workspace.</p><div class="tn-grid"><article class="tn-card"><h3>Install</h3><p>Follow the verified Download page for VS Code or the packaged extension.</p></article><article class="tn-card"><h3>Choose inference</h3><p>Local Ollama, supported SSH-hosted Ollama or an explicitly configured compatible endpoint.</p></article><article class="tn-card"><h3>Review and verify</h3><p>Inspect context, permissions, file diffs, command results and tests.</p></article></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Questions worth answering before you install</h2><div class="tn-faq"><details class="tn-faq-item rounded-md border border-zinc-200 bg-gray-50 overflow-hidden"><summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm sm:text-base font-medium text-zinc-900 hover:bg-zinc-100 transition-colors"><span>Does remote SSH automatically secure my project?</span><svg class="tn-faq-chevron size-4 shrink-0 text-zinc-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. It protects transport when configured correctly; device, host and other integration security remain important.</p></details><details class="tn-faq-item rounded-md border border-zinc-200 bg-gray-50 overflow-hidden"><summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm sm:text-base font-medium text-zinc-900 hover:bg-zinc-100 transition-colors"><span>Does the GPU have to move with my laptop?</span><svg class="tn-faq-chevron size-4 shrink-0 text-zinc-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. A suitable reachable Ollama host can remain at home, at an office or on approved infrastructure.</p></details><details class="tn-faq-item rounded-md border border-zinc-200 bg-gray-50 overflow-hidden"><summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm sm:text-base font-medium text-zinc-900 hover:bg-zinc-100 transition-colors"><span>Does privately hosted inference mean zero cost?</span><svg class="tn-faq-chevron size-4 shrink-0 text-zinc-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. Hardware, power, cooling, maintenance and connectivity still cost money.</p></details></div><div class="tn-linklist tn-resource-nav"><a href="/product/">Product →</a><a href="/how-it-works/">How it works →</a><a href="/remote-gpu/">Remote GPU →</a><a href="/privacy-and-data-control/">Privacy →</a><a href="/enterprise/">For teams →</a><a href="/faq/">FAQ →</a><a href="/articles/">Technical guides →</a><a href="/creator/">Creator →</a></div></div></section><section class="tn-section"><div class="tn-wrap"><h2>Your GPU. Your AI. Your Control. Anywhere.</h2><p>A local-first VS Code engineering experience designed around computing resources you can choose and control.</p><div class="tn-buttons"><a class="tn-cta" href="/download/">Get Started</a><a class="tn-cta secondary" href="/how-it-works/">Explore the Architecture</a></div><p class="tn-disclosure">Remote access is not air-gapping, guaranteed data sovereignty or zero-cost computing.</p></div></section></section><section aria-labelledby="tn-discovery-heading" class="border-b border-zinc-200 bg-zinc-50/40 py-12 px-4 sm:px-8"><div class="mx-auto max-w-5xl"><h2 id="tn-discovery-heading" class="font-urbanist text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">Discover local AI for your work</h2><nav aria-label="Local AI guides" class="mt-5 flex flex-wrap gap-2.5"><a class="tn-discovery-link" class="inline-flex items-center rounded-md border border-zinc-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 transition-colors" href="https://tuxnest.pages.dev/local-ai-assistant/">Local AI ecosystem for personal assistant, writer, researcher, coder and data analyst</a><a class="tn-discovery-link" class="inline-flex items-center rounded-md border border-zinc-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 transition-colors" href="https://tuxnest.pages.dev/choose-local-ai-agent/">Best local AI agent ecosystem: how to choose | TuxNest</a><a class="tn-discovery-link" class="inline-flex items-center rounded-md border border-zinc-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 transition-colors" href="https://tuxnestforvscode.pages.dev/local-ai-coding-agent/">India-built local AI agent VS Code extension | TuxNest</a></nav></div></section>
+  </div>
+</div><div class="px-auto">
+  <section class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white">
+    <div class="relative border-b border-zinc-200 px-4 py-14 text-center">
+      <span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span>
+      <h2 class="font-urbanist text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">Frequently Asked Questions</h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-zinc-500">Enterprise architecture, Small-LLM harness design, GPU compute routing, and security boundaries.</p>
+    </div>
+    <div class="mx-auto max-w-3xl space-y-3 px-4 py-12"><details class="tn-faq-item rounded-md border border-zinc-200 bg-gray-50 overflow-hidden">
+  <summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm sm:text-base font-medium text-zinc-900 hover:bg-zinc-100 transition-colors">What makes TuxNest unique in India’s AI ecosystem?<svg class="tn-faq-chevron size-4 shrink-0 text-zinc-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="px-4 pb-4 text-sm text-zinc-600 leading-relaxed">TuxNest is India’s First Hybrid-Compute Agentic AI Ecosystem. The suite includes TuxNest Desktop (India’s First Local Agentic AI Harness for Small LLMs), TuxNest for VS Code (India’s First Local Agentic Coding Harness for Small LLMs), and TuxNest Linux (India’s First Lightweight Agentic AI Harness for Linux).</div>
+</details><details class="tn-faq-item rounded-md border border-zinc-200 bg-gray-50 overflow-hidden">
+  <summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm sm:text-base font-medium text-zinc-900 hover:bg-zinc-100 transition-colors">How does TuxNest optimize Small LLMs (3B–14B) for real engineering work?<svg class="tn-faq-chevron size-4 shrink-0 text-zinc-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="px-4 pb-4 text-sm text-zinc-600 leading-relaxed">Instead of forcing massive cloud models for every step, TuxNest’s agentic harnesses structure Ask, Plan, and Agent execution with bounded workspace reads, diff-first previews, and real test verification so compact local models perform reliably.</div>
+</details><details class="tn-faq-item rounded-md border border-zinc-200 bg-gray-50 overflow-hidden">
+  <summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm sm:text-base font-medium text-zinc-900 hover:bg-zinc-100 transition-colors">Can TuxNest offload inference to a remote GPU over SSH?<svg class="tn-faq-chevron size-4 shrink-0 text-zinc-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="px-4 pb-4 text-sm text-zinc-600 leading-relaxed">Yes. Keep your source files, IDE, and approvals on a lightweight laptop while securely tunneling model inference to an authorized desktop or server GPU over SSH.</div>
+</details><details class="tn-faq-item rounded-md border border-zinc-200 bg-gray-50 overflow-hidden">
+  <summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm sm:text-base font-medium text-zinc-900 hover:bg-zinc-100 transition-colors">Where can I download TuxNest Desktop and TuxNest for VS Code?<svg class="tn-faq-chevron size-4 shrink-0 text-zinc-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="px-4 pb-4 text-sm text-zinc-600 leading-relaxed">Download TuxNest Desktop from the official <a href="https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN" class="underline text-zinc-900">Microsoft Store listing</a>, and install TuxNest for VS Code from the <a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="underline text-zinc-900">Visual Studio Marketplace</a>.</div>
+</details><details class="tn-faq-item rounded-md border border-zinc-200 bg-gray-50 overflow-hidden">
+  <summary class="flex cursor-pointer items-center justify-between gap-4 p-4 text-sm sm:text-base font-medium text-zinc-900 hover:bg-zinc-100 transition-colors">Does TuxNest require paid cloud subscriptions or publisher servers?<svg class="tn-faq-chevron size-4 shrink-0 text-zinc-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="px-4 pb-4 text-sm text-zinc-600 leading-relaxed">No. Run completely offline on local Ollama loopback with zero cloud dependency, or connect your own free-tier or enterprise OpenAI-compatible API keys explicitly when needed.</div>
+</details></div>
+  </section>
+</div><div class="px-auto">
+  <section class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white px-4 py-12 sm:px-10 sm:py-16">
+    <span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span><span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span>
+    <div class="relative mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 border-y md:border border-dashed border-zinc-200 px-6 py-10 sm:px-12 md:flex-row md:items-center">
+      <span class="hidden md:block size-2 rounded-full bg-zinc-200 absolute -top-1 -left-1" aria-hidden="true"></span><span class="hidden md:block size-2 rounded-full bg-zinc-200 absolute -top-1 -right-1" aria-hidden="true"></span><span class="hidden md:block size-2 rounded-full bg-zinc-200 absolute -bottom-1 -left-1" aria-hidden="true"></span><span class="hidden md:block size-2 rounded-full bg-zinc-200 absolute -bottom-1 -right-1" aria-hidden="true"></span>
+      <h2 class="font-urbanist text-2xl sm:text-4xl font-semibold tracking-tight text-zinc-950 leading-tight">
+        India’s First Local Agentic<br>Coding Harness for Small LLMs.
+      </h2>
+      <a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="inline-flex items-center gap-2 rounded-md bg-zinc-900 px-6 py-3 text-sm font-medium text-white hover:bg-zinc-800 transition-colors shrink-0">Install from Marketplace &#8594;</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<div class="px-auto">
+  <footer class="relative overflow-hidden mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white pt-16 text-zinc-600">
+    <div class="px-4 sm:px-8">
+      <div class="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+        <div>
+          <a href="/" class="inline-flex items-center gap-2.5">
+            <img src="/assets/media/tuxnest-icon.png" width="32" height="32" alt="TuxNest" class="h-8 w-8 object-contain">
+            <span class="font-urbanist text-xl font-bold tracking-tight text-zinc-950">tuxnest vscode</span>
+          </a>
+          <p class="mt-3 max-w-sm text-sm text-zinc-500 leading-relaxed">India’s First Local Agentic Coding Harness for Small LLMs inside Visual Studio Code.</p>
+          <div class="mt-4 inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-slate-50 px-3 py-1 text-xs text-zinc-600">
+            <span>Local Small LLMs</span><span class="text-zinc-300">·</span><span>SSH GPU</span><span class="text-zinc-300">·</span><span>BYO API</span>
+          </div>
+        </div>
+        <div class="text-left md:text-right">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-zinc-900">Official Distribution</span>
+          <div class="mt-3 inline-flex flex-wrap items-center divide-x divide-zinc-200 text-sm text-zinc-600">
+            <a href="https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN" class="pr-3 hover:text-zinc-950">Microsoft Store</a>
+            <a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="px-3 hover:text-zinc-950">VS Code Marketplace</a>
+            <a href="https://www.youtube.com/watch?v=KCp_XawG1fU" class="pl-3 hover:text-zinc-950">Product Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 grid grid-cols-2 gap-8 border-t border-zinc-200 pt-12 pb-12 sm:grid-cols-4 text-sm">
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-medium text-zinc-950 mb-3">Product Suite</h3>
+          <a href="https://tuxnest.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest Ecosystem</a>
+          <a href="https://tuxnestdesktop.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest Desktop</a>
+          <a href="https://tuxnestforvscode.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest for VS Code</a>
+          <a href="https://tuxnestlinux.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest Linux<span class="group relative ml-1.5 inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium leading-none text-indigo-800 border border-dashed border-indigo-300/60 bg-indigo-400/10"><svg width="5" height="5" viewBox="0 0 5 5" class="fill-indigo-300 pointer-events-none absolute -top-0.5 -left-0.5" aria-hidden="true"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2V0z"/></svg><svg width="5" height="5" viewBox="0 0 5 5" class="fill-indigo-300 pointer-events-none absolute -top-0.5 -right-0.5" aria-hidden="true"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2V0z"/></svg><svg width="5" height="5" viewBox="0 0 5 5" class="fill-indigo-300 pointer-events-none absolute -bottom-0.5 -left-0.5" aria-hidden="true"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2V0z"/></svg><svg width="5" height="5" viewBox="0 0 5 5" class="fill-indigo-300 pointer-events-none absolute -bottom-0.5 -right-0.5" aria-hidden="true"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2V0z"/></svg>NEXT</span></a>
+        </div>
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-medium text-zinc-950 mb-3">Architecture</h3>
+          <a href="https://tuxnestforvscode.pages.dev/models/" class="block text-zinc-500 hover:text-zinc-950">Small-LLM Harness</a>
+          <a href="https://tuxnest.pages.dev/remote-gpu/" class="block text-zinc-500 hover:text-zinc-950">Remote SSH GPU</a>
+          <a href="https://tuxnestforvscode.pages.dev/docs/agent/" class="block text-zinc-500 hover:text-zinc-950">Ask · Plan · Agent</a>
+          <a href="https://tuxnest.pages.dev/enterprise/" class="block text-zinc-500 hover:text-zinc-950">Enterprise Deployment</a>
+        </div>
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-medium text-zinc-950 mb-3">Documentation</h3>
+          <a href="https://tuxnestforvscode.pages.dev/docs/getting-started/" class="block text-zinc-500 hover:text-zinc-950">Getting Started</a>
+          <a href="https://tuxnestforvscode.pages.dev/documentation/" class="block text-zinc-500 hover:text-zinc-950">VS Code Docs</a>
+          <a href="https://tuxnestdesktop.pages.dev/guides/" class="block text-zinc-500 hover:text-zinc-950">Desktop Guides</a>
+          <a href="https://tuxnest.pages.dev/roadmap/" class="block text-zinc-500 hover:text-zinc-950">Product Roadmap</a>
+        </div>
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-medium text-zinc-950 mb-3">Trust &amp; Governance</h3>
+          <a href="https://tuxnest.pages.dev/privacy/" class="block text-zinc-500 hover:text-zinc-950">Privacy &amp; Data Control</a>
+          <a href="https://tuxnest.pages.dev/legal/" class="block text-zinc-500 hover:text-zinc-950">Licensing &amp; Legal</a>
+          <a href="/llms.txt" class="block text-zinc-500 hover:text-zinc-950">AI Reference (llms.txt)</a>
+          <a href="/sitemap.xml" class="block text-zinc-500 hover:text-zinc-950">XML Sitemap</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pointer-events-none select-none overflow-hidden text-center font-urbanist text-[15vw] sm:text-[135px] font-bold leading-none tracking-tighter text-zinc-100 -mb-5" aria-hidden="true">
+      tuxnest vscode
+    </div>
+
+    <div class="relative z-10 border-t border-zinc-200 bg-white/80 backdrop-blur-xs py-4 px-4 text-center text-sm text-zinc-500">
+      Copyright 2026 &copy; TuxNest. Built in India. All rights reserved.
+    </div>
+  </footer>
+</div>
+<script src="/assets/js/tuxnest-ui.js" defer></script>
 </body>
 </html>

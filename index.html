@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TuxNest | India’s First Hybrid-Compute Agentic AI Ecosystem</title>
+  <meta name="description" content="TuxNest is India’s First Hybrid-Compute Agentic AI Ecosystem—uniting local Small-LLM harnesses for Windows Desktop, VS Code, Linux, and encrypted SSH GPU compute.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://tuxnest.pages.dev/">
+  <link rel="icon" href="https://tuxnest.pages.dev/assets/media/tuxnest-icon-transparent.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TuxNest | India’s First Hybrid-Compute Agentic AI Ecosystem">
+  <meta property="og:description" content="TuxNest is India’s First Hybrid-Compute Agentic AI Ecosystem—uniting local Small-LLM harnesses for Windows Desktop, VS Code, Linux, and encrypted SSH GPU compute.">
+  <meta property="og:url" content="https://tuxnest.pages.dev/">
+  <meta property="og:image" content="https://tuxnest.pages.dev/assets/media/tuxnest-ecosystem-social.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "TuxNest | India’s First Hybrid-Compute Agentic AI Ecosystem",
+    "description": "TuxNest is India’s First Hybrid-Compute Agentic AI Ecosystem—uniting local Small-LLM harnesses for Windows Desktop, VS Code, Linux, and encrypted SSH GPU compute.",
+    "url": "https://tuxnest.pages.dev/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "TuxNest",
+      "url": "https://tuxnest.pages.dev/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --text: #09090b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #1267e9;
+      --dark: #18181b;
+    }
+    * { box-sizing: border-box; }
+    html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.55; }
+    body { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
+    .brand img { width: 32px; height: 32px; object-fit: contain; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 0.925rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; transition: opacity 0.15s ease, background-color 0.15s ease; }
+    .btn-primary { background: var(--dark); color: #fff; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { border: 1px solid var(--border); background: #fff; color: var(--text); }
+    .btn-outline:hover { background: var(--surface); }
+    .hero { padding: 72px 0 56px; text-align: center; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%); }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+    h1 { margin: 20px auto 16px; max-width: 780px; font-size: clamp(2rem, 4.4vw, 3.35rem); line-height: 1.12; letter-spacing: -0.03em; }
+    .hero p { margin: 0 auto 28px; max-width: 640px; font-size: 1.05rem; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { margin: 0 0 8px; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; padding: 22px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .card:hover { border-color: #d4d4d8; background: var(--surface); }
+    .tag { display: inline-block; margin-bottom: 10px; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card h3 { margin: 0 0 8px; font-size: 1.125rem; letter-spacing: -0.01em; }
+    .card p { margin: 0 0 18px; font-size: 0.925rem; color: var(--muted); }
+    .card-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.875rem; font-weight: 600; }
+    .card-links a { color: var(--text); }
+    .card-links a.secondary { color: var(--muted); font-weight: 500; }
+    .card-links a:hover { text-decoration: underline; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .feature { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .feature h3 { margin: 0 0 6px; font-size: 1rem; }
+    .feature p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    footer { padding: 32px 0; font-size: 0.875rem; color: var(--muted); }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="https://tuxnest.pages.dev/" class="brand">
+        <img src="https://tuxnest.pages.dev/assets/media/tuxnest-icon-transparent.png" alt="TuxNest" width="32" height="32">
+        <span>tuxnest</span>
+      </a>
+      <nav class="nav-links" aria-label="TuxNest Suite">
+        <a href="https://tuxnest.pages.dev/">Ecosystem</a>
+        <a href="https://tuxnestdesktop.pages.dev/">Desktop</a>
+        <a href="https://tuxnestforvscode.pages.dev/">VS Code</a>
+        <a href="https://tuxnestlinux.pages.dev/">Linux</a>
+        <a href="https://www.youtube.com/watch?v=KCp_XawG1fU">Demo Video</a>
+      </nav>
+      <a href="https://tuxnest.pages.dev/platform/" class="btn btn-primary">Explore Suite</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="pill">Built in India · Zero Cloud Lock-In</span>
+        <h1>India’s First Hybrid-Compute Agentic AI Ecosystem</h1>
+        <p>Run small local LLMs privately on your own hardware or tunnel inference over encrypted SSH to authorized GPUs across Desktop, Visual Studio Code, and Linux.</p>
+        <div class="hero-actions">
+          <a href="https://tuxnest.pages.dev/" class="btn btn-primary">Open TuxNest Ecosystem &#8599;</a>
+          <a href="https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN" class="btn btn-outline">Get Desktop (Microsoft Store) &#8599;</a>
+          <a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="btn btn-outline">Install for VS Code &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="suite-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="suite-heading">TuxNest Product Suite</h2>
+          <p>Four purpose-built local-first harnesses engineered for compact models, transparent execution, and user control.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="tag">Ecosystem Hub</span>
+              <h3>TuxNest Ecosystem</h3>
+              <p>India’s First Hybrid-Compute Agentic AI Ecosystem uniting local orchestration, editor workflows, and encrypted SSH GPU compute.</p>
+            </div>
+            <div class="card-links">
+              <a href="https://tuxnest.pages.dev/">Visit Site &#8599;</a>
+              <a href="https://tuxnest.pages.dev/platform/" class="secondary">Architecture &#8594;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Windows Desktop</span>
+              <h3>TuxNest Desktop</h3>
+              <p>India’s First Local Agentic AI Harness for Small LLMs. Standalone Windows application with project context and local model execution.</p>
+            </div>
+            <div class="card-links">
+              <a href="https://tuxnestdesktop.pages.dev/">Visit Site &#8599;</a>
+              <a href="https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN" class="secondary">Microsoft Store &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Visual Studio Code</span>
+              <h3>TuxNest for VS Code</h3>
+              <p>India’s First Local Agentic Coding Harness for Small LLMs featuring Ask, Plan, and Agent modes with diff-first review.</p>
+            </div>
+            <div class="card-links">
+              <a href="https://tuxnestforvscode.pages.dev/">Visit Site &#8599;</a>
+              <a href="https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode" class="secondary">Marketplace &#8599;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Linux Native</span>
+              <h3>TuxNest Linux</h3>
+              <p>India’s First Lightweight Agentic AI Harness for Linux systems, local Ollama runtimes, and SSH GPU workstations.</p>
+            </div>
+            <div class="card-links">
+              <a href="https://tuxnestlinux.pages.dev/">Visit Site &#8599;</a>
+              <a href="https://tuxnestlinux.pages.dev/features/" class="secondary">Capabilities &#8594;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="highlights-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="highlights-heading">Core Architecture</h2>
+          <p>Practical engineering principles across every TuxNest application.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <h3>Local Small-LLM Execution</h3>
+            <p>Connect local Ollama endpoints on loopback (127.0.0.1) so code and prompts stay inside your workstation.</p>
+          </div>
+          <div class="feature">
+            <h3>Hybrid SSH GPU Compute</h3>
+            <p>Keep source files on a lightweight laptop while forwarding model inference securely to an authorized remote GPU over SSH.</p>
+          </div>
+          <div class="feature">
+            <h3>Official Working Demo</h3>
+            <p>See Ask, Plan, and Agent execution live in the <a href="https://www.youtube.com/watch?v=KCp_XawG1fU" style="color:var(--accent);text-decoration:underline;">TuxNest working product walkthrough &#8599;</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>Copyright 2026 &copy; TuxNest. Built in India. All rights reserved.</span>
+      <div class="foot-links">
+        <a href="https://tuxnest.pages.dev/privacy/">Privacy</a>
+        <a href="https://tuxnest.pages.dev/legal/">Legal</a>
+        <a href="https://tuxnest.pages.dev/roadmap/">Roadmap</a>
+        <a href="https://www.youtube.com/watch?v=KCp_XawG1fU">YouTube Demo</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

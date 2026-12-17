@@ -1,0 +1,16 @@
+{
+  "name": "tuxnest-websites",
+  "version": "1.0.0",
+  "description": "TuxNest websites UI build tooling and enterprise design system.",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "build:ui": "python scripts/refactor_ui.py"
+  },
+  "devDependencies": {
+    "@fontsource-variable/urbanist": "^5.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "geist": "^1.10.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

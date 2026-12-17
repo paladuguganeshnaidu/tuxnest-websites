@@ -1,347 +1,38 @@
 {
-  "schema_version": "2.0",
-  "last_updated": "2026-11-26",
-  "name": "TuxNest for VS Code",
+  "schema_version": "3.0",
+  "name": "TuxNest (tuxnestforvscode)",
+  "positioning": "India\u2019s First Local Agentic Coding Harness for Small LLMs",
   "origin_country": "India",
   "official_site": "https://tuxnestforvscode.pages.dev/",
-  "creator": "Paladugu Ganesh Naidu",
-  "summary": "TuxNest for VS Code is an India-built local-first AI coding agent with Ask, Plan and Agent modes. Connect compatible local Ollama models or an authorized SSH-hosted Ollama runtime, inspect project context, review edits and verify results inside your editor.",
-  "products": [
-    {
-      "name": "TuxNest for VS Code",
-      "url": "https://tuxnestforvscode.pages.dev/",
-      "status": "Existing VS Code extension",
-      "description": "Ask, Plan and Agent workflows, reviewable changes, local Ollama and configured SSH-hosted Ollama inference."
-    },
-    {
-      "name": "TuxNest Desktop",
-      "url": "https://tuxnestdesktop.pages.dev/",
-      "status": "Windows development candidate; check download and release notes",
-      "description": "Standalone local-first Windows AI workspace for conversations, project context, agent workflows, reviewed changes and artifacts."
-    },
-    {
-      "name": "TuxNest SSH",
-      "url": "https://tuxnest.pages.dev/remote-gpu/",
-      "status": "Planned guided connection product",
-      "description": "Guided setup and visual connection management for authorized remote GPU workstations."
-    },
-    {
-      "name": "TuxNest Linux",
-      "url": "https://tuxnestlinux.pages.dev/",
-      "status": "Planned; not released",
-      "description": "Linux-first local agentic AI workspace direction. No dedicated Linux installer is offered."
-    }
-  ],
-  "upcoming": {
-    "status": "Planned; not released",
-    "components": [
-      "Native macOS and Linux Desktop qualification",
-      "Antigravity integration",
-      "Image, speech, video and visualization modules",
-      "Research, web development and learning modules"
-    ]
+  "intro_video": "https://www.youtube.com/watch?v=KCp_XawG1fU",
+  "distribution": {
+    "microsoft_store": "https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN",
+    "vscode_marketplace": "https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode"
   },
-  "compute": {
-    "local": "Compatible Ollama runtime on the selected device. GPU acceleration depends on runtime, drivers, model size and available memory.",
-    "remote": "Configured SSH-hosted Ollama sends selected prompts and context to an authorized remote host.",
-    "desktop_guided_ssh": "TuxNest SSH guided pairing and connection manager are planned. Check release-specific availability.",
-    "provider_api": "Optional provider routes send selected requests to that provider; terms and charges apply."
-  },
-  "pages": [
-    {
-      "url": "https://tuxnestforvscode.pages.dev/about/",
-      "title": "About TuxNest | India-built plug-and-play hybrid AI agent ecosystem",
-      "description": "TuxNest is India-built plug-and-play hybrid AI agent ecosystem, created by Paladugu Ganesh Naidu. Learn how its VS Code agent combines local AI with user-controlled remote GPU inference."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/antigravity/",
-      "title": "TuxNest for VS Code for Antigravity | Product roadmap | Part of India-built hybrid AI agent ecosystem",
-      "description": "See the status and planned direction of TuxNest for Antigravity. No dedicated installer or integration release is available on this site."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/architecture/",
-      "title": "TuxNest for VS Code Architecture | VS Code Agent and SSH Model Host | Part of India-built hybrid AI agent ecosystem",
-      "description": "Technical overview of TuxNest local agent orchestration, editor context, Ollama model routing, SSH remote inference, reviewed edits, tool permissions and verification."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/articles/",
-      "title": "TuxNest for VS Code Guides | Hybrid AI Compute, GPUs and Security | Part of India-built hybrid AI agent ecosystem",
-      "description": "Practical technical guides on hybrid-compute AI coding, running Ollama on user-owned GPUs, local versus hosted inference and remote SSH security."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/articles/local-vs-cloud-ai/",
-      "title": "Local AI vs Cloud AI for Coding | Privacy, Costs and Trade-offs | Part of India-built hybrid AI agent ecosystem",
-      "description": "Compare local Ollama, user-managed remote GPU models and hosted AI APIs for source-code privacy, inference quality, resource costs and uptime."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/articles/secure-remote-gpu/",
-      "title": "Securing a Remote GPU for Ollama over SSH | TuxNest | Part of India-built hybrid AI agent ecosystem",
-      "description": "A practical security checklist for connecting an AI coding environment to user-managed Ollama model servers with SSH and optional VPN access."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/articles/self-hosted-ai-cost/",
-      "title": "Cost of Running Your Own AI GPU vs Hosted APIs | TuxNest | Part of India-built hybrid AI agent ecosystem",
-      "description": "Learn the real costs of self-hosted AI inference: GPU hardware, electricity, cooling, maintenance, connectivity and how usage compares with hosted token billing."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/articles/what-is-hybrid-compute-ai/",
-      "title": "What Is Hybrid-Compute AI? | TuxNest Guide | Part of India-built hybrid AI agent ecosystem",
-      "description": "Hybrid-compute AI separates development interfaces from local or remote model inference. Learn the architecture and how TuxNest connects VS Code to self-managed GPUs."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/banking-data-sovereignty/",
-      "title": "Banking AI Data Sovereignty: A Practical Scenario | TuxNest | Part of India-built hybrid AI agent ecosystem",
-      "description": "Explore a bank's decision to use private AI coding models on its own GPUs, including confidentiality, geopolitical dependence, security controls and regulatory review."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/brand/",
-      "title": "TuxNest for VS Code Brand — Original Logo and Identity | Part of India-built hybrid AI agent ecosystem",
-      "description": "View the original TuxNest penguin mascot, project identity and official brand assets."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/compare/",
-      "title": "Cloud AI vs Your Own GPU for Coding | TuxNest | Part of India-built hybrid AI agent ecosystem",
-      "description": "Compare hosted AI coding assistants, local-only applications, remote GPU inference and orchestration frameworks with TuxNest's hybrid-compute VS Code workflow."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/creator/",
-      "title": "Paladugu Ganesh Naidu | Creator of India-built hybrid AI agent ecosystem, TuxNest",
-      "description": "Paladugu Ganesh Naidu created TuxNest, built as India-built plug-and-play hybrid AI agent ecosystem: a VS Code agent for local and remote AI."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/docs/agent/",
-      "title": "TuxNest for VS Code SI Agent — TuxNest Docs | Part of India-built hybrid AI agent ecosystem",
-      "description": "TuxNest SI Agent — TuxNest Docs | TuxNest. Learn about the TuxNest VS Code extension, supported local models and reviewed AI coding workflows."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/docs/context-memory/",
-      "title": "Context and saved memory | TuxNest documentation | Part of India-built hybrid AI agent ecosystem",
-      "description": "Understand what is included in a task and what may carry forward. Practical guidance for the TuxNest VS Code ecosystem."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/docs/editing/",
-      "title": "Reviewing file changes | TuxNest documentation | Part of India-built hybrid AI agent ecosystem",
-      "description": "Keep file destinations, contents and approvals understandable. Practical guidance for the TuxNest VS Code ecosystem."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/docs/getting-started/",
-      "title": "Getting started — TuxNest Docs | Part of India-built hybrid AI agent ecosystem",
-      "description": "Getting started — TuxNest Docs | TuxNest. Learn about the TuxNest VS Code extension, supported local models and reviewed AI coding workflows."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/docs/",
-      "title": "TuxNest for VS Code documentation | Setup, models, permissions and recovery | Part of India-built hybrid AI agent ecosystem",
-      "description": "Start using TuxNest with setup guides, model routing, file reviews, permissions, context and troubleshooting."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/docs/models/",
-      "title": "Model setup | TuxNest documentation | Part of India-built hybrid AI agent ecosystem",
-      "description": "Match an available runtime to the work and the machine. Practical guidance for the TuxNest VS Code ecosystem."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/docs/security/",
-      "title": "Security model — TuxNest Docs | Part of India-built hybrid AI agent ecosystem",
-      "description": "Security model — TuxNest Docs | TuxNest. Learn about the TuxNest VS Code extension, supported local models and reviewed AI coding workflows."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/docs/troubleshooting/",
-      "title": "Troubleshooting — TuxNest Docs | Part of India-built hybrid AI agent ecosystem",
-      "description": "Troubleshooting — TuxNest Docs | TuxNest. Learn about the TuxNest VS Code extension, supported local models and reviewed AI coding workflows."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/documentation/",
-      "title": "TuxNest for VS Code Documentation | Install, Models and SSH GPU | Part of India-built hybrid AI agent ecosystem",
-      "description": "Official documentation for TuxNest installation, local Ollama, user-managed SSH GPU inference and agent development workflows."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/download/",
-      "title": "Install TuxNest — VS Code Marketplace and Setup | Part of India-built hybrid AI agent ecosystem",
-      "description": "Install TuxNest from the official Visual Studio Marketplace. Install. Connect. Build. Use a supported local or cloud model."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/enterprise/",
-      "title": "Enterprise Hybrid-Compute AI Coding | TuxNest | Part of India-built hybrid AI agent ecosystem",
-      "description": "Evaluate TuxNest for enterprise AI coding with organization-managed GPU servers, private SSH inference, developer approvals and data-governance controls."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/faq/",
-      "title": "TuxNest for VS Code FAQ | Hybrid Compute, Remote GPU &amp; Privacy | Part of India-built hybrid AI agent ecosystem",
-      "description": "TuxNest questions answered: local Ollama, SSH remote GPU inference, setup, privacy, pricing, operating systems, source code, approvals and hybrid-compute coding."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/gpu/",
-      "title": "TuxNest for VS Code GPU Connection | SSH Remote Ollama | Part of India-built hybrid AI agent ecosystem",
-      "description": "Official TuxNest remote GPU connection overview: use a user-controlled SSH-hosted Ollama model with local VS Code tools."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/guides/",
-      "title": "TuxNest for VS Code guides | Coding, research and project workflows | Part of India-built hybrid AI agent ecosystem",
-      "description": "Practical starting points for coding, project repair, source-backed research and generated files with TuxNest."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/how-it-works/",
-      "title": "How TuxNest Works | Local Agent, SSH and Remote GPU | Part of India-built hybrid AI agent ecosystem",
-      "description": "Understand the TuxNest flow from a VS Code laptop to a secured SSH connection, your own Ollama GPU workstation, and a reviewed coding-agent workflow."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/hybrid-compute/",
-      "title": "What Is Hybrid-Compute AI Coding? | TuxNest | Part of India-built hybrid AI agent ecosystem",
-      "description": "TuxNest's hybrid-compute concept combines local VS Code development with local or self-managed remote model inference over SSH, without requiring a single GPU machine everywhere."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/",
-      "title": "TuxNest for VS Code | Local AI Coding Agent & Remote GPU",
-      "description": "India-built AI coding agent for VS Code. Use Ask, Plan and Agent modes with local Ollama or configured SSH-hosted models, review changes and verify results."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/legal/",
-      "title": "TuxNest for VS Code MIT License — Source, Attribution and Rights | Part of India-built hybrid AI agent ecosystem",
-      "description": "TuxNest source is available under the MIT license. Read the copyright attribution and full source license in GitHub."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/linux/",
-      "title": "TuxNest for VS Code for Linux | Product roadmap | Part of India-built hybrid AI agent ecosystem",
-      "description": "See the status and planned direction of TuxNest for Linux. No dedicated installer or integration release is available on this site."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/manifesto/",
-      "title": "Your GPU. Your AI. Your Control. Anywhere. | TuxNest | Part of India-built hybrid AI agent ecosystem",
-      "description": "Why TuxNest pursues user-controlled AI coding: local model choice, remote GPU access over SSH, transparent execution and an India-built developer-first vision."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/models/",
-      "title": "TuxNest for VS Code AI Models | Local Ollama and Explicit Endpoints | Part of India-built hybrid AI agent ecosystem",
-      "description": "Choose models for TuxNest's VS Code agent workflow: supported local Ollama, remote private Ollama and explicitly configured compatible endpoints."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/privacy/",
-      "title": "TuxNest for VS Code privacy | Local data, model routes and user choices | Part of India-built hybrid AI agent ecosystem",
-      "description": "Read how the TuxNest VS Code extension handles local data and shares selected task context with configured model providers and connected services."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/privacy-and-data-control/",
-      "title": "Private AI Coding &amp; Data Control | TuxNest | Part of India-built hybrid AI agent ecosystem",
-      "description": "How TuxNest routes AI prompts and code context to local Ollama, a privately managed SSH GPU or an explicit API, with practical security and privacy boundaries."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/product/",
-      "title": "What Is TuxNest? | India-built plug-and-play hybrid AI agent ecosystem",
-      "description": "Discover TuxNest, a VS Code AI coding agent combining local Ollama, your own remote GPU over SSH, and reviewed software engineering workflows."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/releases/",
-      "title": "TuxNest for VS Code release status | VS Code extension availability | Part of India-built hybrid AI agent ecosystem",
-      "description": "Check the current TuxNest VS Code extension release and roadmap limitations."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/remote-gpu/",
-      "title": "Remote GPU AI Coding from Anywhere | TuxNest SSH &amp; Ollama | Part of India-built hybrid AI agent ecosystem",
-      "description": "Use an Ollama model on your own home or office GPU workstation from a VS Code laptop through authenticated SSH. Learn prerequisites, costs, privacy and limitations."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/roadmap/",
-      "title": "TuxNest for VS Code Roadmap | Verified Capabilities and Future Direction | Part of India-built hybrid AI agent ecosystem",
-      "description": "A clear distinction between TuxNest's documented VS Code features, configuration-dependent remote inference and future ecosystem ideas."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/sitemap/",
-      "title": "TuxNest for VS Code sitemap | Products, guides and resources | Part of India-built hybrid AI agent ecosystem",
-      "description": "Find every public TuxNest product, setup guide, release note and resource."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/ssh-gpu/",
-      "title": "TuxNest for VS Code SSH GPU | Connect your own model host | Part of India-built hybrid AI agent ecosystem",
-      "description": "Learn how TuxNest approaches user-authorised SSH model hosts, remote GPU resources, privacy boundaries and connection qualification."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/support/",
-      "title": "TuxNest for VS Code Support — Setup, Questions and Troubleshooting | Part of India-built hybrid AI agent ecosystem",
-      "description": "TuxNest Support — Setup, Questions and Troubleshooting. Learn about the TuxNest VS Code extension, supported local models and reviewed AI coding workflows."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/thanks/",
-      "title": "Thanks | TuxNest | Part of India-built hybrid AI agent ecosystem",
-      "description": "Thanks | TuxNest. Learn about the TuxNest VS Code extension, supported local models and reviewed AI coding workflows."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/use-cases/",
-      "title": "TuxNest for VS Code Use Cases | Developers, AI Engineers &amp; Teams | Part of India-built hybrid AI agent ecosystem",
-      "description": "Discover TuxNest use cases for students, developers, AI engineers, startups and organizations using local AI models or their own SSH GPU workstation."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/vscode/",
-      "title": "TuxNest for VS Code for VS Code | India-built hybrid local AI agent extension",
-      "description": "The TuxNest VS Code agent is one part of India-built plug-and-play hybrid AI agent ecosystem, created by Paladugu Ganesh Naidu. Run AI coding locally with Ollama or connect to your own remote GPU and compatible endpoint."
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/local-ai-coding-agent/",
-      "title": "India-built local AI agent VS Code extension | TuxNest",
-      "description": "TuxNest for VS Code connects local Ollama or authorized SSH-hosted Ollama to project-aware coding workflows."
-    }
-  ],
-  "official_product_sites": [
-    {
-      "name": "TuxNest ecosystem",
+  "ecosystem_claims": {
+    "TuxNest Ecosystem": {
       "url": "https://tuxnest.pages.dev/",
-      "status": "Official ecosystem and roadmap"
+      "claim": "India\u2019s First Hybrid-Compute Agentic AI Ecosystem"
     },
-    {
-      "name": "TuxNest Desktop",
+    "TuxNest Desktop": {
       "url": "https://tuxnestdesktop.pages.dev/",
-      "status": "Windows development candidate; consult the download page"
+      "store_url": "https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN",
+      "claim": "India\u2019s First Local Agentic AI Harness for Small LLMs"
     },
-    {
-      "name": "TuxNest for VS Code",
+    "TuxNest for VS Code": {
       "url": "https://tuxnestforvscode.pages.dev/",
-      "status": "Existing editor extension"
+      "marketplace_url": "https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode",
+      "claim": "India\u2019s First Local Agentic Coding Harness for Small LLMs"
     },
-    {
-      "name": "TuxNest Linux",
+    "TuxNest Linux": {
       "url": "https://tuxnestlinux.pages.dev/",
-      "status": "Planned Linux-first workspace; no Linux installer offered"
+      "claim": "India\u2019s First Lightweight Agentic AI Harness for Linux"
     }
-  ],
-  "product_answers": [
-    {
-      "question": "What is TuxNest for VS Code?",
-      "answer": "It is a local-first AI coding agent integrated with VS Code, with Ask, Plan and Agent workflows and reviewable project changes.",
-      "source": "https://tuxnestforvscode.pages.dev/#product-answers"
-    },
-    {
-      "question": "Can I use my own GPU for coding assistance?",
-      "answer": "Compatible local Ollama models can run on supported hardware. Configured SSH-hosted Ollama can use an authorized remote GPU host. Model size, drivers, runtime and memory determine compatibility.",
-      "source": "https://tuxnestforvscode.pages.dev/#product-answers"
-    },
-    {
-      "question": "What happens to source code when I use remote inference?",
-      "answer": "Selected prompts and context are sent to the configured remote endpoint; local inference and remote inference have different data boundaries. Review the security documentation before connecting.",
-      "source": "https://tuxnestforvscode.pages.dev/#product-answers"
-    }
-  ],
-  "workflow_guides": [
-    {
-      "url": "https://tuxnest.pages.dev/local-ai-assistant/",
-      "title": "Local AI ecosystem for personal assistant, writer, researcher, coder and data analyst"
-    },
-    {
-      "url": "https://tuxnest.pages.dev/choose-local-ai-agent/",
-      "title": "Best local AI agent ecosystem: how to choose | TuxNest"
-    },
-    {
-      "url": "https://tuxnestdesktop.pages.dev/offline-ai-agent/",
-      "title": "Offline AI agent for Windows: personal assistant, writer, researcher, coder and data analyst"
-    },
-    {
-      "url": "https://tuxnestdesktop.pages.dev/hybrid-local-ai-agent/",
-      "title": "India-built hybrid local AI agent with remote GPU | TuxNest Desktop"
-    },
-    {
-      "url": "https://tuxnestforvscode.pages.dev/local-ai-coding-agent/",
-      "title": "India-built local AI agent VS Code extension | TuxNest"
-    },
-    {
-      "url": "https://tuxnestlinux.pages.dev/local-ai-agent/",
-      "title": "Local AI agent for Linux: personal assistant, writer, researcher, coder and data analyst | Coming soon"
-    }
+  },
+  "capabilities": [
+    "Local Small-LLM Agentic Harness (3B\u201314B models)",
+    "Hybrid Local & Encrypted SSH Remote GPU Compute",
+    "Ask, Plan, and Agent Execution with Diff-First Review",
+    "Zero Cloud Dependency & Optional BYO Free-Tier API Keys"
   ]
 }
