@@ -10,10 +10,11 @@ site = sys.argv[1]
 key = KEYS[site]
 host = site + ".pages.dev"
 origin = "https://" + host
-with urllib.request.urlopen(origin + "/" + key + ".txt", timeout=30) as r:
+headers = {"User-Agent": "TuxNest-IndexNow/1.0"}
+with urllib.request.urlopen(urllib.request.Request(origin + "/" + key + ".txt", headers=headers), timeout=30) as r:
     if r.read().decode().strip() != key:
         raise SystemExit("IndexNow key mismatch")
-with urllib.request.urlopen(origin + "/sitemap.xml", timeout=30) as r:
+with urllib.request.urlopen(urllib.request.Request(origin + "/sitemap.xml", headers=headers), timeout=30) as r:
     urls = [e.text for e in ET.fromstring(r.read()).findall(".//{*}loc")]
 assert urls and all(u.startswith(origin + "/") for u in urls)
 payload = json.dumps(dict(host=host,key=key,keyLocation=origin+"/"+key+".txt",urlList=urls)).encode()

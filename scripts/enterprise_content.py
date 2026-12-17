@@ -169,6 +169,16 @@ def sanitize_enterprise_text(html_str: str) -> str:
         (r"GitHub profile ↗", "Product Suite ↗"),
         (r"LinkedIn profile &#8599;", "Ecosystem Overview &#8599;"),
         (r"LinkedIn profile ↗", "Ecosystem Overview ↗"),
+        # Clean remaining subpage SEO titles & descriptions
+        (r"Original Logo and Identity", "Brand Identity & Visual System"),
+        (r"Penguin Logo, Colors &amp; Identity", "Emblem, Colors &amp; Typography"),
+        (r"TuxNest Creator \| TuxNest Engineering", "About TuxNest | India’s First Hybrid-Compute Agentic AI Ecosystem"),
+        (r"TuxNest Engineering \| Creator of India-built hybrid AI agent ecosystem, TuxNest", "About TuxNest | India’s First Hybrid-Compute Agentic AI Ecosystem"),
+        (r"TuxNest Engineering created TuxNest, built as", "TuxNest engineers"),
+        (r"developer-led effort by TuxNest", "local-first AI ecosystem engineered in India"),
+        (r"verified source repositories, creator information", "official distribution channels, architecture facts"),
+        (r"TuxNest Community &amp; Acknowledgements", "Ecosystem Foundations | TuxNest"),
+        (r"Desktop Windows Edition", "TuxNest Desktop"),
     ]
     for pat, rep in replacements:
         html_str = re.sub(pat, rep, html_str, flags=re.I)
@@ -290,6 +300,35 @@ def update_seo_meta(html_str: str, site_key: str, rel: str) -> str:
         val = title if "title" in attr else desc
         html_str = re.sub(rf'<meta\s+{attr}\s+content="[^"]*"', f'<meta {attr} content="{val}"', html_str, flags=re.I)
 
+    # Ensure Google Search Console verification tag is present across all 4 home pages
+    gsv_token = "PGoKYGWP0GCamPo1DomvnLgz8CsFOt7qEPCDO7UR-lc"
+    if 'name="google-site-verification"' not in html_str:
+        html_str = html_str.replace(
+            "</head>",
+            f'<meta name="google-site-verification" content="{gsv_token}">\n</head>',
+            1,
+        )
+
+    thumb_map = {
+        "tuxnest": "https://tuxnest.pages.dev/assets/media/tuxnest-ecosystem-social.png",
+        "tuxnestdesktop": "https://tuxnestdesktop.pages.dev/updates-assets/desktop.png",
+        "tuxnestforvscode": "https://tuxnestforvscode.pages.dev/assets/media/tuxnest-social.jpg",
+        "tuxnestlinux": "https://tuxnest.pages.dev/assets/media/tuxnest-ecosystem-social.png",
+    }
+    free_offer = {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock",
+    }
+    org_logo = "https://tuxnest.pages.dev/assets/media/tuxnest-icon-transparent.png"
+    ecosystem_urls = [
+        "https://tuxnest.pages.dev/",
+        "https://tuxnestdesktop.pages.dev/",
+        "https://tuxnestforvscode.pages.dev/",
+        "https://tuxnestlinux.pages.dev/",
+    ]
+
     faq_entities = [
         {
             "@type": "Question",
@@ -317,18 +356,24 @@ def update_seo_meta(html_str: str, site_key: str, rel: str) -> str:
             elif data.get("@type") == "WebPage":
                 data["name"] = title
                 data["description"] = desc
+                data["dateModified"] = "2026-12-17"
             elif "@graph" in data and isinstance(data["@graph"], list):
                 for item in data["@graph"]:
                     if not isinstance(item, dict):
                         continue
                     t = item.get("@type")
-                    if t == "WebPage":
+                    if t == "Organization":
+                        item["logo"] = org_logo
+                        item["sameAs"] = ecosystem_urls
+                    elif t == "WebPage":
                         item["name"] = title
                         item["description"] = desc
+                        item["dateModified"] = "2026-12-17"
                     elif t == "WebSite":
                         item["description"] = desc
                     elif t == "SoftwareApplication":
                         item["description"] = desc
+                        item["offers"] = free_offer
                         if site_key == "tuxnestdesktop":
                             item["downloadUrl"] = MS_STORE_URL
                         elif site_key == "tuxnestforvscode":
@@ -360,7 +405,8 @@ def update_seo_meta(html_str: str, site_key: str, rel: str) -> str:
             "description": desc,
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Linux (Ubuntu, Debian, Fedora, Arch)",
-            "publisher": {"@type": "Organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/"},
+            "offers": free_offer,
+            "publisher": {"@type": "Organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/", "logo": org_logo},
         }
         extra_blocks.append(f'<script type="application/ld+json">{json.dumps(linux_app, ensure_ascii=False)}</script>')
 
@@ -369,9 +415,11 @@ def update_seo_meta(html_str: str, site_key: str, rel: str) -> str:
         "@type": "VideoObject",
         "name": f"{title} — Working Demo & Intro",
         "description": desc,
+        "thumbnailUrl": [thumb_map[site_key]],
+        "uploadDate": "2026-11-17T00:00:00+05:30",
         "embedUrl": INTRO_VIDEO_EMBED,
         "contentUrl": INTRO_VIDEO_URL,
-        "publisher": {"@type": "Organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/"},
+        "publisher": {"@type": "Organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/", "logo": org_logo},
     }
     extra_blocks.append(f'<script type="application/ld+json">{json.dumps(ld_video, ensure_ascii=False)}</script>')
 

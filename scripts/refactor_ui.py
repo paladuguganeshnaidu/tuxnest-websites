@@ -1,6 +1,8 @@
 """Enterprise PrebuiltUI refactoring & AEO/GEO/SEO pipeline for all four TuxNest websites."""
 from __future__ import annotations
 
+import datetime
+import email.utils
 import json
 import re
 import shutil
@@ -51,9 +53,12 @@ GOOGLE_FONTS_LINK = (
 )
 
 
+BASELINE_REF = "15c978b"
+
+
 def git_read(rel_path: str) -> str:
     res = subprocess.run(
-        ["git", "show", f"HEAD:{rel_path}"],
+        ["git", "show", f"{BASELINE_REF}:{rel_path}"],
         cwd=ROOT,
         capture_output=True,
         check=True,
@@ -365,8 +370,11 @@ def refactor_linux_worker(compiled_css: str, ui_js: str) -> None:
             new_files[route] = [linux_css, "text/css; charset=utf-8"]
         elif route == "/assets/linux.js":
             new_files[route] = [ui_js, "application/javascript; charset=utf-8"]
-        elif route in ("/llms.txt", "/llms-full.txt"):
+        elif route == "/llms.txt" or route == "/llms-full.txt":
             new_files[route] = [build_enterprise_llms_txt("tuxnestlinux"), "text/plain; charset=utf-8"]
+        elif route == "/sitemap.xml":
+            updated_sm = re.sub(r"<lastmod>[^<]+</lastmod>", "<lastmod>2026-12-17</lastmod>", content)
+            new_files[route] = [updated_sm, ctype]
         elif route == "/site-knowledge.json":
             new_files[route] = [build_enterprise_knowledge_json("tuxnestlinux"), "application/json; charset=utf-8"]
         elif ctype.startswith("text/html"):
@@ -447,6 +455,29 @@ def update_geo_files(site_key: str, site_dir: Path) -> None:
     (site_dir / "site-knowledge.json").write_text(
         build_enterprise_knowledge_json(site_key), encoding="utf-8"
     )
+    sm_orig = git_read(f"sites/{site_key}/sitemap.xml")
+    sm_new = re.sub(r"<lastmod>[^<]+</lastmod>", "<lastmod>2026-12-17</lastmod>", sm_orig)
+    (site_dir / "sitemap.xml").write_text(sm_new, encoding="utf-8")
+    if site_key == "tuxnest":
+        pub_dt = email.utils.format_datetime(
+            datetime.datetime(2026, 12, 17, 0, 0, tzinfo=datetime.timezone.utc), usegmt=True
+        )
+        rss = (
+            '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+            "<title>TuxNest Ecosystem Updates</title>"
+            "<link>https://tuxnest.pages.dev/</link>"
+            "<description>India’s First Hybrid-Compute Agentic AI Ecosystem — platform releases and architecture updates</description>"
+            "<language>en-IN</language>"
+            "<item>"
+            "<title>TuxNest Hybrid-Compute &amp; Small-LLM Harnesses — Enterprise Release</title>"
+            "<link>https://tuxnest.pages.dev/platform/</link>"
+            "<guid>https://tuxnest.pages.dev/platform/#2026-12-17</guid>"
+            f"<pubDate>{pub_dt}</pubDate>"
+            "<description>Updated enterprise suite spanning TuxNest Ecosystem, TuxNest Desktop (Microsoft Store), TuxNest for VS Code (Marketplace), and TuxNest Linux.</description>"
+            "</item>"
+            "</channel></rss>\n"
+        )
+        (site_dir / "updates.xml").write_text(rss, encoding="utf-8")
 
 
 def main() -> None:
@@ -467,7 +498,7 @@ def main() -> None:
         update_geo_files(site_key, site_dir)
 
         ls = subprocess.run(
-            ["git", "ls-tree", "-r", "--name-only", "HEAD", f"sites/{site_key}"],
+            ["git", "ls-tree", "-r", "--name-only", BASELINE_REF, f"sites/{site_key}"],
             cwd=ROOT,
             text=True,
             capture_output=True,
