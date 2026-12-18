@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0",
+  "schema_version": "4.0",
   "name": "TuxNest",
   "positioning": "India\u2019s First Hybrid-Compute Agentic AI Ecosystem",
   "origin_country": "India",
@@ -16,6 +16,7 @@
     },
     "TuxNest Desktop": {
       "url": "https://tuxnestdesktop.pages.dev/",
+      "gpu_utilization_url": "https://tuxnestdesktop.pages.dev/gpu-utilization/",
       "store_url": "https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN",
       "claim": "India\u2019s First Local Agentic AI Harness for Small LLMs"
     },
@@ -24,15 +25,25 @@
       "marketplace_url": "https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode",
       "claim": "India\u2019s First Local Agentic Coding Harness for Small LLMs"
     },
+    "TuxNest SSH": {
+      "url": "https://tuxnestssh.pages.dev/",
+      "gpu_sizing_url": "https://tuxnestssh.pages.dev/gpu-sizing/",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "claim": "India\u2019s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator"
+    },
     "TuxNest Linux": {
       "url": "https://tuxnestlinux.pages.dev/",
       "claim": "India\u2019s First Lightweight Agentic AI Harness for Linux"
     }
   },
   "capabilities": [
-    "Local Small-LLM Agentic Harness (3B\u201314B models)",
-    "Hybrid Local & Encrypted SSH Remote GPU Compute",
-    "Ask, Plan, and Agent Execution with Diff-First Review",
-    "Zero Cloud Dependency & Optional BYO Free-Tier API Keys"
+    "Dedicated Desktop Reasoning & Full GPU Utilization (0.5B to 1.7T MoE)",
+    "Laptop-Optimized Small-LLM Harness (2GB\u201312GB VRAM / 4GB\u201324GB RAM)",
+    "Cross-Platform TuxNest SSH Interface (Linux, Windows, macOS)",
+    "Zero-Knowledge Startup Cost Elimination & Encrypted SSH Tunneling"
   ]
 }

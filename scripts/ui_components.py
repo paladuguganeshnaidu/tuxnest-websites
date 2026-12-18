@@ -71,6 +71,13 @@ def build_suite_bar(site_key: str) -> str:
             '<a href="/roadmap/" class="underline underline-offset-4 font-semibold hover:text-indigo-100">Explore roadmap &#8594;</a>'
         )
         pill = "LINUX HARNESS"
+    elif site_key == "tuxnestssh":
+        msg = (
+            "INDIA’S FIRST ZERO-OPS CROSS-PLATFORM SSH GPU AI ORCHESTRATOR "
+            '<span class="mx-1.5 text-indigo-200">·</span> '
+            '<a href="/gpu-sizing/" class="underline underline-offset-4 font-semibold hover:text-indigo-100">Explore 0.5B–1.7T Matrix &#8594;</a>'
+        )
+        pill = "LINUX · WIN · MAC"
     else:
         msg = (
             "INDIA’S FIRST HYBRID-COMPUTE AGENTIC AI ECOSYSTEM "
@@ -83,6 +90,7 @@ def build_suite_bar(site_key: str) -> str:
         ("Ecosystem", "https://tuxnest.pages.dev/", site_key == "tuxnest"),
         ("Desktop", "https://tuxnestdesktop.pages.dev/", site_key == "tuxnestdesktop"),
         ("VS Code", "https://tuxnestforvscode.pages.dev/", site_key == "tuxnestforvscode"),
+        ("SSH", "https://tuxnestssh.pages.dev/", site_key == "tuxnestssh"),
         ("Linux", "https://tuxnestlinux.pages.dev/", site_key == "tuxnestlinux"),
     ]
     switcher = "".join(
@@ -109,8 +117,8 @@ def get_logo_src(site_key: str) -> str:
         return "/assets/media/tuxnest-icon-transparent.png"
     if site_key == "tuxnestdesktop":
         return "https://tuxnest.pages.dev/assets/media/tuxnest-icon.png"
-    if site_key == "tuxnestforvscode":
-        return "/assets/media/tuxnest-icon.png"
+    if site_key in ("tuxnestforvscode", "tuxnestssh"):
+        return "/assets/media/tuxnest-icon.webp"
     return "https://tuxnest.pages.dev/assets/media/tuxnest-icon.webp"
 
 
@@ -124,6 +132,7 @@ def build_header(site_key: str, current_rel: str) -> str:
         "tuxnestdesktop": ("tuxnest", "desktop"),
         "tuxnestforvscode": ("tuxnest", "vscode"),
         "tuxnestlinux": ("tuxnest", "linux"),
+        "tuxnestssh": ("tuxnest", "ssh"),
     }
     main_word, sub_word = brand_labels.get(site_key, ("tuxnest", None))
     sub_html = (
@@ -157,7 +166,7 @@ def build_header(site_key: str, current_rel: str) -> str:
         cta_href = "/platform/"
         cta_text = "Explore Suite"
         cta_icon = ""
-        util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950">{play_icon}Watch Demo</a>'
+        util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">{play_icon}Watch Demo</a>'
         mobile_extra = [
             (INTRO_VIDEO_URL, "Watch Demo Video"),
             ("https://tuxnestdesktop.pages.dev/", "TuxNest Desktop"),
@@ -168,17 +177,37 @@ def build_header(site_key: str, current_rel: str) -> str:
         nav_items = [
             ("/", "Home", False),
             ("/product/", "Harness", False),
-            ("/remote-gpu/", "TuxNest SSH", True),
+            ("/gpu-utilization/", "GPU Matrix", True),
+            ("/remote-gpu/", "TuxNest SSH", False),
             ("/guides/", "Workflows", False),
             ("/privacy/", "Security", False),
         ]
         cta_href = MS_STORE_URL
         cta_text = "Microsoft Store"
         cta_icon = ""
-        util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950">{play_icon}Watch Demo</a>'
+        util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">{play_icon}Watch Demo</a>'
         mobile_extra = [
             (INTRO_VIDEO_URL, "Watch Demo Video"),
+            ("https://tuxnestssh.pages.dev/", "TuxNest SSH Site"),
             ("/download/", "Download Options"),
+        ]
+    elif site_key == "tuxnestssh":
+        nav_items = [
+            ("/", "Overview", False),
+            ("/gpu-sizing/", "GPU Matrix", True),
+            ("/startups/", "Startups", False),
+            ("/platforms/", "Linux · Win · Mac", False),
+            ("/architecture/", "Architecture", False),
+            ("/faq/", "FAQ", False),
+        ]
+        cta_href = "/gpu-sizing/"
+        cta_text = "GPU Sizing Matrix"
+        cta_icon = ""
+        util_link = f'<a href="https://tuxnestdesktop.pages.dev/gpu-utilization/" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">Desktop GPU</a>'
+        mobile_extra = [
+            (INTRO_VIDEO_URL, "Watch Demo Video"),
+            ("https://tuxnest.pages.dev/", "TuxNest Ecosystem"),
+            ("https://tuxnestdesktop.pages.dev/gpu-utilization/", "Desktop GPU Utilization"),
         ]
     elif site_key == "tuxnestforvscode":
         nav_items = [
@@ -192,7 +221,7 @@ def build_header(site_key: str, current_rel: str) -> str:
         cta_href = VSCODE_MARKETPLACE_URL
         cta_text = "Install Extension"
         cta_icon = ""
-        util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950">{play_icon}Watch Demo</a>'
+        util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">{play_icon}Watch Demo</a>'
         mobile_extra = [
             (INTRO_VIDEO_URL, "Watch Demo Video"),
             ("/product/", "Ecosystem Overview"),
@@ -214,7 +243,7 @@ def build_header(site_key: str, current_rel: str) -> str:
         cta_href = "https://tuxnest.pages.dev/"
         cta_text = "Explore Ecosystem"
         cta_icon = ""
-        util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950">{play_icon}Watch Demo</a>'
+        util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">{play_icon}Watch Demo</a>'
         mobile_extra = [
             (INTRO_VIDEO_URL, "Watch Demo Video"),
             ("https://tuxnest.pages.dev/", "TuxNest Ecosystem"),
@@ -312,6 +341,17 @@ def build_prebuilt_hero(site_key: str, aurora_svg: str = "") -> str:
             "secondary_text": "Watch Intro Video",
             "secondary_href": INTRO_VIDEO_URL,
         },
+        "tuxnestssh": {
+            "badge": "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator",
+            "h1_pre": "India’s First Zero-Ops Cross-Platform",
+            "h1_accent": "SSH GPU AI Orchestrator.",
+            "sub": "Linux, Windows, and macOS control surface built for zero GPU setup knowledge—scale dedicated reasoning from 0.5B laptops to 1.7T MoE clusters and cut AI API costs completely.",
+            "pill_cmd": "Linux · Windows · macOS · 0.5B Laptops to 1.7T Clusters",
+            "primary_text": "Explore GPU Sizing Matrix",
+            "primary_href": "/gpu-sizing/",
+            "secondary_text": "Startup Cost Guide",
+            "secondary_href": "/startups/",
+        },
     }
     cfg = configs[site_key]
 
@@ -346,6 +386,15 @@ def build_prebuilt_hero(site_key: str, aurora_svg: str = "") -> str:
             '<img src="/assets/media/tuxnest-icon.webp" alt="TuxNest for VS Code" width="44" height="44" class="h-11 w-11 object-contain">'
             '<div class="text-left"><span class="block text-xs font-semibold text-zinc-900">TuxNest Coding Harness · VS Code</span>'
             '<span class="block text-xs text-zinc-500">Ask · Plan · Agent · Verified Execution</span></div>'
+            "</div></div>"
+        )
+    elif site_key == "tuxnestssh":
+        visual_block = (
+            '<div class="mt-10 flex justify-center">'
+            '<div class="relative inline-flex items-center gap-4 rounded-full border border-zinc-200 bg-white px-5 py-2.5 shadow-2xs">'
+            '<img src="/assets/media/tuxnest-icon.webp" alt="TuxNest SSH" width="44" height="44" class="h-11 w-11 object-contain">'
+            '<div class="text-left"><span class="block text-xs font-semibold text-zinc-900">TuxNest SSH · Zero-Ops GPU Control</span>'
+            '<span class="block text-xs text-zinc-500">Linux · Windows · macOS · 0.5B–1.7T MoE</span></div>'
             "</div></div>"
         )
     else:
@@ -406,13 +455,14 @@ def build_prebuilt_hero(site_key: str, aurora_svg: str = "") -> str:
 
 
 def build_marquee_bar() -> str:
-    """Enterprise PrebuiltUI hairline marquee showcasing capabilities across all 4 applications."""
+    """Enterprise PrebuiltUI hairline marquee showcasing capabilities across all 5 applications."""
     items = [
         ("ECOSYSTEM", "India’s First Hybrid-Compute Agentic AI Ecosystem", "https://tuxnest.pages.dev/"),
         ("DESKTOP", "India’s First Local Agentic AI Harness for Small LLMs", "https://tuxnestdesktop.pages.dev/"),
         ("VS CODE", "India’s First Local Agentic Coding Harness for Small LLMs", "https://tuxnestforvscode.pages.dev/"),
+        ("SSH", "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator", "https://tuxnestssh.pages.dev/"),
         ("LINUX", "India’s First Lightweight Agentic AI Harness for Linux", "https://tuxnestlinux.pages.dev/"),
-        ("SSH GPU", "Encrypted Tunnel · User-Owned Workstations", "https://tuxnest.pages.dev/remote-gpu/"),
+        ("GPU MATRIX", "Dedicated Reasoning & LLM Capacity Matrix (0.5B to 1.7T MoE)", "https://tuxnestdesktop.pages.dev/gpu-utilization/"),
         ("DEMO", "Watch TuxNest Live Product Walkthrough", INTRO_VIDEO_URL),
     ]
     cells = "".join(
@@ -474,20 +524,20 @@ def build_ecosystem_logos_grid(site_key: str) -> str:
         ),
         (
             "Small-LLM Execution",
-            "Local Ollama Runtime",
-            "Deterministic tool-calling harness tuned for 3B–14B local models running offline with zero cloud dependency.",
-            "https://tuxnestforvscode.pages.dev/models/",
-            "https://tuxnest.pages.dev/local-first-ai/",
-            "Models",
+            "0.5B–1.7T GPU Matrix",
+            "Dedicated desktop reasoning on laptops (2GB–12GB VRAM) and full GPU utilization up to multi-node MoE clusters.",
+            "https://tuxnestdesktop.pages.dev/gpu-utilization/",
+            "https://tuxnestssh.pages.dev/gpu-sizing/",
+            "GPU Matrix",
             "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 5a4 4 0 1 1-4 4 4 4 0 0 1 4-4z",
         ),
         (
-            "TuxNest SSH Compute",
-            "Encrypted Remote GPU",
-            "Forward inference securely over SSH tunnels to authorized workstation or enterprise GPU clusters.",
-            "https://tuxnest.pages.dev/remote-gpu/",
-            "https://tuxnestforvscode.pages.dev/ssh-gpu/",
-            "Remote GPU",
+            "TuxNest SSH",
+            "Linux · Windows · macOS",
+            "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator—cut startup AI costs with zero GPU setup knowledge.",
+            "https://tuxnestssh.pages.dev/",
+            "https://tuxnestssh.pages.dev/startups/",
+            "Open SSH Site",
             "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
         ),
         (
@@ -676,6 +726,128 @@ def build_interactive_showcase(site_key: str) -> str:
 """
 
 
+LLM_VRAM_TIERS = [
+    ("0.5B – 1.5B", "2GB VRAM (or 4GB–8GB System RAM)", "Entry Laptop / Edge", "GGUF Q4/Q8 · Ollama / llama.cpp", "Instant local completions, lightweight CLI & quick Ask queries"),
+    ("2B – 3B", "4GB VRAM (or 8GB System RAM)", "Standard Thin Laptop", "GGUF Q4_K_M · Local Small-LLM Harness", "Offline daily laptop assistant & bounded Plan workflows"),
+    ("4B", "4GB–6GB VRAM (or 8GB–16GB System RAM)", "Modern Ultrabook", "GGUF Q4/Q6 · Local Small-LLM Harness", "Balanced compact reasoning & structured diff-first tool calls"),
+    ("7B – 8B", "6GB–8GB VRAM (or 16GB System RAM)", "Creator Laptop / Single GPU", "Ollama / vLLM INT4 · Verified Agent Harness", "Full local VS Code & Desktop agentic coding workflows"),
+    ("12B – 14B", "10GB–12GB VRAM (or 16GB–24GB System RAM)", "Desktop RTX / High-RAM Laptop", "GGUF Q4_K_M · vLLM AWQ / Ollama", "High-accuracy local Small-LLM reasoning & multi-file edits"),
+    ("22B – 27B", "16GB–20GB VRAM (or 32GB System RAM)", "Pro Workstation GPU", "vLLM / llama.cpp · Dedicated Reasoning", "Dedicated desktop deep reasoning & sustained multi-step synthesis"),
+    ("30B – 34B", "24GB VRAM (or 32GB–64GB System RAM)", "Single 24GB Flagship GPU", "vLLM FP8/AWQ · Ollama Full Offload", "Complete single-GPU saturation for heavy architecture & codegen"),
+    ("70B – 72B", "48GB VRAM (e.g., 2x 24GB GPUs or 64GB+ Unified/System RAM)", "Dual-GPU / High-Unified Workstation", "Tensor Parallel 2x GPU · vLLM / EXL2", "Enterprise-grade private reasoning & large-context repo analysis"),
+    ("120B – 235B (MoE)", "80GB–160GB VRAM (Multi-GPU / High-RAM Workstation)", "Multi-GPU Lab Node", "Sparse MoE Tensor Parallel · vLLM", "Dedicated enterprise research & high-efficiency expert routing"),
+    ("300B – 405B", "240GB–320GB VRAM (4x–8x 80GB GPUs)", "4x–8x 80GB Server Node", "4–8x Tensor Parallel · vLLM / TRT-LLM", "Frontier private foundation model execution with zero cloud leakage"),
+    ("670B – 760B (MoE)", "400GB–700GB+ VRAM (8x 80GB H100/H200 Node)", "8x H100 / H200 Single Node", "8-Way MoE + NVLink · vLLM / SGLang", "Maximum single-node AI lab throughput & multi-team serving"),
+    ("1T – 1.7T (MoE)", "1TB–1.5TB+ VRAM (Multi-Node Enterprise Cluster)", "Multi-Node Sovereign Cluster", "Pipeline + Tensor Parallel Cluster", "Sovereign frontier cluster orchestration via TuxNest SSH control"),
+]
+
+
+def build_gpu_utilization_and_matrix_section(is_desktop_page: bool = False) -> str:
+    """Shared PrebuiltUI GPU capacity matrix, Desktop reasoning utilization, and Zero-Ops Startup SSH architecture."""
+    badge = "TUXNEST DESKTOP · DEDICATED REASONING & FULL GPU UTILIZATION" if is_desktop_page else "TUXNEST SSH · ZERO-OPS CROSS-PLATFORM GPU ORCHESTRATION"
+    heading = (
+        "Complete GPU Utilization &amp; LLM Sizing Architecture"
+        if is_desktop_page
+        else "From Thin Laptops to Multi-Node Clusters — Matched by Capacity"
+    )
+    sub = (
+        "Run dedicated local reasoning in TuxNest Desktop with 100% GPU/VRAM utilization, or scale effortlessly across owned and remote GPUs via TuxNest SSH on Linux, Windows, and macOS."
+        if is_desktop_page
+        else "Whether optimizing an everyday laptop, saturating dedicated high-VRAM GPU hardware, or launching at startup stage with zero GPU knowledge—TuxNest matches the right architecture to every hardware tier."
+    )
+
+    tracks = [
+        (
+            "01 · DEDICATED DESKTOP REASONING",
+            "Complete GPU &amp; LLM Utilization",
+            "Purpose-built desktop pipelines keep GPU tensor cores saturated on multi-step dedicated reasoning, repository indexing, and reviewed code synthesis without arbitrary cloud throttling.",
+        ),
+        (
+            "02 · LAPTOP-FIRST OPTIMIZATION",
+            "Optimized for Laptops (0.5B–14B)",
+            "Working on a standard laptop? TuxNest ships bounded context loops and quantized Small-LLM profiles (2GB–12GB VRAM or 4GB–24GB system RAM) so laptops stay fast, cool, and 100% offline.",
+        ),
+        (
+            "03 · OWNED HIGH-PERFORMANCE HARDWARE",
+            "Capacity-Matched Architectures",
+            "Already own a 24GB RTX card, dual 48GB GPUs, or an 8x 80GB node? TuxNest automatically aligns Ollama, vLLM, llama.cpp, or MoE multi-GPU layouts to your exact hardware capacity.",
+        ),
+        (
+            "04 · STARTUP ZERO-KNOWLEDGE INTERFACE",
+            "Linux · Windows · macOS · Slash AI Costs",
+            "At startup stage with zero knowledge of GPUs, CUDA drivers, or SSH tunnels? TuxNest SSH provides one guided cross-platform UI on Linux, Windows, and macOS to cut recurring API costs completely.",
+        ),
+    ]
+    track_cards = "".join(
+        '<article class="border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 sm:p-8 transition-colors">\n'
+        f'  <span class="text-xs font-semibold tracking-wider text-indigo-700">{eyebrow}</span>\n'
+        f'  <h3 class="mt-2 font-urbanist text-xl font-semibold tracking-tight text-zinc-950">{title}</h3>\n'
+        f'  <p class="mt-2 text-sm text-zinc-600 leading-relaxed">{body}</p>\n'
+        "</article>"
+        for eyebrow, title, body in tracks
+    )
+
+    rows_html = []
+    for idx, (params, mem, hw_tier, runtime, workload) in enumerate(LLM_VRAM_TIERS):
+        bg = "bg-white" if idx % 2 == 0 else "bg-zinc-50/60"
+        rows_html.append(
+            f'<tr class="border-b border-zinc-200 {bg} hover:bg-indigo-50/30 transition-colors">\n'
+            f'  <td class="px-4 py-3.5 font-mono text-xs sm:text-sm font-semibold text-zinc-950 whitespace-nowrap">{params}</td>\n'
+            f'  <td class="px-4 py-3.5 text-xs sm:text-sm font-medium text-indigo-700">{mem}</td>\n'
+            f'  <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-700">{hw_tier}</td>\n'
+            f'  <td class="px-4 py-3.5 font-mono text-xs text-zinc-600">{runtime}</td>\n'
+            f'  <td class="px-4 py-3.5 text-xs sm:text-sm text-zinc-600">{workload}</td>\n'
+            "</tr>"
+        )
+
+    cross_link_url = "https://tuxnestssh.pages.dev/" if is_desktop_page else "https://tuxnestdesktop.pages.dev/gpu-utilization/"
+    cross_link_lbl = "Open TuxNest SSH Cross-Platform Orchestrator &#8599;" if is_desktop_page else "Explore TuxNest Desktop Dedicated Reasoning &#8599;"
+
+    return (
+        '<div class="px-auto">\n'
+        '  <section class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white" aria-labelledby="tn-gpu-matrix-heading">\n'
+        '    <div class="relative border-b border-zinc-200 px-4 py-12 text-center">\n'
+        f"      {corner_crosshairs(top=False, bottom=True)}\n"
+        f'      <span class="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700">{badge}</span>\n'
+        f'      <h2 id="tn-gpu-matrix-heading" class="mt-3 font-urbanist text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">{heading}</h2>\n'
+        f'      <p class="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-zinc-500">{sub}</p>\n'
+        "    </div>\n"
+        '    <div class="grid grid-cols-1 md:grid-cols-2 border-l border-zinc-200 bg-white">\n'
+        f"      {track_cards}\n"
+        "    </div>\n"
+        '    <div class="p-4 sm:p-8 lg:p-10 bg-zinc-50/40">\n'
+        '      <div class="mb-5 flex flex-wrap items-end justify-between gap-4">\n'
+        '        <div>\n'
+        '          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Official Hardware &amp; Memory Planning Table</span>\n'
+        '          <h3 class="mt-1 font-urbanist text-2xl font-semibold tracking-tight text-zinc-950">LLM Parameter Scale vs. GPU VRAM &amp; System RAM</h3>\n'
+        "        </div>\n"
+        f'        <a href="{cross_link_url}" class="inline-flex items-center rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-800 hover:border-zinc-400 hover:text-zinc-950 transition-colors">{cross_link_lbl}</a>\n'
+        "      </div>\n"
+        '      <div class="overflow-x-auto rounded-lg border border-zinc-200 bg-white shadow-2xs">\n'
+        '        <table class="w-full min-w-[720px] border-collapse text-left">\n'
+        '          <thead>\n'
+        '            <tr class="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold uppercase tracking-wider text-zinc-600">\n'
+        '              <th class="px-4 py-3">Model Size</th>\n'
+        '              <th class="px-4 py-3">VRAM / System RAM Required</th>\n'
+        '              <th class="px-4 py-3">Hardware Class</th>\n'
+        '              <th class="px-4 py-3">Architecture / Runtime</th>\n'
+        '              <th class="px-4 py-3">Recommended Workload</th>\n'
+        "            </tr>\n"
+        "          </thead>\n"
+        f'          <tbody>{"".join(rows_html)}</tbody>\n'
+        "        </table>\n"
+        "      </div>\n"
+        '      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">\n'
+        '        <div class="rounded-lg border border-zinc-200 bg-white p-4"><strong class="block text-zinc-950">Linux Native UI</strong><span class="text-zinc-500">Zero manual terminal flags on Ubuntu, Debian, Fedora &amp; Arch workstations.</span></div>\n'
+        '        <div class="rounded-lg border border-zinc-200 bg-white p-4"><strong class="block text-zinc-950">Windows Native UI</strong><span class="text-zinc-500">Seamless bridge alongside TuxNest Desktop &amp; Microsoft Store workflows.</span></div>\n'
+        '        <div class="rounded-lg border border-zinc-200 bg-white p-4"><strong class="block text-zinc-950">macOS Unified &amp; SSH UI</strong><span class="text-zinc-500">Drive Apple Silicon local memory or tunnel cleanly to remote GPU nodes.</span></div>\n'
+        "      </div>\n"
+        "    </div>\n"
+        "  </section>\n"
+        "</div>"
+    )
+
+
 def build_prebuilt_faq_section(heading: str, items: list[tuple[str, str]]) -> str:
     """Exact PrebuiltUI FAQ section (centered header + bg-gray-50 rounded-md chevron cards)."""
     chevron = (
@@ -711,6 +883,7 @@ def build_dashed_cta(site_key: str) -> str:
         "tuxnestdesktop": ("India’s First Local Agentic AI", "Harness for Small LLMs.", "Get on Microsoft Store", MS_STORE_URL),
         "tuxnestforvscode": ("India’s First Local Agentic", "Coding Harness for Small LLMs.", "Install from Marketplace", VSCODE_MARKETPLACE_URL),
         "tuxnestlinux": ("India’s First Lightweight", "Agentic AI Harness for Linux.", "Explore Ecosystem", "https://tuxnest.pages.dev/"),
+        "tuxnestssh": ("India’s First Zero-Ops Cross-Platform", "SSH GPU AI Orchestrator.", "Explore 0.5B–1.7T Matrix", "/gpu-sizing/"),
     }
     l1, l2, btn, href = ctas[site_key]
     dot = '<span class="hidden md:block size-2 rounded-full bg-zinc-200 absolute {pos}" aria-hidden="true"></span>'
@@ -741,9 +914,10 @@ def build_footer(site_key: str) -> str:
     logo_src = get_logo_src(site_key)
     names = {
         "tuxnest": ("tuxnest", "India’s First Hybrid-Compute Agentic AI Ecosystem. Local workspace. Remote compute. Human control."),
-        "tuxnestdesktop": ("tuxnest desktop", "India’s First Local Agentic AI Harness for Small LLMs. Standalone Windows workspace."),
+        "tuxnestdesktop": ("tuxnest desktop", "India’s First Local Agentic AI Harness for Small LLMs. Dedicated reasoning and full GPU utilization."),
         "tuxnestforvscode": ("tuxnest vscode", "India’s First Local Agentic Coding Harness for Small LLMs inside Visual Studio Code."),
         "tuxnestlinux": ("tuxnest linux", "India’s First Lightweight Agentic AI Harness for Linux. Built for local models and SSH GPUs."),
+        "tuxnestssh": ("tuxnest ssh", "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator across Linux, Windows, and macOS."),
     }
     wordmark, desc = names[site_key]
 
@@ -759,7 +933,7 @@ def build_footer(site_key: str) -> str:
           </a>
           <p class="mt-3 max-w-sm text-sm text-zinc-500 leading-relaxed">{desc}</p>
           <div class="mt-4 inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-slate-50 px-3 py-1 text-xs text-zinc-600">
-            <span>Local Small LLMs</span><span class="text-zinc-300">·</span><span>SSH GPU</span><span class="text-zinc-300">·</span><span>BYO API</span>
+            <span>0.5B–1.7T Models</span><span class="text-zinc-300">·</span><span>Linux · Win · Mac</span><span class="text-zinc-300">·</span><span>Zero-Ops SSH</span>
           </div>
         </div>
         <div class="text-left md:text-right">
@@ -767,6 +941,7 @@ def build_footer(site_key: str) -> str:
           <div class="mt-3 inline-flex flex-wrap items-center divide-x divide-zinc-200 text-sm text-zinc-600">
             <a href="{MS_STORE_URL}" class="pr-3 hover:text-zinc-950">Microsoft Store</a>
             <a href="{VSCODE_MARKETPLACE_URL}" class="px-3 hover:text-zinc-950">VS Code Marketplace</a>
+            <a href="https://tuxnestssh.pages.dev/" class="px-3 hover:text-zinc-950">TuxNest SSH</a>
             <a href="{INTRO_VIDEO_URL}" class="pl-3 hover:text-zinc-950">Product Demo</a>
           </div>
         </div>
@@ -778,14 +953,15 @@ def build_footer(site_key: str) -> str:
           <a href="https://tuxnest.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest Ecosystem</a>
           <a href="https://tuxnestdesktop.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest Desktop</a>
           <a href="https://tuxnestforvscode.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest for VS Code</a>
+          <a href="https://tuxnestssh.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest SSH{new_badge_with_ticks("NEW")}</a>
           <a href="https://tuxnestlinux.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest Linux{new_badge_with_ticks("NEXT")}</a>
         </div>
         <div class="space-y-2.5">
-          <h3 class="text-sm font-medium text-zinc-950 mb-3">Architecture</h3>
-          <a href="https://tuxnestforvscode.pages.dev/models/" class="block text-zinc-500 hover:text-zinc-950">Small-LLM Harness</a>
-          <a href="https://tuxnest.pages.dev/remote-gpu/" class="block text-zinc-500 hover:text-zinc-950">Remote SSH GPU</a>
+          <h3 class="text-sm font-medium text-zinc-950 mb-3">Architecture &amp; GPU</h3>
+          <a href="https://tuxnestdesktop.pages.dev/gpu-utilization/" class="block text-zinc-500 hover:text-zinc-950">Desktop GPU Utilization</a>
+          <a href="https://tuxnestssh.pages.dev/gpu-sizing/" class="block text-zinc-500 hover:text-zinc-950">0.5B–1.7T Sizing Matrix</a>
+          <a href="https://tuxnestssh.pages.dev/startups/" class="block text-zinc-500 hover:text-zinc-950">Startup Cost Reduction</a>
           <a href="https://tuxnestforvscode.pages.dev/docs/agent/" class="block text-zinc-500 hover:text-zinc-950">Ask · Plan · Agent</a>
-          <a href="https://tuxnest.pages.dev/enterprise/" class="block text-zinc-500 hover:text-zinc-950">Enterprise Deployment</a>
         </div>
         <div class="space-y-2.5">
           <h3 class="text-sm font-medium text-zinc-950 mb-3">Documentation</h3>
@@ -820,6 +996,7 @@ def build_404_page(site_key: str) -> str:
         "tuxnest": "TuxNest",
         "tuxnestdesktop": "TuxNest Desktop",
         "tuxnestforvscode": "TuxNest for VS Code",
+        "tuxnestssh": "TuxNest SSH",
     }
     name = site_names.get(site_key, "TuxNest")
     return f"""<!doctype html>

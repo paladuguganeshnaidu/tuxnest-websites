@@ -4,7 +4,8 @@ KEYS = {
   "tuxnest": "444e0e0588f0008c97ff411660589f2b",
   "tuxnestdesktop": "6c95f84bb5798a457125284fbc739ca0",
   "tuxnestforvscode": "b91deb2b837908a1a65cddbcd0a79041",
-  "tuxnestlinux": "0f62a776d644e9db0c164a2216892051d"
+  "tuxnestlinux": "0f62a776d644e9db0c164a2216892051d",
+  "tuxnestssh": "8c4a1d7f9b2e5034a1c6d8e9f0b23456"
 }
 site = sys.argv[1]
 key = KEYS[site]

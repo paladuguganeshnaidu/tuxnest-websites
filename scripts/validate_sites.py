@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITES = ('tuxnest', 'tuxnestdesktop', 'tuxnestforvscode')
+SITES = ('tuxnest', 'tuxnestdesktop', 'tuxnestforvscode', 'tuxnestssh')
 errors = []
 count = 0
 for site in SITES:

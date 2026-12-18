@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 
 site = sys.argv[1]
-if site not in ('tuxnest', 'tuxnestdesktop', 'tuxnestforvscode'):
+if site not in ('tuxnest', 'tuxnestdesktop', 'tuxnestforvscode', 'tuxnestssh'):
     raise SystemExit('Unknown site')
 root = Path(__file__).resolve().parents[1] / 'sites' / site
 for name in ('index.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'site-knowledge.json'):

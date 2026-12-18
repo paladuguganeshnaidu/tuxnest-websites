@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tuxnestssh.pages.dev/sitemap.xml

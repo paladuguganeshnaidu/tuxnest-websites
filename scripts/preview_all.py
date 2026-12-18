@@ -45,6 +45,7 @@ def build_hub_html(linux_files: dict[str, list[str]]) -> str:
         ("TuxNest Ecosystem", "tuxnest", 8081),
         ("TuxNest Desktop", "tuxnestdesktop", 8082),
         ("TuxNest for VS Code", "tuxnestforvscode", 8083),
+        ("TuxNest SSH", "tuxnestssh", 8085),
     ]
     for title, folder, port in static_sites:
         site_dir = ROOT / "sites" / folder
@@ -179,6 +180,10 @@ def main() -> None:
             functools.partial(QuietStaticHandler, directory=str(ROOT / "sites" / "tuxnestforvscode")),
         ),
         http.server.ThreadingHTTPServer(("127.0.0.1", 8084), make_linux_handler(linux_files)),
+        http.server.ThreadingHTTPServer(
+            ("127.0.0.1", 8085),
+            functools.partial(QuietStaticHandler, directory=str(ROOT / "sites" / "tuxnestssh")),
+        ),
     ]
 
     print("Preview servers running:")
@@ -187,6 +192,7 @@ def main() -> None:
     print("  Desktop:  http://localhost:8082/")
     print("  VS Code:  http://localhost:8083/")
     print("  Linux:    http://localhost:8084/")
+    print("  SSH:      http://localhost:8085/")
 
     for srv in servers[1:]:
         t = threading.Thread(target=serve, args=(srv,), daemon=True)

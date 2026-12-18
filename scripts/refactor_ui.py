@@ -20,11 +20,13 @@ from enterprise_content import (
     sanitize_enterprise_text,
     update_seo_meta,
 )
+from ssh_site_builder import build_desktop_gpu_utilization_page, build_ssh_site
 from ui_components import (
     build_404_page,
     build_dashed_cta,
     build_ecosystem_logos_grid,
     build_footer,
+    build_gpu_utilization_and_matrix_section,
     build_header,
     build_interactive_showcase,
     build_marquee_bar,
@@ -258,6 +260,8 @@ def refactor_desktop_page(rel: str, orig_html: str) -> str:
             + rail_spacer()
             + build_ecosystem_logos_grid("tuxnestdesktop")
             + rail_spacer()
+            + build_gpu_utilization_and_matrix_section(is_desktop_page=True)
+            + rail_spacer()
             + build_video_showcase()
             + rail_spacer()
             + build_interactive_showcase("tuxnestdesktop")
@@ -373,7 +377,7 @@ def refactor_linux_worker(compiled_css: str, ui_js: str) -> None:
         elif route == "/llms.txt" or route == "/llms-full.txt":
             new_files[route] = [build_enterprise_llms_txt("tuxnestlinux"), "text/plain; charset=utf-8"]
         elif route == "/sitemap.xml":
-            updated_sm = re.sub(r"<lastmod>[^<]+</lastmod>", "<lastmod>2026-12-17</lastmod>", content)
+            updated_sm = re.sub(r"<lastmod>[^<]+</lastmod>", "<lastmod>2026-12-18</lastmod>", content)
             new_files[route] = [updated_sm, ctype]
         elif route == "/site-knowledge.json":
             new_files[route] = [build_enterprise_knowledge_json("tuxnestlinux"), "application/json; charset=utf-8"]
@@ -456,11 +460,16 @@ def update_geo_files(site_key: str, site_dir: Path) -> None:
         build_enterprise_knowledge_json(site_key), encoding="utf-8"
     )
     sm_orig = git_read(f"sites/{site_key}/sitemap.xml")
-    sm_new = re.sub(r"<lastmod>[^<]+</lastmod>", "<lastmod>2026-12-17</lastmod>", sm_orig)
+    sm_new = re.sub(r"<lastmod>[^<]+</lastmod>", "<lastmod>2026-12-18</lastmod>", sm_orig)
+    if site_key == "tuxnestdesktop" and "https://tuxnestdesktop.pages.dev/gpu-utilization/" not in sm_new:
+        sm_new = sm_new.replace(
+            "</urlset>",
+            "<url><loc>https://tuxnestdesktop.pages.dev/gpu-utilization/</loc><lastmod>2026-12-18</lastmod></url>\n</urlset>",
+        )
     (site_dir / "sitemap.xml").write_text(sm_new, encoding="utf-8")
     if site_key == "tuxnest":
         pub_dt = email.utils.format_datetime(
-            datetime.datetime(2026, 12, 17, 0, 0, tzinfo=datetime.timezone.utc), usegmt=True
+            datetime.datetime(2026, 12, 18, 0, 0, tzinfo=datetime.timezone.utc), usegmt=True
         )
         rss = (
             '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
@@ -469,11 +478,11 @@ def update_geo_files(site_key: str, site_dir: Path) -> None:
             "<description>India’s First Hybrid-Compute Agentic AI Ecosystem — platform releases and architecture updates</description>"
             "<language>en-IN</language>"
             "<item>"
-            "<title>TuxNest Hybrid-Compute &amp; Small-LLM Harnesses — Enterprise Release</title>"
-            "<link>https://tuxnest.pages.dev/platform/</link>"
-            "<guid>https://tuxnest.pages.dev/platform/#2026-12-17</guid>"
+            "<title>TuxNest SSH Cross-Platform Orchestrator &amp; 0.5B–1.7T GPU Sizing Matrix</title>"
+            "<link>https://tuxnestssh.pages.dev/</link>"
+            "<guid>https://tuxnestssh.pages.dev/#2026-12-18</guid>"
             f"<pubDate>{pub_dt}</pubDate>"
-            "<description>Updated enterprise suite spanning TuxNest Ecosystem, TuxNest Desktop (Microsoft Store), TuxNest for VS Code (Marketplace), and TuxNest Linux.</description>"
+            "<description>Launched TuxNest SSH across Linux, Windows, and macOS plus TuxNest Desktop dedicated reasoning and full GPU utilization across 0.5B–1.7T models.</description>"
             "</item>"
             "</channel></rss>\n"
         )
@@ -515,12 +524,21 @@ def main() -> None:
             (site_dir / rel).write_text(updated, encoding="utf-8")
         print(f"Refactored {len(html_paths)} enterprise HTML pages + GEO files for {site_key}")
 
+    desktop_gpu_html = build_desktop_gpu_utilization_page(
+        (ROOT / "sites" / "tuxnestdesktop" / "index.html").read_text(encoding="utf-8")
+    )
+    gpu_page_path = ROOT / "sites" / "tuxnestdesktop" / "gpu-utilization" / "index.html"
+    gpu_page_path.parent.mkdir(parents=True, exist_ok=True)
+    gpu_page_path.write_text(desktop_gpu_html, encoding="utf-8")
+    print("Generated dedicated TuxNest Desktop /gpu-utilization/ page.")
+
+    build_ssh_site(ROOT, FONT_FILES, UI_JS_SRC, None)
     refactor_linux_worker("/* pending */", ui_js)
 
     css_tuxnest = compile_tailwind(
         ROOT / "sites" / "tuxnest" / "assets" / "css" / "tailwind-ui.css"
     )
-    for target_site in ("tuxnestdesktop", "tuxnestforvscode"):
+    for target_site in ("tuxnestdesktop", "tuxnestforvscode", "tuxnestssh"):
         dest_css = ROOT / "sites" / target_site / "assets" / "css" / "tailwind-ui.css"
         dest_css.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(
@@ -528,8 +546,9 @@ def main() -> None:
             dest_css,
         )
 
+    build_ssh_site(ROOT, FONT_FILES, UI_JS_SRC, ROOT / "sites" / "tuxnest" / "assets" / "css" / "tailwind-ui.css")
     refactor_linux_worker(css_tuxnest, ui_js)
-    print("Compiled PrebuiltUI Tailwind v4 CSS & enterprise metadata across all 4 sites.")
+    print("Compiled PrebuiltUI Tailwind v4 CSS & enterprise metadata across all 5 sites.")
 
 
 if __name__ == "__main__":

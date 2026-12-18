@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [tuxnest, tuxnestdesktop, tuxnestforvscode, tuxnestlinux]
+        project: [tuxnest, tuxnestdesktop, tuxnestforvscode, tuxnestlinux, tuxnestssh]
     env:
       CLOUDFLARE_ACCOUNT_ID: bff080445a634be21049bdf2b88fcff3
     steps:
