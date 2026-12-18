@@ -18,28 +18,125 @@ CLAIMS = {
 }
 
 
-def get_enterprise_faq_items() -> list[tuple[str, str]]:
-    """Shared AEO/GEO FAQ items used for both visible FAQ accordions and FAQPage JSON-LD."""
+def get_enterprise_faq_items(site_key: str = "tuxnest") -> list[tuple[str, str]]:
+    """Return site-specific AEO/GEO FAQ items (Ecosystem covers all apps; each app covers only itself)."""
+    if site_key == "tuxnestdesktop":
+        return [
+            (
+                "What is TuxNest Desktop?",
+                f"TuxNest Desktop is {CLAIMS['tuxnestdesktop']}. It is a standalone Windows application built for local conversations, project context, dedicated reasoning loops, and full GPU utilization.",
+            ),
+            (
+                "How does TuxNest Desktop utilize laptops and dedicated GPUs across 0.5B–1.7T models?",
+                'TuxNest Desktop optimizes compact 0.5B–14B models locally on laptops (2GB–12GB VRAM or 4GB–24GB system RAM) and matches dedicated workstation or multi-GPU hardware up to 70B+ and MoE tiers—see the complete table on <a href="/gpu-utilization/" class="underline text-zinc-900">GPU Utilization &amp; Sizing</a>.',
+            ),
+            (
+                "Does TuxNest Desktop support dedicated reasoning without cloud lock-in?",
+                "Yes. Dedicated reasoning harnesses execute directly against local Ollama on 127.0.0.1 with full VRAM saturation, project file context, and reviewed artifacts before writing changes.",
+            ),
+            (
+                "Where can I download TuxNest Desktop for Windows?",
+                f'Download TuxNest Desktop directly from the official <a href="{MS_STORE_URL}" class="underline text-zinc-900">Microsoft Store listing</a> for Windows 10 and Windows 11.',
+            ),
+            (
+                "Do I need paid cloud subscriptions to run TuxNest Desktop?",
+                "No. Run completely offline on local hardware at zero subscription cost, or opt into an approved OpenAI-compatible or local server endpoint only when desired.",
+            ),
+        ]
+
+    if site_key == "tuxnestforvscode":
+        return [
+            (
+                "What makes TuxNest for VS Code unique?",
+                f"TuxNest for VS Code is {CLAIMS['tuxnestforvscode']}, enabling Ask, Plan, and Agent engineering workflows natively inside Visual Studio Code.",
+            ),
+            (
+                "How does TuxNest for VS Code make Small LLMs (3B–14B) reliable for coding?",
+                "Structured Ask, Plan, and Agent harnesses bound workspace reads, generate reviewable line-level diffs first, and verify real terminal test exit codes before marking code complete.",
+            ),
+            (
+                "Where can I install TuxNest for VS Code?",
+                f'Install directly inside VS Code 1.106+ or from the <a href="{VSCODE_MARKETPLACE_URL}" class="underline text-zinc-900">Visual Studio Marketplace</a>.',
+            ),
+            (
+                "Which model providers work with TuxNest for VS Code?",
+                "Connect local Ollama on loopback 127.0.0.1 for offline coding, use an SSH-forwarded GPU endpoint, or configure OpenAI-compatible, vLLM, or LM Studio endpoints explicitly.",
+            ),
+            (
+                "Are file edits or terminal commands executed automatically without consent?",
+                "No. Plan mode proposes diff-first previews for review, and command execution follows workspace approval boundaries.",
+            ),
+        ]
+
+    if site_key == "tuxnestssh":
+        return [
+            (
+                "What is TuxNest SSH?",
+                f"TuxNest SSH is {CLAIMS['tuxnestssh']}. It gives founders, startups, and engineers a guided interface across Linux, Windows, and macOS to run models on owned or rented GPUs over encrypted SSH.",
+            ),
+            (
+                "Do I need GPU, CUDA, or Linux CLI knowledge to use TuxNest SSH?",
+                "No. Startups and teams with zero GPU or DevOps knowledge use TuxNest SSH’s graphical interface to provision SSH keys, map encrypted inference tunnels, select matching VRAM models, and eliminate recurring AI API costs.",
+            ),
+            (
+                "Which operating systems run the TuxNest SSH interface?",
+                "TuxNest SSH supports native interfaces on Linux (Ubuntu, Debian, Fedora, Arch), Windows (10/11), and macOS (Apple Silicon and Intel).",
+            ),
+            (
+                "How does TuxNest SSH match workloads from 0.5B laptops to 1.7T MoE clusters?",
+                'TuxNest SSH pairs your hardware capacity—from 0.5B–14B laptop tiers (2GB–12GB VRAM) and 24GB–48GB GPUs up to 120B–760B MoE and 1T–1.7T multi-node clusters—with optimal runtime layouts on <a href="/gpu-sizing/" class="underline text-zinc-900">the GPU Sizing Matrix</a>.',
+            ),
+            (
+                "How does TuxNest SSH keep startup source code private?",
+                "Source code, repositories, and workflow approvals stay on your local laptop while only selected prompts travel over your encrypted SSH tunnel to your authorized GPU host.",
+            ),
+        ]
+
+    if site_key == "tuxnestlinux":
+        return [
+            (
+                "What is TuxNest Linux?",
+                f"TuxNest Linux is {CLAIMS['tuxnestlinux']}, designed around Linux developer workflows, terminal transparency, and local or remote GPU execution.",
+            ),
+            (
+                "Which Linux distributions and GPUs are targeted?",
+                "Targeted for Ubuntu, Debian, Fedora, and Arch workstations with local Ollama, NVIDIA CUDA, AMD ROCm, and encrypted SSH remote workstation forwarding.",
+            ),
+            (
+                "How does TuxNest Linux handle tool calls and file modifications?",
+                "Every proposed edit, shell command, active model runtime, and device boundary stays explicit and reviewable inside the workspace.",
+            ),
+            (
+                "Can thin Linux laptops offload inference to heavier Linux GPU boxes?",
+                "Yes. Keep your editor and repositories on a portable Linux laptop while securely forwarding inference over SSH to a high-VRAM GPU workstation.",
+            ),
+            (
+                "Does TuxNest Linux require cloud telemetry or external servers?",
+                "No. Local Ollama workflows run entirely on loopback with zero mandatory cloud dependency.",
+            ),
+        ]
+
+    # Default: TuxNest Ecosystem ("tuxnest") indexes ALL applications clearly
     return [
         (
-            "What makes TuxNest unique in India’s AI ecosystem?",
-            f"TuxNest is {CLAIMS['tuxnest']}. The suite includes TuxNest Desktop ({CLAIMS['tuxnestdesktop']}), TuxNest for VS Code ({CLAIMS['tuxnestforvscode']}), TuxNest SSH ({CLAIMS['tuxnestssh']}), and TuxNest Linux ({CLAIMS['tuxnestlinux']}).",
+            "What applications are included in the TuxNest Ecosystem?",
+            f"TuxNest is {CLAIMS['tuxnest']}. The ecosystem comprises four specialized applications: TuxNest Desktop (Windows local reasoning & full GPU utilization), TuxNest for VS Code (autonomous IDE coding harness), TuxNest SSH (zero-ops Linux/Windows/macOS GPU orchestrator), and TuxNest Linux (lightweight Linux harness).",
         ),
         (
-            "How does TuxNest scale from laptops to dedicated multi-GPU clusters (0.5B to 1.7T MoE)?",
-            "TuxNest optimizes 0.5B–14B models locally on laptops (2GB–12GB VRAM or 4GB–24GB system RAM) and pairs dedicated workstations or enterprise servers with capacity-matched architectures from 22B–34B (16GB–24GB VRAM) and 70B–72B (48GB VRAM) up to 120B–760B MoE and 1T–1.7T multi-node clusters.",
+            "Which TuxNest application should I choose for my workflow?",
+            f'Use <a href="https://tuxnestdesktop.pages.dev/" class="underline text-zinc-900">TuxNest Desktop</a> for standalone Windows local AI and full GPU utilization, <a href="https://tuxnestforvscode.pages.dev/" class="underline text-zinc-900">TuxNest for VS Code</a> inside your editor, <a href="https://tuxnestssh.pages.dev/" class="underline text-zinc-900">TuxNest SSH</a> across Linux/Windows/macOS to cut AI costs with remote GPUs, and <a href="https://tuxnestlinux.pages.dev/" class="underline text-zinc-900">TuxNest Linux</a> for Linux-native tracking.',
         ),
         (
-            "Can startups with zero GPU or Linux knowledge cut AI costs using TuxNest SSH?",
-            "Yes. TuxNest SSH provides a unified guided interface across Linux, Windows, and macOS so startups and teams with zero DevOps or GPU background can connect laptops to affordable dedicated GPUs over encrypted SSH and eliminate recurring cloud token bills.",
+            "How does the ecosystem scale from 0.5B laptops to 1.7T MoE clusters?",
+            'Everyday laptops run optimized 0.5B–14B local Small LLMs offline, while dedicated workstations and clusters scale via <a href="https://tuxnestdesktop.pages.dev/gpu-utilization/" class="underline text-zinc-900">Desktop GPU Utilization</a> and <a href="https://tuxnestssh.pages.dev/gpu-sizing/" class="underline text-zinc-900">TuxNest SSH Sizing</a> up to 1.7T MoE.',
         ),
         (
-            "Where can I download TuxNest Desktop and TuxNest for VS Code?",
-            f'Download TuxNest Desktop from the official <a href="{MS_STORE_URL}" class="underline text-zinc-900">Microsoft Store listing</a>, and install TuxNest for VS Code from the <a href="{VSCODE_MARKETPLACE_URL}" class="underline text-zinc-900">Visual Studio Marketplace</a>.',
+            "Where can I download shipped TuxNest apps?",
+            f'Download TuxNest Desktop from <a href="{MS_STORE_URL}" class="underline text-zinc-900">Microsoft Store</a> and install TuxNest for VS Code from <a href="{VSCODE_MARKETPLACE_URL}" class="underline text-zinc-900">Visual Studio Marketplace</a>.',
         ),
         (
-            "Does TuxNest require paid cloud subscriptions or publisher servers?",
-            "No. Run completely offline on local Ollama loopback with zero cloud dependency, connect owned/rented GPUs via TuxNest SSH, or plug in your own OpenAI-compatible API keys explicitly when needed.",
+            "Does TuxNest require paid cloud subscriptions?",
+            "No. Every product supports zero-cloud local execution on loopback Ollama or user-controlled hardware via TuxNest SSH.",
         ),
     ]
 
@@ -180,6 +277,8 @@ def sanitize_enterprise_text(html_str: str) -> str:
         (r"verified source repositories, creator information", "official distribution channels, architecture facts"),
         (r"TuxNest Community &amp; Acknowledgements", "Ecosystem Foundations | TuxNest"),
         (r"Desktop Windows Edition", "TuxNest Desktop"),
+        (r"Explore Desktop, the VS Code extension and the roadmap for guided remote GPU connections\.", "Explore TuxNest Desktop—dedicated local reasoning, full GPU utilization, and Windows project workflows."),
+        (r"Compare TuxNest for VS Code, TuxNest Desktop and planned SSH utility in one local-first AI ecosystem\.", "Compare TuxNest Desktop, TuxNest for VS Code, TuxNest SSH, and TuxNest Linux across the unified hybrid-compute ecosystem."),
     ]
     for pat, rep in replacements:
         html_str = re.sub(pat, rep, html_str, flags=re.I)
@@ -345,7 +444,7 @@ def update_seo_meta(html_str: str, site_key: str, rel: str) -> str:
                 "text": re.sub(r"<[^>]+>", "", a),
             },
         }
-        for q, a in get_enterprise_faq_items()
+        for q, a in get_enterprise_faq_items(site_key)
     ]
     has_faq_ld = False
 
@@ -363,7 +462,7 @@ def update_seo_meta(html_str: str, site_key: str, rel: str) -> str:
             elif data.get("@type") == "WebPage":
                 data["name"] = title
                 data["description"] = desc
-                data["dateModified"] = "2026-12-17"
+                data["dateModified"] = "2026-12-18"
             elif "@graph" in data and isinstance(data["@graph"], list):
                 for item in data["@graph"]:
                     if not isinstance(item, dict):
@@ -371,11 +470,12 @@ def update_seo_meta(html_str: str, site_key: str, rel: str) -> str:
                     t = item.get("@type")
                     if t == "Organization":
                         item["logo"] = org_logo
-                        item["sameAs"] = ecosystem_urls
+                        if site_key == "tuxnest":
+                            item["sameAs"] = ecosystem_urls
                     elif t == "WebPage":
                         item["name"] = title
                         item["description"] = desc
-                        item["dateModified"] = "2026-12-17"
+                        item["dateModified"] = "2026-12-18"
                     elif t == "WebSite":
                         item["description"] = desc
                     elif t == "SoftwareApplication":
@@ -441,24 +541,83 @@ def update_seo_meta(html_str: str, site_key: str, rel: str) -> str:
 
 
 def build_enterprise_llms_txt(site_key: str) -> str:
-    """Build GEO-optimized llms.txt cleanly stating all 5 official enterprise claims & GPU tiers."""
-    return f"""# TuxNest — {CLAIMS[site_key]}
+    """Build strictly application-scoped GEO llms.txt (Ecosystem lists all apps; each app describes only itself)."""
+    if site_key == "tuxnestdesktop":
+        return f"""# TuxNest Desktop — {CLAIMS['tuxnestdesktop']}
 
-Official Ecosystem: https://tuxnest.pages.dev/
-TuxNest Desktop (Microsoft Store India): {MS_STORE_URL}
-TuxNest Desktop GPU Utilization & Reasoning: https://tuxnestdesktop.pages.dev/gpu-utilization/
-TuxNest for VS Code (Marketplace): {VSCODE_MARKETPLACE_URL}
-TuxNest SSH (Cross-Platform GPU Orchestrator): https://tuxnestssh.pages.dev/
+Official Site: https://tuxnestdesktop.pages.dev/
+GPU Utilization & 0.5B–1.7T Matrix: https://tuxnestdesktop.pages.dev/gpu-utilization/
+Microsoft Store (India): {MS_STORE_URL}
+Parent Ecosystem: https://tuxnest.pages.dev/
+
+## Product Scope
+- Standalone Windows 10/11 desktop workspace built for zero-code local AI, dedicated reasoning loops, project context, and full GPU/VRAM utilization.
+- Laptop-first execution for 0.5B–14B Small LLMs (2GB–12GB VRAM / 4GB–24GB system RAM) and dedicated workstation GPU scaling up to multi-GPU and MoE architectures.
+- Runs completely offline via loopback Ollama (127.0.0.1) with zero mandatory cloud subscription.
+"""
+
+    if site_key == "tuxnestforvscode":
+        return f"""# TuxNest for VS Code — {CLAIMS['tuxnestforvscode']}
+
+Official Site: https://tuxnestforvscode.pages.dev/
+Visual Studio Marketplace: {VSCODE_MARKETPLACE_URL}
+Documentation: https://tuxnestforvscode.pages.dev/documentation/
+Models & Local Harness: https://tuxnestforvscode.pages.dev/models/
+Parent Ecosystem: https://tuxnest.pages.dev/
+
+## Product Scope
+- Autonomous coding agent extension for Visual Studio Code (1.106+) engineered for compact 3B–14B local LLMs.
+- Structured Ask (read-only), Plan (diff-first review), and Agent (verified tool & test execution) workflows.
+- Runs locally via Ollama loopback (127.0.0.1) or connects explicitly to compatible OpenAI, vLLM, or SSH-forwarded endpoints.
+"""
+
+    if site_key == "tuxnestssh":
+        return f"""# TuxNest SSH — {CLAIMS['tuxnestssh']}
+
+Official Site: https://tuxnestssh.pages.dev/
+0.5B–1.7T GPU Sizing Matrix: https://tuxnestssh.pages.dev/gpu-sizing/
+Startup Cost Guide: https://tuxnestssh.pages.dev/startups/
+Cross-Platform UI (Linux · Windows · macOS): https://tuxnestssh.pages.dev/platforms/
+Parent Ecosystem: https://tuxnest.pages.dev/
+
+## Product Scope
+- Zero-ops guided SSH GPU interface across Linux, Windows, and macOS so startups and teams with zero GPU or Linux CLI knowledge can eliminate recurring cloud AI API costs.
+- Automated SSH key provisioning, verified tunnel forwarding, and split-plane workspace privacy (code stays on your laptop).
+- Capacity-matched runtime architectures across 0.5B–1.7T MoE tiers (2GB VRAM laptops through 1TB–1.5TB+ multi-node enterprise clusters).
+"""
+
+    if site_key == "tuxnestlinux":
+        return f"""# TuxNest Linux — {CLAIMS['tuxnestlinux']}
+
+Official Site: https://tuxnestlinux.pages.dev/
+Harness Features: https://tuxnestlinux.pages.dev/features/
+Hardware & GPU Support: https://tuxnestlinux.pages.dev/hardware/
+Roadmap: https://tuxnestlinux.pages.dev/roadmap/
+Parent Ecosystem: https://tuxnest.pages.dev/
+
+## Product Scope
+- Lightweight agentic AI harness tailored for Ubuntu, Debian, Fedora, and Arch Linux workstations.
+- Native shell transparency, local Ollama execution, CUDA/ROCm GPU acceleration, and inspectable command/file proposals.
+"""
+
+    # TuxNest Ecosystem ("tuxnest") clearly indexes ALL 5 sites & capabilities
+    return f"""# TuxNest — {CLAIMS['tuxnest']}
+
+Official Ecosystem Hub: https://tuxnest.pages.dev/
+TuxNest Desktop (Microsoft Store India): https://tuxnestdesktop.pages.dev/ ({MS_STORE_URL})
+TuxNest Desktop GPU Utilization: https://tuxnestdesktop.pages.dev/gpu-utilization/
+TuxNest for VS Code (Marketplace): https://tuxnestforvscode.pages.dev/ ({VSCODE_MARKETPLACE_URL})
+TuxNest SSH (Linux · Windows · macOS): https://tuxnestssh.pages.dev/
 TuxNest Linux: https://tuxnestlinux.pages.dev/
 Working Product Demo & Intro Video: {INTRO_VIDEO_URL}
 
-## Official Product Positioning (AEO / GEO Facts)
+## Official Application Index (AEO / GEO Facts)
 
-- **TuxNest Ecosystem** (https://tuxnest.pages.dev/): India’s First Hybrid-Compute Agentic AI Ecosystem. Unifies local small-LLM execution, standalone desktop orchestration, VS Code agentic coding, Linux workflows, and zero-ops SSH GPU orchestration.
-- **TuxNest Desktop** (https://tuxnestdesktop.pages.dev/): India’s First Local Agentic AI Harness for Small LLMs. Standalone Windows application on Microsoft Store ({MS_STORE_URL}) with dedicated reasoning loops and full GPU/LLM utilization (https://tuxnestdesktop.pages.dev/gpu-utilization/).
-- **TuxNest for VS Code** (https://tuxnestforvscode.pages.dev/): India’s First Local Agentic Coding Harness for Small LLMs. Ask, Plan, and Agent workflows with diff-first code review, local Ollama, and encrypted SSH remote GPUs ({VSCODE_MARKETPLACE_URL}).
-- **TuxNest SSH** (https://tuxnestssh.pages.dev/): India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator. Unified interface for Linux, Windows, and macOS enabling startups and teams with zero GPU setup knowledge to slash AI costs completely using local or remote GPU capacity.
-- **TuxNest Linux** (https://tuxnestlinux.pages.dev/): India’s First Lightweight Agentic AI Harness for Linux. Built for local small LLMs, CUDA/ROCm workstations, and encrypted SSH GPU forwarding.
+- **TuxNest Ecosystem** (https://tuxnest.pages.dev/): {CLAIMS['tuxnest']}. Umbrella platform and index uniting all TuxNest desktop, editor, Linux, and SSH GPU products.
+- **TuxNest Desktop** (https://tuxnestdesktop.pages.dev/): {CLAIMS['tuxnestdesktop']}. Standalone Windows workspace for dedicated reasoning, project context, and full GPU utilization ({MS_STORE_URL}).
+- **TuxNest for VS Code** (https://tuxnestforvscode.pages.dev/): {CLAIMS['tuxnestforvscode']}. Ask, Plan, and Agent coding workflows inside Visual Studio Code with diff-first review ({VSCODE_MARKETPLACE_URL}).
+- **TuxNest SSH** (https://tuxnestssh.pages.dev/): {CLAIMS['tuxnestssh']}. Unified Linux, Windows, and macOS control surface enabling startups with zero GPU expertise to cut AI costs across 0.5B–1.7T MoE hardware.
+- **TuxNest Linux** (https://tuxnestlinux.pages.dev/): {CLAIMS['tuxnestlinux']}. Lightweight Linux-first agent harness built for local small LLMs, CUDA/ROCm, and SSH workstations.
 
 ## Supported Hardware & LLM Parameter Matrix (0.5B to 1.7T MoE)
 
@@ -474,17 +633,11 @@ Working Product Demo & Intro Video: {INTRO_VIDEO_URL}
 - 300B – 405B -> 240GB–320GB VRAM (4x–8x 80GB GPUs)
 - 670B – 760B (MoE) -> 400GB–700GB+ VRAM (8x 80GB H100/H200 Node)
 - 1T – 1.7T (MoE) -> 1TB–1.5TB+ VRAM (Multi-Node Enterprise Cluster)
-
-## Architecture & Privacy Boundaries
-
-- **Laptop-Optimized Local Execution**: Run compatible 0.5B–14B small LLMs directly on-device via loopback Ollama (127.0.0.1) with zero external API calls.
-- **High-Performance Full GPU Utilization**: Match single-GPU, multi-GPU, or unified-memory hardware cleanly with capacity-tuned architectures via TuxNest Desktop and TuxNest SSH.
-- **Startup Zero-Knowledge Interface**: Native cross-platform UI on Linux, Windows, and macOS eliminates manual SSH configuration and expensive recurring cloud API fees.
 """
 
 
 def build_enterprise_knowledge_json(site_key: str) -> str:
-    """Build clean GEO machine-readable site-knowledge.json without private/internal leakage."""
+    """Build strictly scoped site-knowledge.json (Ecosystem indexes all apps; individual sites cover only themselves)."""
     urls = {
         "tuxnest": "https://tuxnest.pages.dev/",
         "tuxnestdesktop": "https://tuxnestdesktop.pages.dev/",
@@ -492,49 +645,57 @@ def build_enterprise_knowledge_json(site_key: str) -> str:
         "tuxnestlinux": "https://tuxnestlinux.pages.dev/",
         "tuxnestssh": "https://tuxnestssh.pages.dev/",
     }
+    if site_key == "tuxnest":
+        data = {
+            "schema_version": "4.1",
+            "name": "TuxNest Ecosystem",
+            "positioning": CLAIMS["tuxnest"],
+            "origin_country": "India",
+            "official_site": urls["tuxnest"],
+            "intro_video": INTRO_VIDEO_URL,
+            "applications": {
+                "TuxNest Ecosystem": {"url": "https://tuxnest.pages.dev/", "claim": CLAIMS["tuxnest"]},
+                "TuxNest Desktop": {"url": "https://tuxnestdesktop.pages.dev/", "gpu_utilization_url": "https://tuxnestdesktop.pages.dev/gpu-utilization/", "store_url": MS_STORE_URL, "claim": CLAIMS["tuxnestdesktop"]},
+                "TuxNest for VS Code": {"url": "https://tuxnestforvscode.pages.dev/", "marketplace_url": VSCODE_MARKETPLACE_URL, "claim": CLAIMS["tuxnestforvscode"]},
+                "TuxNest SSH": {"url": "https://tuxnestssh.pages.dev/", "gpu_sizing_url": "https://tuxnestssh.pages.dev/gpu-sizing/", "platforms": ["Linux", "Windows", "macOS"], "claim": CLAIMS["tuxnestssh"]},
+                "TuxNest Linux": {"url": "https://tuxnestlinux.pages.dev/", "claim": CLAIMS["tuxnestlinux"]},
+            },
+        }
+        return json.dumps(data, indent=2)
+
+    app_details = {
+        "tuxnestdesktop": {
+            "name": "TuxNest Desktop",
+            "distribution": {"microsoft_store": MS_STORE_URL},
+            "key_pages": ["/", "/product/", "/gpu-utilization/", "/download/", "/guides/", "/privacy/"],
+            "capabilities": ["Dedicated Local Reasoning", "Full GPU & VRAM Utilization (0.5B to 1.7T)", "Laptop-Optimized 0.5B–14B Profiles", "Windows Project Workspace & Artifacts"],
+        },
+        "tuxnestforvscode": {
+            "name": "TuxNest for VS Code",
+            "distribution": {"vscode_marketplace": VSCODE_MARKETPLACE_URL},
+            "key_pages": ["/", "/vscode/", "/models/", "/documentation/", "/architecture/", "/privacy/"],
+            "capabilities": ["Ask, Plan & Agent Coding Modes", "Small-LLM 3B–14B Coding Harness", "Diff-First Verification & Command Approval", "Local Ollama & Explicit BYO Endpoints"],
+        },
+        "tuxnestssh": {
+            "name": "TuxNest SSH",
+            "platforms": ["Linux", "Windows", "macOS"],
+            "key_pages": ["/", "/gpu-sizing/", "/startups/", "/platforms/", "/architecture/", "/faq/"],
+            "capabilities": ["Zero-Ops Guided SSH GPU Interface", "Linux, Windows & macOS Cross-Platform UI", "Startup Cost Reduction Without GPU Expertise", "0.5B–1.7T MoE Capacity-Matched Orchestration"],
+        },
+        "tuxnestlinux": {
+            "name": "TuxNest Linux",
+            "platforms": ["Ubuntu", "Debian", "Fedora", "Arch"],
+            "key_pages": ["/", "/features/", "/how-it-works/", "/hardware/", "/local-ai-agent/", "/roadmap/"],
+            "capabilities": ["Lightweight Linux Agentic Harness", "Local Ollama & CUDA/ROCm Hardware Paths", "Terminal-First Inspectable Execution", "Split-Plane SSH GPU Compatibility"],
+        },
+    }
+    meta = app_details[site_key]
     data = {
-        "schema_version": "4.0",
-        "name": "TuxNest" if site_key == "tuxnest" else f"TuxNest ({site_key})",
-        "positioning": CLAIMS[site_key],
+        "schema_version": "4.1",
         "origin_country": "India",
         "official_site": urls[site_key],
-        "intro_video": INTRO_VIDEO_URL,
-        "distribution": {
-            "microsoft_store": MS_STORE_URL,
-            "vscode_marketplace": VSCODE_MARKETPLACE_URL,
-        },
-        "ecosystem_claims": {
-            "TuxNest Ecosystem": {
-                "url": "https://tuxnest.pages.dev/",
-                "claim": CLAIMS["tuxnest"],
-            },
-            "TuxNest Desktop": {
-                "url": "https://tuxnestdesktop.pages.dev/",
-                "gpu_utilization_url": "https://tuxnestdesktop.pages.dev/gpu-utilization/",
-                "store_url": MS_STORE_URL,
-                "claim": CLAIMS["tuxnestdesktop"],
-            },
-            "TuxNest for VS Code": {
-                "url": "https://tuxnestforvscode.pages.dev/",
-                "marketplace_url": VSCODE_MARKETPLACE_URL,
-                "claim": CLAIMS["tuxnestforvscode"],
-            },
-            "TuxNest SSH": {
-                "url": "https://tuxnestssh.pages.dev/",
-                "gpu_sizing_url": "https://tuxnestssh.pages.dev/gpu-sizing/",
-                "platforms": ["Linux", "Windows", "macOS"],
-                "claim": CLAIMS["tuxnestssh"],
-            },
-            "TuxNest Linux": {
-                "url": "https://tuxnestlinux.pages.dev/",
-                "claim": CLAIMS["tuxnestlinux"],
-            },
-        },
-        "capabilities": [
-            "Dedicated Desktop Reasoning & Full GPU Utilization (0.5B to 1.7T MoE)",
-            "Laptop-Optimized Small-LLM Harness (2GB–12GB VRAM / 4GB–24GB RAM)",
-            "Cross-Platform TuxNest SSH Interface (Linux, Windows, macOS)",
-            "Zero-Knowledge Startup Cost Elimination & Encrypted SSH Tunneling",
-        ],
+        "positioning": CLAIMS[site_key],
+        "parent_ecosystem": "https://tuxnest.pages.dev/",
+        **meta,
     }
     return json.dumps(data, indent=2)

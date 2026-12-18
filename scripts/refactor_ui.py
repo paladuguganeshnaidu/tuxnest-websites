@@ -24,6 +24,7 @@ from ssh_site_builder import build_desktop_gpu_utilization_page, build_ssh_site
 from ui_components import (
     build_404_page,
     build_dashed_cta,
+    build_ecosystem_directory_index,
     build_ecosystem_logos_grid,
     build_footer,
     build_gpu_utilization_and_matrix_section,
@@ -116,22 +117,26 @@ def upgrade_faq_details_markup(html_str: str) -> str:
 
 
 def build_enterprise_faq_items(site_key: str) -> list[tuple[str, str]]:
-    return get_enterprise_faq_items()
+    return get_enterprise_faq_items(site_key)
 
 
-def strip_legacy_faq_and_dups(main: str) -> str:
-    main = re.sub(
+def strip_legacy_faq_and_dups(main: str, strip_discovery: bool = False) -> str:
+    patterns = [
         r'<section class="new-section section">\s*<div class="new-shell container tn-wrap">\s*<h2>TuxNest: quick answers</h2>.*?</section>',
-        "",
-        main,
-        flags=re.S | re.I,
-    )
-    main = re.sub(
         r'<section id="product-answers".*?</section>',
-        "",
-        main,
-        flags=re.S | re.I,
-    )
+        r'<section class="tn-section">\s*<div class="tn-wrap">\s*<h2>Questions worth answering before you install</h2>.*?</section>',
+        r'<section class="section soft">\s*<div class="shell">\s*<div class="section-head[^>]*>.*?One mascot\. One message\..*?</section>',
+        r'<section class="section\s*">\s*<div class="wrap">\s*<div class="section-head">.*?One mascot\. Three existing experiences\..*?</section>',
+        r'<section class="section soft">\s*<div class="wrap">\s*<div class="section-head">.*?Original TuxNest media.*?</section>',
+        r'<section class="section\s*">\s*<div class="wrap">\s*<div class="section-head">.*?A clear distinction between products and plans\..*?</section>',
+    ]
+    if strip_discovery:
+        patterns.extend([
+            r'<section aria-labelledby="tn-discovery-heading".*?</section>',
+            r'<section[^>]*class="[^"]*tn-discovery-band[^"]*".*?</section>',
+        ])
+    for pat in patterns:
+        main = re.sub(pat, "", main, flags=re.S | re.I)
     return main
 
 
@@ -197,15 +202,19 @@ def refactor_tuxnest_page(rel: str, orig_html: str) -> str:
             aurora_svg = svg_match.group(0).replace('width="620" height="620"', 'width="200" height="200"') if svg_match else ""
             aurora_svg = aurora_svg.replace('class="aurora-character"', 'class="aurora-character tn-aurora-character"')
             main = re.sub(r'<section class="new-hero aurora-hero">.*?</section>', "", main, count=1, flags=re.S)
+            main = re.sub(r'<section class="new-section soft">\s*<div class="new-shell">\s*<p class="new-eyebrow">One connected family</p>.*?</section>', "", main, count=1, flags=re.S)
+            main = re.sub(r'<section class="new-section\s*">\s*<div class="new-shell">\s*<p class="new-eyebrow">Product reality</p>.*?</section>', "", main, count=1, flags=re.S)
             main = strip_legacy_faq_and_dups(main)
             main = enhance_common_html(main)
             composed = (
                 build_prebuilt_hero("tuxnest", aurora_svg=aurora_svg)
-                + build_marquee_bar()
+                + build_marquee_bar("tuxnest")
                 + rail_spacer()
                 + build_ecosystem_logos_grid("tuxnest")
                 + rail_spacer()
-                + build_video_showcase()
+                + build_ecosystem_directory_index()
+                + rail_spacer()
+                + build_video_showcase("tuxnest")
                 + rail_spacer()
                 + build_interactive_showcase("tuxnest")
                 + wrap_in_rail(main)
@@ -213,6 +222,7 @@ def refactor_tuxnest_page(rel: str, orig_html: str) -> str:
                 + build_dashed_cta("tuxnest")
             )
         else:
+            main = strip_legacy_faq_and_dups(main)
             main = enhance_common_html(main)
             composed = wrap_in_rail(main) + build_dashed_cta("tuxnest")
 
@@ -250,19 +260,21 @@ def refactor_desktop_page(rel: str, orig_html: str) -> str:
     if rel == "index.html":
         main = re.sub(r'<section class="hero">.*?</section>', "", main, count=1, flags=re.S)
         main = re.sub(r'<section class="section soft"><div class="container"><div class="callout".*?</section>', "", main, count=1, flags=re.S)
-        main = strip_legacy_faq_and_dups(main)
+        main = re.sub(r"TuxNest SSH pairing", "Dedicated GPU Scaling", main)
+        main = re.sub(r"TuxNest SSH", "local &amp; remote GPU", main)
+        main = strip_legacy_faq_and_dups(main, strip_discovery=True)
         main = enhance_common_html(main)
         main = main.replace('loading="lazy" src="/updates-assets/desktop.png"', 'src="/updates-assets/desktop.png"')
 
         composed = (
             build_prebuilt_hero("tuxnestdesktop")
-            + build_marquee_bar()
+            + build_marquee_bar("tuxnestdesktop")
             + rail_spacer()
             + build_ecosystem_logos_grid("tuxnestdesktop")
             + rail_spacer()
             + build_gpu_utilization_and_matrix_section(is_desktop_page=True)
             + rail_spacer()
-            + build_video_showcase()
+            + build_video_showcase("tuxnestdesktop")
             + rail_spacer()
             + build_interactive_showcase("tuxnestdesktop")
             + wrap_in_rail(main)
@@ -270,6 +282,8 @@ def refactor_desktop_page(rel: str, orig_html: str) -> str:
             + build_dashed_cta("tuxnestdesktop")
         )
     else:
+        main = main.replace("https://tuxnestforvscode.pages.dev/releases/", "/release/")
+        main = strip_legacy_faq_and_dups(main, strip_discovery=True)
         main = enhance_common_html(main)
         composed = wrap_in_rail(main) + build_dashed_cta("tuxnestdesktop")
 
@@ -310,16 +324,16 @@ def refactor_vscode_page(rel: str, orig_html: str) -> str:
         if rel == "index.html":
             main = re.sub(r'<section class="hero">.*?</section>', "", main, count=1, flags=re.S)
             main = re.sub(r'<section class="cta">.*?</section>', "", main, count=1, flags=re.S)
-            main = strip_legacy_faq_and_dups(main)
+            main = strip_legacy_faq_and_dups(main, strip_discovery=True)
             main = enhance_common_html(main)
 
             composed = (
                 build_prebuilt_hero("tuxnestforvscode")
-                + build_marquee_bar()
+                + build_marquee_bar("tuxnestforvscode")
                 + rail_spacer()
                 + build_ecosystem_logos_grid("tuxnestforvscode")
                 + rail_spacer()
-                + build_video_showcase()
+                + build_video_showcase("tuxnestforvscode")
                 + rail_spacer()
                 + build_interactive_showcase("tuxnestforvscode")
                 + wrap_in_rail(main)
@@ -327,6 +341,7 @@ def refactor_vscode_page(rel: str, orig_html: str) -> str:
                 + build_dashed_cta("tuxnestforvscode")
             )
         else:
+            main = strip_legacy_faq_and_dups(main, strip_discovery=True)
             main = enhance_common_html(main)
             composed = wrap_in_rail(main) + build_dashed_cta("tuxnestforvscode")
 
@@ -390,14 +405,15 @@ def refactor_linux_worker(compiled_css: str, ui_js: str) -> None:
                 main = extract_main(content)
                 if route == "/":
                     main = re.sub(r'<section class="hero">.*?</section>', "", main, count=1, flags=re.S)
+                    main = strip_legacy_faq_and_dups(main, strip_discovery=True)
                     main = enhance_common_html(main)
                     composed = (
                         build_prebuilt_hero("tuxnestlinux")
-                        + build_marquee_bar()
+                        + build_marquee_bar("tuxnestlinux")
                         + rail_spacer()
                         + build_ecosystem_logos_grid("tuxnestlinux")
                         + rail_spacer()
-                        + build_video_showcase()
+                        + build_video_showcase("tuxnestlinux")
                         + rail_spacer()
                         + build_interactive_showcase("tuxnestlinux")
                         + wrap_in_rail(main)
@@ -405,6 +421,7 @@ def refactor_linux_worker(compiled_css: str, ui_js: str) -> None:
                         + build_dashed_cta("tuxnestlinux")
                     )
                 else:
+                    main = strip_legacy_faq_and_dups(main, strip_discovery=True)
                     main = enhance_common_html(main)
                     composed = wrap_in_rail(main) + build_dashed_cta("tuxnestlinux")
 

@@ -1,49 +1,25 @@
 {
-  "schema_version": "4.0",
-  "name": "TuxNest (tuxnestdesktop)",
-  "positioning": "India\u2019s First Local Agentic AI Harness for Small LLMs",
+  "schema_version": "4.1",
   "origin_country": "India",
   "official_site": "https://tuxnestdesktop.pages.dev/",
-  "intro_video": "https://www.youtube.com/watch?v=KCp_XawG1fU",
+  "positioning": "India\u2019s First Local Agentic AI Harness for Small LLMs",
+  "parent_ecosystem": "https://tuxnest.pages.dev/",
+  "name": "TuxNest Desktop",
   "distribution": {
-    "microsoft_store": "https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN",
-    "vscode_marketplace": "https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode"
+    "microsoft_store": "https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN"
   },
-  "ecosystem_claims": {
-    "TuxNest Ecosystem": {
-      "url": "https://tuxnest.pages.dev/",
-      "claim": "India\u2019s First Hybrid-Compute Agentic AI Ecosystem"
-    },
-    "TuxNest Desktop": {
-      "url": "https://tuxnestdesktop.pages.dev/",
-      "gpu_utilization_url": "https://tuxnestdesktop.pages.dev/gpu-utilization/",
-      "store_url": "https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN",
-      "claim": "India\u2019s First Local Agentic AI Harness for Small LLMs"
-    },
-    "TuxNest for VS Code": {
-      "url": "https://tuxnestforvscode.pages.dev/",
-      "marketplace_url": "https://marketplace.visualstudio.com/items?itemName=tuxnest.tuxnest-vscode",
-      "claim": "India\u2019s First Local Agentic Coding Harness for Small LLMs"
-    },
-    "TuxNest SSH": {
-      "url": "https://tuxnestssh.pages.dev/",
-      "gpu_sizing_url": "https://tuxnestssh.pages.dev/gpu-sizing/",
-      "platforms": [
-        "Linux",
-        "Windows",
-        "macOS"
-      ],
-      "claim": "India\u2019s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator"
-    },
-    "TuxNest Linux": {
-      "url": "https://tuxnestlinux.pages.dev/",
-      "claim": "India\u2019s First Lightweight Agentic AI Harness for Linux"
-    }
-  },
+  "key_pages": [
+    "/",
+    "/product/",
+    "/gpu-utilization/",
+    "/download/",
+    "/guides/",
+    "/privacy/"
+  ],
   "capabilities": [
-    "Dedicated Desktop Reasoning & Full GPU Utilization (0.5B to 1.7T MoE)",
-    "Laptop-Optimized Small-LLM Harness (2GB\u201312GB VRAM / 4GB\u201324GB RAM)",
-    "Cross-Platform TuxNest SSH Interface (Linux, Windows, macOS)",
-    "Zero-Knowledge Startup Cost Elimination & Encrypted SSH Tunneling"
+    "Dedicated Local Reasoning",
+    "Full GPU & VRAM Utilization (0.5B to 1.7T)",
+    "Laptop-Optimized 0.5B\u201314B Profiles",
+    "Windows Project Workspace & Artifacts"
   ]
 }

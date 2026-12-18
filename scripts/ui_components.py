@@ -86,17 +86,23 @@ def build_suite_bar(site_key: str) -> str:
         )
         pill = "LOCAL + SSH GPU"
 
-    sites = [
-        ("Ecosystem", "https://tuxnest.pages.dev/", site_key == "tuxnest"),
-        ("Desktop", "https://tuxnestdesktop.pages.dev/", site_key == "tuxnestdesktop"),
-        ("VS Code", "https://tuxnestforvscode.pages.dev/", site_key == "tuxnestforvscode"),
-        ("SSH", "https://tuxnestssh.pages.dev/", site_key == "tuxnestssh"),
-        ("Linux", "https://tuxnestlinux.pages.dev/", site_key == "tuxnestlinux"),
-    ]
-    switcher = "".join(
-        f'<a href="{u}" class="{"font-semibold text-white underline underline-offset-4" if act else "text-indigo-100 hover:text-white"} text-xs transition-colors">{lbl}</a>'
-        for lbl, u, act in sites
-    )
+    if site_key == "tuxnest":
+        sites = [
+            ("Ecosystem", "https://tuxnest.pages.dev/", True),
+            ("Desktop", "https://tuxnestdesktop.pages.dev/", False),
+            ("VS Code", "https://tuxnestforvscode.pages.dev/", False),
+            ("SSH", "https://tuxnestssh.pages.dev/", False),
+            ("Linux", "https://tuxnestlinux.pages.dev/", False),
+        ]
+        switcher = "".join(
+            f'<a href="{u}" class="{"font-semibold text-white underline underline-offset-4" if act else "text-indigo-100 hover:text-white"} text-xs transition-colors">{lbl}</a>'
+            for lbl, u, act in sites
+        )
+    else:
+        switcher = (
+            '<a href="https://tuxnest.pages.dev/" class="text-xs font-medium text-indigo-100 hover:text-white transition-colors">'
+            "Part of TuxNest Ecosystem &#8594;</a>"
+        )
 
     return (
         '<div class="bg-gradient-to-b from-indigo-600 to-indigo-700 text-white py-1.5 px-4 text-xs sm:text-sm" '
@@ -178,7 +184,7 @@ def build_header(site_key: str, current_rel: str) -> str:
             ("/", "Home", False),
             ("/product/", "Harness", False),
             ("/gpu-utilization/", "GPU Matrix", True),
-            ("/remote-gpu/", "TuxNest SSH", False),
+            ("/download/", "Download", False),
             ("/guides/", "Workflows", False),
             ("/privacy/", "Security", False),
         ]
@@ -188,8 +194,8 @@ def build_header(site_key: str, current_rel: str) -> str:
         util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">{play_icon}Watch Demo</a>'
         mobile_extra = [
             (INTRO_VIDEO_URL, "Watch Demo Video"),
-            ("https://tuxnestssh.pages.dev/", "TuxNest SSH Site"),
-            ("/download/", "Download Options"),
+            ("/remote-gpu/", "Remote GPU Guide"),
+            ("https://tuxnest.pages.dev/", "TuxNest Ecosystem"),
         ]
     elif site_key == "tuxnestssh":
         nav_items = [
@@ -203,11 +209,10 @@ def build_header(site_key: str, current_rel: str) -> str:
         cta_href = "/gpu-sizing/"
         cta_text = "GPU Sizing Matrix"
         cta_icon = ""
-        util_link = f'<a href="https://tuxnestdesktop.pages.dev/gpu-utilization/" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">Desktop GPU</a>'
+        util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">{play_icon}Watch Demo</a>'
         mobile_extra = [
             (INTRO_VIDEO_URL, "Watch Demo Video"),
             ("https://tuxnest.pages.dev/", "TuxNest Ecosystem"),
-            ("https://tuxnestdesktop.pages.dev/gpu-utilization/", "Desktop GPU Utilization"),
         ]
     elif site_key == "tuxnestforvscode":
         nav_items = [
@@ -224,7 +229,7 @@ def build_header(site_key: str, current_rel: str) -> str:
         util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">{play_icon}Watch Demo</a>'
         mobile_extra = [
             (INTRO_VIDEO_URL, "Watch Demo Video"),
-            ("/product/", "Ecosystem Overview"),
+            ("/product/", "Harness Overview"),
             ("/gpu/", "GPU Connection"),
             ("/use-cases/", "Use Cases"),
             ("/releases/", "Releases"),
@@ -240,8 +245,8 @@ def build_header(site_key: str, current_rel: str) -> str:
             ("/roadmap/", "Roadmap", True),
             ("/faq/", "FAQ", False),
         ]
-        cta_href = "https://tuxnest.pages.dev/"
-        cta_text = "Explore Ecosystem"
+        cta_href = "/roadmap/"
+        cta_text = "Linux Roadmap"
         cta_icon = ""
         util_link = f'<a href="{INTRO_VIDEO_URL}" class="hidden lg:inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-950 whitespace-nowrap">{play_icon}Watch Demo</a>'
         mobile_extra = [
@@ -312,19 +317,19 @@ def build_prebuilt_hero(site_key: str, aurora_svg: str = "") -> str:
             "badge": "India’s First Local Agentic AI Harness for Small LLMs",
             "h1_pre": "India’s First Local Agentic AI",
             "h1_accent": "Harness for Small LLMs.",
-            "sub": "Zero-code Windows desktop workspace engineered to run compact 3B–14B local models, manage multi-step agent tasks, review changes, and tunnel seamlessly to your own GPU.",
-            "pill_cmd": "Local-Private · Zero cloud lock-in · Microsoft Store India",
+            "sub": "Zero-code Windows desktop workspace engineered to run compact 3B–14B local models, dedicated reasoning loops with full GPU utilization, and locally reviewed artifacts.",
+            "pill_cmd": "Local-Private · Full GPU Utilization · Microsoft Store India",
             "primary_text": "Get on Microsoft Store",
             "primary_href": MS_STORE_URL,
-            "secondary_text": "Watch Working Demo",
-            "secondary_href": INTRO_VIDEO_URL,
+            "secondary_text": "GPU Utilization Matrix",
+            "secondary_href": "/gpu-utilization/",
         },
         "tuxnestforvscode": {
             "badge": "India’s First Local Agentic Coding Harness for Small LLMs",
             "h1_pre": "India’s First Local Agentic",
             "h1_accent": "Coding Harness for Small LLMs.",
-            "sub": "Autonomous Ask, Plan, and Agent workflows inside Visual Studio Code. Optimized for compact local Ollama models, SSH-hosted remote GPUs, diff-first review, and verified test execution.",
-            "pill_cmd": "VS Code 1.106+ · Local Ollama · Encrypted SSH GPU",
+            "sub": "Autonomous Ask, Plan, and Agent workflows inside Visual Studio Code. Engineered for compact local Ollama models, diff-first human review, BYO free-tier APIs, and verified test execution.",
+            "pill_cmd": "VS Code 1.106+ · Ask · Plan · Agent · 127.0.0.1 Ollama",
             "primary_text": "Install from Marketplace",
             "primary_href": VSCODE_MARKETPLACE_URL,
             "secondary_text": "Watch Working Demo",
@@ -334,12 +339,12 @@ def build_prebuilt_hero(site_key: str, aurora_svg: str = "") -> str:
             "badge": "India’s First Lightweight Agentic AI Harness for Linux",
             "h1_pre": "India’s First Lightweight",
             "h1_accent": "Agentic AI Harness for Linux.",
-            "sub": "Built for Linux engineering workflows: deterministic tool execution on small local models, encrypted SSH GPU forwarding, and full terminal-to-workspace transparency.",
-            "pill_cmd": "ssh -L 11435:127.0.0.1:11434 user@gpu-workstation",
+            "sub": "Built natively for Linux engineering workflows: deterministic tool execution on small local models, CUDA/ROCm node support, and complete terminal-to-workspace transparency.",
+            "pill_cmd": "Ubuntu · Debian · Fedora · Arch · Local Ollama & CUDA/ROCm",
             "primary_text": "Explore Linux Harness",
             "primary_href": "/features/",
-            "secondary_text": "Watch Intro Video",
-            "secondary_href": INTRO_VIDEO_URL,
+            "secondary_text": "Linux Roadmap",
+            "secondary_href": "/roadmap/",
         },
         "tuxnestssh": {
             "badge": "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator",
@@ -407,13 +412,44 @@ def build_prebuilt_hero(site_key: str, aurora_svg: str = "") -> str:
             "</div></div>"
         )
 
-    stack_tiles = [
-        ("Small-LLM Harness", "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 4a5 5 0 1 1-5 5 5 5 0 0 1 5-5z"),
-        ("VS Code Coding", "M17 3l4 2v14l-4 2-9-7-4 3-2-1.5 5-3.5-5-3.5L4 7l4 3z"),
-        ("Windows Desktop", "M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6"),
-        ("SSH Remote GPU", "M5 12h14M13 6l6 6-6 6"),
-        ("Linux Native", "M12 2l3 6 6 1-4.5 4.2 1.2 6.3L12 16.5 6.3 19.5l1.2-6.3L3 9l6-1z"),
-    ]
+    stack_tiles_map = {
+        "tuxnest": [
+            ("TuxNest Ecosystem", "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"),
+            ("Windows Desktop", "M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6"),
+            ("VS Code Coding", "M17 3l4 2v14l-4 2-9-7-4 3-2-1.5 5-3.5-5-3.5L4 7l4 3z"),
+            ("SSH GPU Orchestrator", "M5 12h14M13 6l6 6-6 6"),
+            ("Linux Harness", "M4 17l6-6-6-6M12 19h8"),
+        ],
+        "tuxnestdesktop": [
+            ("Dedicated Reasoning", "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 4a5 5 0 1 1-5 5 5 5 0 0 1 5-5z"),
+            ("Windows 10/11 App", "M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6"),
+            ("Full GPU Utilization", "M4 4h16v16H4V4zm4 4v8m4-8v8m4-8v8"),
+            ("Laptop 0.5B–14B", "M3 6h18v10H3V6zm-1 12h20"),
+            ("Local Offline Privacy", "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"),
+        ],
+        "tuxnestforvscode": [
+            ("VS Code Extension", "M17 3l4 2v14l-4 2-9-7-4 3-2-1.5 5-3.5-5-3.5L4 7l4 3z"),
+            ("Ask · Plan · Agent", "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"),
+            ("Local Ollama", "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 4a5 5 0 1 1-5 5 5 5 0 0 1 5-5z"),
+            ("Verified Commands", "M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"),
+            ("BYO OpenAI-Compat", "M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"),
+        ],
+        "tuxnestssh": [
+            ("Linux Native UI", "M4 17l6-6-6-6M12 19h8"),
+            ("Windows Native UI", "M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6"),
+            ("macOS Unified UI", "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"),
+            ("0.5B–1.7T Sizing", "M4 4h16v16H4V4zm4 4v8m4-8v8m4-8v8"),
+            ("Zero-Ops Cost Cut", "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"),
+        ],
+        "tuxnestlinux": [
+            ("Linux Native CLI", "M4 17l6-6-6-6M12 19h8"),
+            ("Small-LLM Loopback", "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 4a5 5 0 1 1-5 5 5 5 0 0 1 5-5z"),
+            ("CUDA & ROCm Ready", "M4 4h16v16H4V4zm4 4v8m4-8v8m4-8v8"),
+            ("SSH Tunneling", "M5 12h14M13 6l6 6-6 6"),
+            ("Human Review Gate", "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"),
+        ],
+    }
+    stack_tiles = stack_tiles_map[site_key]
     tiles_html = "".join(
         f'<div title="{lbl}" class="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:text-zinc-950 transition-colors">'
         f'<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
@@ -454,17 +490,56 @@ def build_prebuilt_hero(site_key: str, aurora_svg: str = "") -> str:
     )
 
 
-def build_marquee_bar() -> str:
-    """Enterprise PrebuiltUI hairline marquee showcasing capabilities across all 5 applications."""
-    items = [
-        ("ECOSYSTEM", "India’s First Hybrid-Compute Agentic AI Ecosystem", "https://tuxnest.pages.dev/"),
-        ("DESKTOP", "India’s First Local Agentic AI Harness for Small LLMs", "https://tuxnestdesktop.pages.dev/"),
-        ("VS CODE", "India’s First Local Agentic Coding Harness for Small LLMs", "https://tuxnestforvscode.pages.dev/"),
-        ("SSH", "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator", "https://tuxnestssh.pages.dev/"),
-        ("LINUX", "India’s First Lightweight Agentic AI Harness for Linux", "https://tuxnestlinux.pages.dev/"),
-        ("GPU MATRIX", "Dedicated Reasoning & LLM Capacity Matrix (0.5B to 1.7T MoE)", "https://tuxnestdesktop.pages.dev/gpu-utilization/"),
-        ("DEMO", "Watch TuxNest Live Product Walkthrough", INTRO_VIDEO_URL),
-    ]
+def build_marquee_bar(site_key: str = "tuxnest") -> str:
+    """Enterprise PrebuiltUI hairline marquee scoped strictly per site (all 5 apps on ecosystem only)."""
+    items_map = {
+        "tuxnest": [
+            ("ECOSYSTEM", "India’s First Hybrid-Compute Agentic AI Ecosystem", "https://tuxnest.pages.dev/"),
+            ("DESKTOP", "India’s First Local Agentic AI Harness for Small LLMs", "https://tuxnestdesktop.pages.dev/"),
+            ("VS CODE", "India’s First Local Agentic Coding Harness for Small LLMs", "https://tuxnestforvscode.pages.dev/"),
+            ("SSH", "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator", "https://tuxnestssh.pages.dev/"),
+            ("LINUX", "India’s First Lightweight Agentic AI Harness for Linux", "https://tuxnestlinux.pages.dev/"),
+            ("GPU MATRIX", "Dedicated Reasoning & LLM Capacity Matrix (0.5B to 1.7T MoE)", "https://tuxnestdesktop.pages.dev/gpu-utilization/"),
+            ("DEMO", "Watch TuxNest Live Product Walkthrough", INTRO_VIDEO_URL),
+        ],
+        "tuxnestdesktop": [
+            ("DESKTOP", "India’s First Local Agentic AI Harness for Small LLMs", "/"),
+            ("GPU UTILIZATION", "Dedicated Local Reasoning & Full GPU Saturation", "/gpu-utilization/"),
+            ("LAPTOP PROFILES", "Optimized Small LLMs (0.5B–14B on 2GB–12GB VRAM)", "/gpu-utilization/"),
+            ("WORKSTATION GPUS", "Capacity-Matched 22B–72B+ Local Execution", "/gpu-utilization/"),
+            ("OFFLINE PRIVACY", "127.0.0.1 Ollama & Reviewed Local Artifacts", "/privacy/"),
+            ("MICROSOFT STORE", "Official Windows 10/11 Release (India)", MS_STORE_URL),
+            ("DEMO", "Watch Desktop Working Walkthrough", INTRO_VIDEO_URL),
+        ],
+        "tuxnestforvscode": [
+            ("VS CODE", "India’s First Local Agentic Coding Harness for Small LLMs", "/"),
+            ("ASK MODE", "Read-Only Codebase & Documentation Intelligence", "/docs/agent/"),
+            ("PLAN MODE", "Diff-First File Planning & Approval Gates", "/docs/getting-started/"),
+            ("AGENT MODE", "Bounded Tool Execution & Verified Test Checks", "/vscode/"),
+            ("SMALL LLMS", "Tuned for Qwen, DeepSeek & Local Ollama 3B–14B", "/models/"),
+            ("BYO APIS", "OpenAI-Compatible, vLLM, LM Studio & Free-Tier Keys", "/models/"),
+            ("MARKETPLACE", "Install TuxNest Coding Harness for VS Code", VSCODE_MARKETPLACE_URL),
+        ],
+        "tuxnestssh": [
+            ("TUXNEST SSH", "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator", "/"),
+            ("LINUX · WIN · MAC", "One Guided Control Interface Across Every OS", "/platforms/"),
+            ("STARTUP SAVINGS", "Eliminate AI Token Costs With Zero GPU Knowledge", "/startups/"),
+            ("0.5B–1.7T MATRIX", "2GB VRAM Laptops to 1.5TB+ Multi-Node Clusters", "/gpu-sizing/"),
+            ("OWNED GPUS", "Capacity-Matched Ollama, vLLM & MoE Layouts", "/architecture/"),
+            ("SPLIT-PLANE SSH", "Keep Code Local While Forwarding Heavy Inference", "/architecture/"),
+            ("FAQ", "Cross-Platform SSH & Hardware Sizing Answers", "/faq/"),
+        ],
+        "tuxnestlinux": [
+            ("TUXNEST LINUX", "India’s First Lightweight Agentic AI Harness for Linux", "/"),
+            ("LINUX HARNESS", "Deterministic Workspace Inspection & Shell Control", "/features/"),
+            ("LOCAL MODELS", "127.0.0.1 Ollama, llama.cpp & GGUF Quantization", "/how-it-works/"),
+            ("CUDA & ROCM", "Native NVIDIA & AMD Workstation GPU Support", "/hardware/"),
+            ("SSH TUNNELS", "Encrypted Remote Compute Port Forwarding", "/how-it-works/"),
+            ("ROADMAP", "Linux Release Track & Distribution Milestones", "/roadmap/"),
+            ("DEMO", "Watch TuxNest Product Walkthrough", INTRO_VIDEO_URL),
+        ],
+    }
+    items = items_map[site_key]
     cells = "".join(
         f'<a href="{href}" class="flex items-center bg-white hover:bg-zinc-50 text-sm text-zinc-700 hover:text-zinc-950 transition-colors shrink-0">'
         f'<span class="inline-block bg-zinc-100 pl-3 pr-5 py-2 text-xs font-semibold text-zinc-800 tn-ribbon-notch">{tag}</span>'
@@ -484,84 +559,71 @@ def build_marquee_bar() -> str:
 
 
 def build_ecosystem_logos_grid(site_key: str) -> str:
-    """Enterprise Product Suite & Architecture grid with distinct icons (zero repeated penguin icons)."""
-    apps = [
-        (
-            "TuxNest Ecosystem",
-            "Hybrid-Compute AI Suite",
-            "India’s First Hybrid-Compute Agentic AI Ecosystem uniting desktop, editor, and remote GPU orchestration.",
-            "https://tuxnest.pages.dev/",
-            "https://tuxnest.pages.dev/platform/",
-            "Open Suite",
-            "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
-        ),
-        (
-            "TuxNest Desktop",
-            "Microsoft Store (India)",
-            "India’s First Local Agentic AI Harness for Small LLMs. Zero-code Windows workspace with reviewed artifacts.",
-            MS_STORE_URL,
-            "https://tuxnestdesktop.pages.dev/",
-            "Microsoft Store",
-            "M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6",
-        ),
-        (
-            "TuxNest for VS Code",
-            "VS Code Marketplace",
-            "India’s First Local Agentic Coding Harness for Small LLMs. Ask, Plan, and Agent modes with diff verification.",
-            VSCODE_MARKETPLACE_URL,
-            "https://tuxnestforvscode.pages.dev/",
-            "Marketplace",
-            "M17 3l4 2v14l-4 2-9-7-4 3-2-1.5 5-3.5-5-3.5L4 7l4 3z",
-        ),
-        (
-            "TuxNest Linux",
-            "Linux Harness",
-            "India’s First Lightweight Agentic AI Harness for Linux. Designed for local Ollama, CUDA/ROCm, and SSH GPUs.",
-            "https://tuxnestlinux.pages.dev/",
-            "https://tuxnestlinux.pages.dev/roadmap/",
-            "Linux Track",
-            "M4 17l6-6-6-6M12 19h8",
-        ),
-        (
-            "Small-LLM Execution",
-            "0.5B–1.7T GPU Matrix",
-            "Dedicated desktop reasoning on laptops (2GB–12GB VRAM) and full GPU utilization up to multi-node MoE clusters.",
-            "https://tuxnestdesktop.pages.dev/gpu-utilization/",
-            "https://tuxnestssh.pages.dev/gpu-sizing/",
-            "GPU Matrix",
-            "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 5a4 4 0 1 1-4 4 4 4 0 0 1 4-4z",
-        ),
-        (
-            "TuxNest SSH",
-            "Linux · Windows · macOS",
-            "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator—cut startup AI costs with zero GPU setup knowledge.",
-            "https://tuxnestssh.pages.dev/",
-            "https://tuxnestssh.pages.dev/startups/",
-            "Open SSH Site",
-            "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
-        ),
-        (
-            "BYO Free-Tier APIs",
-            "Provider Agnostic",
-            "Bring your own OpenAI-compatible, vLLM, LM Studio, or free-tier API key when external scale is needed.",
-            "https://tuxnestforvscode.pages.dev/models/",
-            "https://tuxnest.pages.dev/privacy/",
-            "Boundaries",
-            "M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4",
-        ),
-        (
-            "Product Walkthrough",
-            "Working Intro Video",
-            "Watch the pre-launch working walkthrough showcasing TuxNest’s local agentic harness and hybrid GPU flow.",
-            INTRO_VIDEO_URL,
-            "https://tuxnest.pages.dev/developer-workflows/",
-            "Watch Video",
-            "M5 3l14 9-14 9V3z",
-        ),
-    ]
+    """Site-scoped 8-card feature grid: ecosystem shows all 5 products; product sites focus strictly on themselves."""
+    header_titles = {
+        "tuxnest": "TuxNest Ecosystem Applications &amp; Hybrid-Compute Index",
+        "tuxnestdesktop": "TuxNest Desktop Capabilities &amp; Dedicated GPU Reasoning",
+        "tuxnestforvscode": "TuxNest for VS Code Capabilities &amp; Local Coding Harness",
+        "tuxnestssh": "TuxNest SSH Cross-Platform GPU Orchestration Capabilities",
+        "tuxnestlinux": "TuxNest Linux Harness &amp; Workstation Capabilities",
+    }
 
+    cards_map = {
+        "tuxnest": [
+            ("TuxNest Ecosystem", "Hybrid-Compute AI Suite", "India’s First Hybrid-Compute Agentic AI Ecosystem uniting desktop, editor, and remote GPU orchestration.", "https://tuxnest.pages.dev/", "https://tuxnest.pages.dev/platform/", "Open Hub", "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"),
+            ("TuxNest Desktop", "Microsoft Store (India)", "India’s First Local Agentic AI Harness for Small LLMs. Zero-code Windows app with dedicated GPU reasoning.", "https://tuxnestdesktop.pages.dev/", MS_STORE_URL, "Open Desktop", "M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6"),
+            ("TuxNest for VS Code", "VS Code Marketplace", "India’s First Local Agentic Coding Harness for Small LLMs. Ask, Plan, and Agent modes inside VS Code.", "https://tuxnestforvscode.pages.dev/", VSCODE_MARKETPLACE_URL, "Open VS Code", "M17 3l4 2v14l-4 2-9-7-4 3-2-1.5 5-3.5-5-3.5L4 7l4 3z"),
+            ("TuxNest SSH", "Linux · Windows · macOS", "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator—cut startup AI costs with 0.5B–1.7T scaling.", "https://tuxnestssh.pages.dev/", "https://tuxnestssh.pages.dev/gpu-sizing/", "Open SSH", "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"),
+            ("TuxNest Linux", "Linux Harness", "India’s First Lightweight Agentic AI Harness for Linux. Deterministic local tooling, CUDA/ROCm, and SSH GPUs.", "https://tuxnestlinux.pages.dev/", "https://tuxnestlinux.pages.dev/roadmap/", "Open Linux", "M4 17l6-6-6-6M12 19h8"),
+            ("Desktop GPU Matrix", "0.5B–1.7T Utilization", "Full local GPU tensor saturation and exact VRAM sizing from compact laptop GGUFs up to multi-GPU clusters.", "https://tuxnestdesktop.pages.dev/gpu-utilization/", "https://tuxnestssh.pages.dev/gpu-sizing/", "View Matrix", "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 5a4 4 0 1 1-4 4 4 4 0 0 1 4-4z"),
+            ("BYO Free-Tier APIs", "Provider Agnostic", "Bring your own OpenAI-compatible, vLLM, LM Studio, or free-tier API key alongside local execution.", "https://tuxnestforvscode.pages.dev/models/", "https://tuxnest.pages.dev/privacy/", "Boundaries", "M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"),
+            ("Product Walkthrough", "Working Intro Video", "Watch the official product walkthrough demonstrating local small-LLM harnesses and hybrid GPU control.", INTRO_VIDEO_URL, "https://tuxnest.pages.dev/developer-workflows/", "Watch Video", "M5 3l14 9-14 9V3z"),
+        ],
+        "tuxnestdesktop": [
+            ("Small-LLM AI Harness", "Windows 10 & 11", "India’s First Local Agentic AI Harness for Small LLMs—built specifically to keep 3B–14B models structured and accurate.", "/product/", "/guides/", "Explore Harness", "M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6"),
+            ("Dedicated Reasoning", "Multi-Step Synthesis", "Run dedicated reasoning applications inside TuxNest Desktop with structured step plans and local verification.", "/gpu-utilization/", "/guides/", "Reasoning Page", "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 5a4 4 0 1 1-4 4 4 4 0 0 1 4-4z"),
+            ("Full GPU Utilization", "0.5B–1.7T Sizing Matrix", "Saturate owned NVIDIA RTX, dual-GPU, and workstation memory using exact parameter-to-VRAM runtime pairing.", "/gpu-utilization/", "/architecture/", "GPU Matrix", "M4 4h16v16H4V4zm4 4v8m4-8v8m4-8v8"),
+            ("Laptop Optimization", "2GB–12GB VRAM", "Pre-tuned quantized profiles keep laptops cool, fast, and 100% offline even on 4GB–16GB unified/system RAM.", "/gpu-utilization/", "/local-only/", "Laptop Profiles", "M3 6h18v10H3V6zm-1 12h20"),
+            ("Microsoft Store App", "Official Distribution", "Verified one-click Windows installation from Microsoft Store India with clean local runtime configuration.", MS_STORE_URL, "/download/", "Microsoft Store", "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"),
+            ("Diff-First Artifact Gate", "Human Approval", "Every proposed file change, report, and command plan requires explicit operator review before touching disk.", "/guides/", "/privacy/", "Approval Flow", "M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"),
+            ("Zero-Cloud Privacy", "Loopback 127.0.0.1", "Operate against local Ollama or llama.cpp endpoints without telemetry harvesting or mandatory SaaS seats.", "/privacy/", "/local-only/", "Security Model", "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"),
+            ("Working Demo", "Desktop Walkthrough", "See TuxNest Desktop’s dedicated reasoning workflow, local runtime routing, and file approval interface live.", INTRO_VIDEO_URL, "/docs/", "Watch Video", "M5 3l14 9-14 9V3z"),
+        ],
+        "tuxnestforvscode": [
+            ("Ask Mode · Inspection", "Read-Only Analysis", "Query project symbols, dependencies, and architecture safely inside VS Code without altering files.", "/docs/agent/", "/vscode/", "Ask Mode", "M21 21l-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"),
+            ("Plan Mode · Diff Preview", "Structured Edits", "Review scoped line-level change plans and targeted file diffs before granting write permission.", "/docs/getting-started/", "/documentation/", "Plan Mode", "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"),
+            ("Agent Mode · Verified", "Inspect → Test", "Execute bounded terminal commands and validate real test exit codes inside your VS Code workspace.", "/vscode/", "/use-cases/", "Agent Mode", "M17 3l4 2v14l-4 2-9-7-4 3-2-1.5 5-3.5-5-3.5L4 7l4 3z"),
+            ("Small-LLM Tuning", "Compact 3B–14B Ready", "Tight context budgeting enables local Ollama Qwen, Llama, and DeepSeek models to perform reliably on laptops.", "/models/", "/gpu/", "Model Guide", "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 5a4 4 0 1 1-4 4 4 4 0 0 1 4-4z"),
+            ("VS Code Marketplace", "Official Extension", "Install verified releases directly inside Visual Studio Code 1.106+ with zero external telemetry traps.", VSCODE_MARKETPLACE_URL, "/releases/", "Install Extension", "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"),
+            ("SSH Remote Endpoints", "Workstation Offload", "Keep source code inside your editor while forwarding encrypted inference calls over SSH to heavier GPUs.", "/remote-gpu/", "/gpu/", "SSH Setup", "M5 12h14M13 6l6 6-6 6"),
+            ("BYO OpenAI-Compat", "Free-Tier & vLLM", "Plug in your own API keys, LM Studio, llama.cpp, or internal vLLM endpoints per workspace.", "/models/", "/enterprise/", "API Routing", "M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"),
+            ("Coding Demo", "Live Walkthrough", "Watch Ask, Plan, and Agent execution inside Visual Studio Code running on local Small LLMs.", INTRO_VIDEO_URL, "/articles/", "Watch Video", "M5 3l14 9-14 9V3z"),
+        ],
+        "tuxnestssh": [
+            ("Linux Control Surface", "Ubuntu · Debian · Fedora", "Native SSH orchestration across Linux workstations and GPU servers with zero cryptic CLI configuration.", "/platforms/", "/architecture/", "Linux UI", "M4 17l6-6-6-6M12 19h8"),
+            ("Windows SSH Surface", "Windows 10 & 11", "Visual key provisioning and loopback port mapping natively on Windows laptops and desktops.", "/platforms/", "/gpu-sizing/", "Windows UI", "M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm5 14h6"),
+            ("macOS & Unified UI", "Apple Silicon + SSH", "Combine local unified memory on macOS laptops with encrypted tunnels to high-VRAM Linux servers.", "/platforms/", "/architecture/", "macOS UI", "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"),
+            ("Startup Zero-Ops Mode", "0 GPU Knowledge Needed", "Built for startups with zero CUDA/DevOps background—eliminate recurring SaaS API bills cleanly.", "/startups/", "/faq/", "Startup Guide", "M13 2L3 14h9l-1 8 10-12h-9l1-8z"),
+            ("Laptop 0.5B–14B Scale", "2GB–12GB VRAM", "Pre-tuned small-LLM profiles run smoothly on everyday thin laptops before offloading large tasks.", "/gpu-sizing/", "/platforms/", "Laptop Matrix", "M3 6h18v10H3V6zm-1 12h20"),
+            ("Owned High-VRAM GPUs", "16GB–48GB+ Workstations", "Capacity-matched Ollama, vLLM AWQ, and llama.cpp layouts squeeze maximum throughput from owned GPUs.", "/gpu-sizing/", "/architecture/", "GPU Layouts", "M4 4h16v16H4V4zm4 4v8m4-8v8m4-8v8"),
+            ("MoE Cluster Scaling", "120B–1.7T Parameters", "Clear multi-GPU and 8x H100/H200 node planning from 80GB workstations up to 1.5TB+ clusters.", "/gpu-sizing/", "/startups/", "Cluster Sizing", "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 5a4 4 0 1 1-4 4 4 4 0 0 1 4-4z"),
+            ("Split-Plane Security", "Local Code · Remote GPU", "Proprietary code stays on your laptop while encrypted SSH forwards only scoped inference payloads.", "/architecture/", "/faq/", "Security Spec", "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"),
+        ],
+        "tuxnestlinux": [
+            ("Lightweight Linux Harness", "Terminal + Workspace", "India’s First Lightweight Agentic AI Harness for Linux—engineered for speed on minimalist distros.", "/features/", "/how-it-works/", "Explore Harness", "M4 17l6-6-6-6M12 19h8"),
+            ("Small-LLM Precision", "Local 3B–14B Models", "Bounded context windows and schema-checked tool actions prevent small open weights from drifting.", "/features/", "/faq/", "Execution Flow", "M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 5a4 4 0 1 1-4 4 4 4 0 0 1 4-4z"),
+            ("CUDA & ROCm Backends", "NVIDIA & AMD GPUs", "Clean local acceleration over Ollama, llama.cpp, and vLLM across consumer and workstation GPUs.", "/hardware/", "/how-it-works/", "Hardware Guide", "M4 4h16v16H4V4zm4 4v8m4-8v8m4-8v8"),
+            ("SSH Remote Compute", "Loopback Port Mapping", "Connect Linux laptops securely to heavy GPU servers using native OpenSSH host forwarding.", "/how-it-works/", "/hardware/", "SSH Forwarding", "M5 12h14M13 6l6 6-6 6"),
+            ("Diff-First Safety", "Human Command Gate", "Inspect proposed shell scripts and patches line-by-line before committing changes to disk.", "/features/", "/use-cases/", "Review Flow", "M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"),
+            ("Air-Gapped Privacy", "127.0.0.1 Execution", "Strict offline-by-default operation built for sovereign research, engineering labs, and edge devices.", "/faq/", "/hardware/", "Offline Mode", "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"),
+            ("Linux Release Track", "Distro Packaging", "Track Ubuntu/Debian .deb, Fedora RPM, Arch AUR, and standalone Linux binary milestones.", "/roadmap/", "/use-cases/", "View Roadmap", "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"),
+            ("Product Walkthrough", "Live Harness Demo", "See TuxNest’s local agentic execution flow and hybrid GPU routing demonstrated live.", INTRO_VIDEO_URL, "/features/", "Watch Video", "M5 3l14 9-14 9V3z"),
+        ],
+    }
+
+    cards = cards_map[site_key]
     cells = []
-    for title, tag, desc, open_url, details_url, cta_lbl, svg_d in apps:
+    for title, tag, desc, open_url, details_url, cta_lbl, svg_d in cards:
         cells.append(
             '<div class="group relative flex flex-col justify-between overflow-hidden border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 pb-14 transition-colors">\n'
             '  <div>\n'
@@ -584,7 +646,7 @@ def build_ecosystem_logos_grid(site_key: str) -> str:
     return (
         '<div class="px-auto">\n'
         '  <div class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white py-5 px-4">\n'
-        '    <h2 class="text-center text-xs sm:text-sm font-medium uppercase tracking-wider text-zinc-600 m-0">TuxNest Product Suite &amp; Hybrid-Compute Capabilities</h2>\n'
+        f'    <h2 class="text-center text-xs sm:text-sm font-medium uppercase tracking-wider text-zinc-600 m-0">{header_titles[site_key]}</h2>\n'
         "  </div>\n"
         '  <div class="mx-auto max-w-7xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-zinc-200 bg-white">\n'
         f'    {"".join(cells)}\n'
@@ -593,16 +655,73 @@ def build_ecosystem_logos_grid(site_key: str) -> str:
     )
 
 
-def build_video_showcase() -> str:
-    """Enterprise PrebuiltUI video showcase featuring an interactive click-to-play product walkthrough."""
+def build_ecosystem_directory_index() -> str:
+    """Clear structured index of ALL TuxNest applications and flagship GPU routes, rendered only on tuxnest.pages.dev."""
+    rows = [
+        ("TuxNest Ecosystem", "Master Hub", "India’s First Hybrid-Compute Agentic AI Ecosystem", "Web Hub · AEO/GEO", "Active", "https://tuxnest.pages.dev/", "/platform/"),
+        ("TuxNest Desktop", "Windows 10/11", "India’s First Local Agentic AI Harness for Small LLMs (Dedicated GPU Utilization)", "Microsoft Store · Local", "Production", "https://tuxnestdesktop.pages.dev/", "https://tuxnestdesktop.pages.dev/gpu-utilization/"),
+        ("TuxNest for VS Code", "IDE Extension", "India’s First Local Agentic Coding Harness for Small LLMs (Ask · Plan · Agent)", "VS Code Marketplace", "Production", "https://tuxnestforvscode.pages.dev/", "https://tuxnestforvscode.pages.dev/docs/agent/"),
+        ("TuxNest SSH", "Linux · Win · macOS", "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator (0.5B–1.7T MoE)", "Zero-Ops SSH UI", "Production", "https://tuxnestssh.pages.dev/", "https://tuxnestssh.pages.dev/gpu-sizing/"),
+        ("TuxNest Linux", "Linux Native", "India’s First Lightweight Agentic AI Harness for Linux (Ollama · CUDA/ROCm)", "Ubuntu · Fedora · Arch", "Roadmap Live", "https://tuxnestlinux.pages.dev/", "https://tuxnestlinux.pages.dev/roadmap/"),
+    ]
+    trs = "".join(
+        f'<tr class="border-b border-zinc-200 hover:bg-zinc-50 transition-colors">\n'
+        f'  <td class="px-4 py-4 font-urbanist text-sm sm:text-base font-semibold text-zinc-950 whitespace-nowrap">{app}<span class="block font-sans text-[11px] font-normal text-zinc-500">{platform}</span></td>\n'
+        f'  <td class="px-4 py-4 text-xs sm:text-sm text-zinc-700">{claim}</td>\n'
+        f'  <td class="px-4 py-4 font-mono text-xs text-zinc-600 whitespace-nowrap">{surface}</td>\n'
+        f'  <td class="px-4 py-4 whitespace-nowrap"><span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">{status}</span></td>\n'
+        f'  <td class="px-4 py-4 whitespace-nowrap text-xs font-medium"><a href="{site_url}" class="text-zinc-950 hover:text-indigo-600 underline underline-offset-4 mr-3">Visit Site &#8599;</a><a href="{deep_url}" class="text-zinc-500 hover:text-zinc-950">Deep Guide &#8594;</a></td>\n'
+        "</tr>"
+        for app, platform, claim, surface, status, site_url, deep_url in rows
+    )
+    return (
+        '<div class="px-auto">\n'
+        '  <section class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white" aria-labelledby="tn-app-directory">\n'
+        '    <div class="relative border-b border-zinc-200 px-4 py-12 text-center">\n'
+        f"      {corner_crosshairs(top=False, bottom=True)}\n"
+        '      <span class="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700">ECOSYSTEM APPLICATION DIRECTORY</span>\n'
+        '      <h2 id="tn-app-directory" class="mt-3 font-urbanist text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">Complete TuxNest Applications &amp; Routing Index</h2>\n'
+        '      <p class="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-zinc-500">Every TuxNest application operates as an independent, focused product site—indexed centrally here under the hybrid-compute umbrella.</p>\n'
+        "    </div>\n"
+        '    <div class="p-4 sm:p-8 bg-zinc-50/40">\n'
+        '      <div class="overflow-x-auto rounded-lg border border-zinc-200 bg-white shadow-2xs">\n'
+        '        <table class="w-full min-w-[780px] border-collapse text-left">\n'
+        '          <thead>\n'
+        '            <tr class="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold uppercase tracking-wider text-zinc-600">\n'
+        '              <th class="px-4 py-3">Application</th>\n'
+        '              <th class="px-4 py-3">Positioning &amp; Scope</th>\n'
+        '              <th class="px-4 py-3">Runtime Surface</th>\n'
+        '              <th class="px-4 py-3">Release</th>\n'
+        '              <th class="px-4 py-3">Direct Index</th>\n'
+        "            </tr>\n"
+        "          </thead>\n"
+        f"          <tbody>{trs}</tbody>\n"
+        "        </table>\n"
+        "      </div>\n"
+        "    </div>\n"
+        "  </section>\n"
+        "</div>"
+    )
+
+
+def build_video_showcase(site_key: str = "tuxnest") -> str:
+    """Enterprise PrebuiltUI video showcase tailored cleanly per application."""
+    meta = {
+        "tuxnest": ("See the TuxNest Agentic Ecosystem in Action", "Watch the live walkthrough demonstrating local small-LLM harnesses, Desktop &amp; VS Code workflows, Linux tooling, and cross-platform SSH GPU control."),
+        "tuxnestdesktop": ("See TuxNest Desktop Reasoning &amp; GPU Flow in Action", "Watch how TuxNest Desktop orchestrates local Small LLMs on Windows with dedicated reasoning steps and reviewed file artifacts."),
+        "tuxnestforvscode": ("See TuxNest for VS Code Ask, Plan &amp; Agent in Action", "Watch repository-aware Ask, Plan, and Agent coding execution powered by local Ollama models inside Visual Studio Code."),
+        "tuxnestssh": ("See TuxNest Zero-Ops SSH GPU Control in Action", "Watch how teams connect laptops cleanly over encrypted SSH tunnels to drive local and remote GPUs with zero DevOps guesswork."),
+        "tuxnestlinux": ("See the TuxNest Linux Agentic Harness in Action", "Watch local small-LLM execution, bounded shell commands, and GPU-accelerated workflows demonstrated live."),
+    }
+    heading, subtitle = meta.get(site_key, meta["tuxnest"])
     return f"""
 <div class="px-auto">
   <section class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white" aria-labelledby="tn-intro-video">
     <div class="relative border-b border-zinc-200 px-4 py-12 text-center">
       {corner_crosshairs(top=False, bottom=True)}
       <span class="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-600">Working Product Walkthrough</span>
-      <h2 id="tn-intro-video" class="mt-3 font-urbanist text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">See the TuxNest Agentic Harness in Action</h2>
-      <p class="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-zinc-500">Watch the live product intro demonstrating local small-LLM execution, Desktop &amp; VS Code workflows, and hybrid GPU control.</p>
+      <h2 id="tn-intro-video" class="mt-3 font-urbanist text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">{heading}</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-zinc-500">{subtitle}</p>
     </div>
     <div class="p-4 sm:p-8 lg:p-12 bg-zinc-50/50">
       <div class="mx-auto max-w-4xl overflow-hidden rounded-xl border border-zinc-200 bg-zinc-950 shadow-sm">
@@ -617,8 +736,8 @@ def build_video_showcase() -> str:
               <svg class="ml-1 size-7 sm:size-8 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
             </span>
             <div>
-              <span class="block font-urbanist text-lg sm:text-2xl font-semibold tracking-tight text-white">Watch TuxNest Working Demo &amp; Intro</span>
-              <span class="mt-1 block text-xs sm:text-sm text-zinc-400">Local Small-LLM Harness · Windows Desktop · VS Code · Encrypted SSH GPU</span>
+              <span class="block font-urbanist text-lg sm:text-2xl font-semibold tracking-tight text-white">Watch Working Product Demo</span>
+              <span class="mt-1 block text-xs sm:text-sm text-zinc-400">Local Small-LLM Execution · Verified Execution · Human Control</span>
             </div>
             <span class="hidden sm:inline-flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono text-zinc-400">
               <span class="rounded border border-white/10 bg-white/5 px-2.5 py-1">Ask · Plan · Agent</span>
@@ -628,7 +747,7 @@ def build_video_showcase() -> str:
           </button>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 bg-zinc-950 px-5 py-3 text-xs text-zinc-300">
-          <span>TuxNest Official Product Demo · Local Small-LLM &amp; Hybrid Compute Harness</span>
+          <span>TuxNest Official Product Demo · Small-LLM Harness Architecture</span>
           <a href="{INTRO_VIDEO_URL}" target="_blank" rel="noopener noreferrer" class="font-medium text-white underline underline-offset-4 hover:text-indigo-300">Open on YouTube &#8599;</a>
         </div>
       </div>
@@ -639,86 +758,139 @@ def build_video_showcase() -> str:
 
 
 def build_interactive_showcase(site_key: str) -> str:
-    """PrebuiltUI Featured Split Grid + Interactive Ask/Plan/Agent/SSH Workspace Switcher."""
-    return """
+    """PrebuiltUI Featured Split Grid + Interactive Workspace Switcher tailored per product."""
+    configs = {
+        "tuxnest": {
+            "heading": "Interactive Ecosystem Modes &amp; Compute Routing",
+            "sub": "Switch between Ask, Plan, Agent, and Remote SSH GPU modes across the TuxNest hybrid-compute suite.",
+            "tabs": [
+                ("ask", "Ask", "Read-only local inspection for Small LLMs", "Query project files and documentation using local Ollama on loopback with zero external API calls.", "endpoint: http://127.0.0.1:11434 · local-only", "$ ollama list", "qwen2.5-coder:7b · 4.7 GB · 100% GPU"),
+                ("plan", "Plan", "Structured diff-first planning", "Inspect proposed file targets and line-level edits before anything touches disk, keeping rollback clean.", "mode: plan · human approval gate", "1. Inspect configuration &amp; source targets", "→ Awaiting explicit operator approval"),
+                ("agent", "Agent", "Inspect → Plan → Propose → Run → Verify", "Execute bounded tool calls and verify real exit codes rather than trusting unverified model prose.", "mode: agent · verified execution", "[read] src/handler.ts (142 lines)", "[test] exit code 0 · all checks passed"),
+                ("ssh", "Remote GPU · SSH", "Cross-platform SSH GPU compute routing", "Keep source code on your laptop while forwarding heavy model inference to owned workstation or H100 nodes.", "transport: ssh tunnel · user-controlled", "$ ssh -L 11435:127.0.0.1:11434 user@gpu-node", "✓ Remote Ollama mapped locally"),
+            ],
+            "side": [
+                ("ZERO-CLOUD LOCAL HARNESS", "Free On-Device Small LLMs", "Run local Ollama models directly on loopback 127.0.0.1 with zero mandatory SaaS lock-in."),
+                ("CROSS-PLATFORM SSH · 0-OPS", "Linux, Windows &amp; macOS Control", "Connect laptops or enterprise teams to owned GPUs using TuxNest SSH without DevOps expertise."),
+                ("BYO FREE-TIER &amp; PRO APIS", "OpenAI-Compat &amp; vLLM Ready", "Plug in OpenAI-compatible, vLLM, or LM Studio endpoints with explicit operator approval."),
+            ],
+        },
+        "tuxnestdesktop": {
+            "heading": "Desktop Harness Modes &amp; Dedicated GPU Pipelines",
+            "sub": "Inspect how TuxNest Desktop structures compact local Small LLMs, dedicated reasoning steps, and full Windows GPU utilization.",
+            "tabs": [
+                ("chat", "Local Workspace", "Zero-code Windows desktop agent session", "Chat over project folders and documents using compact 3B–14B local models on loopback.", "runtime: 127.0.0.1:11434 · windows desktop", "$ ollama run qwen2.5:7b-instruct-q4_K_M", "100% GPU VRAM allocated · offline ready"),
+                ("reason", "Dedicated Reasoning", "Multi-step local reasoning without cloud limits", "Dedicate laptop or 24GB–48GB RTX VRAM to structured planning, synthesis, and multi-pass checks.", "profile: dedicated reasoning · full gpu", "Pass 1: Scope constraints → Pass 2: Synthesis", "✓ Zero API rate throttling or token caps"),
+                ("gpu", "Full GPU Utilization", "Automatic VRAM matching (0.5B to 72B+)", "Saturate owned NVIDIA/workstation GPUs cleanly from 2GB entry laptops up to dual-GPU 48GB systems.", "scheduler: vram-aware · gguf / vllm", "[gpu0] 23.4 GB / 24.0 GB VRAM utilized", "Throughput: 68 tok/s sustained local"),
+                ("review", "Reviewed Artifacts", "Diff-first human approval before saving", "Every generated report, script, or edit is previewed clearly in Desktop before touching your drive.", "gate: explicit desktop review", "[staged] analysis-report.md (+94 lines)", "→ Operator approved &amp; saved locally"),
+            ],
+            "side": [
+                ("DEDICATED DESKTOP APP", "Verified Microsoft Store Release", "One-click Windows 10/11 distribution engineered to keep Small LLMs focused and repeatable."),
+                ("LAPTOP + HIGH-VRAM READY", "0.5B Edge to 48GB+ Workstations", "Run 0.5B–14B offline on laptops or saturate high-VRAM RTX cards for dedicated local reasoning."),
+                ("ZERO CLOUD TELEMETRY", "100% Local Data Custody", "Keep company files, documents, and model state completely inside your own Windows machine."),
+            ],
+        },
+        "tuxnestforvscode": {
+            "heading": "VS Code Coding Modes &amp; Verification Loop",
+            "sub": "Switch between Ask, Plan, Agent, and Test Verify inside Visual Studio Code to inspect Small-LLM guardrails.",
+            "tabs": [
+                ("ask", "Ask", "Read-only VS Code repository Q&amp;A", "Trace symbols, explain files, and inspect architecture cleanly inside VS Code without disk mutations.", "mode: ask · read-only · 127.0.0.1", "@workspace explain auth token flow", "qwen2.5-coder:7b · 0 files modified"),
+                ("plan", "Plan", "Line-level diff planning before edits", "Small LLMs generate bounded patch proposals so you approve exact diff hunks right inside VS Code.", "mode: plan · diff preview", "[plan] src/api/routes.ts (+14 / -4)", "→ Waiting for editor approval"),
+                ("agent", "Agent", "Bounded edits inside your workspace", "Apply approved patches systematically and iterate only over explicit workspace files.", "mode: agent · scoped file tools", "[edit] src/api/routes.ts applied cleanly", "✓ Lint &amp; TypeScript clean"),
+                ("verify", "Test Verify", "Verified terminal test execution", "Run build scripts and unit tests inside VS Code so claims rest on real exit codes.", "gate: real exit code check", "$ npm test -- --run", "✓ Exit code 0 · 18/18 tests passing"),
+            ],
+            "side": [
+                ("ENGINEERED FOR SMALL LLMS", "Compact 3B–14B Accuracy", "Strict context budgeting keeps local Ollama models crisp without drowning small context windows."),
+                ("FLEXIBLE COMPUTE ENDPOINTS", "Local Ollama, vLLM &amp; BYO API", "Connect to 127.0.0.1 Ollama, LM Studio, or OpenAI-compatible endpoints cleanly."),
+                ("MIT EXTENSION TRUST", "VS Code Marketplace 1.106+", "Transparent permissions, human diff gates, and verifiable test outputs built for production teams."),
+            ],
+        },
+        "tuxnestssh": {
+            "heading": "Zero-Ops SSH GPU Workflow Across Every OS",
+            "sub": "See how TuxNest SSH eliminates DevOps guesswork across Linux, Windows, and macOS from capacity detection to startup cost savings.",
+            "tabs": [
+                ("detect", "1. Capacity Detect", "Match any laptop or owned GPU automatically", "Identify 2GB–12GB laptops or 24GB–1.5TB GPU nodes and select exact compatible model layouts.", "os: linux · windows · macos", "[scan] Detected 2x 24GB GPUs (48GB VRAM)", "Recommended: 70B Q4_K_M / 34B FP8"),
+                ("keygen", "2. Zero-Ops Keys", "Guided SSH setup with zero terminal stress", "Generate verified ED25519 keys and configure host profiles through a clean cross-platform interface.", "ui: zero GPU/CLI knowledge required", "[ssh] ED25519 profile verified cleanly", "✓ Host gpu-node-01 ready (no manual bash)"),
+                ("tunnel", "3. Encrypted Tunnel", "Loopback forwarding over strict SSH", "Map remote Ollama, vLLM, or llama.cpp endpoints directly to 127.0.0.1 without exposing public ports.", "transport: ssh encrypted loopback", "tunnel 127.0.0.1:11435 → gpu-node:11434", "✓ TLS-free localhost speed · zero egress leak"),
+                ("scale", "4. Startup Savings", "Cut recurring AI token bills completely", "Run owned hardware or startup GPU credits cleanly from 0.5B laptops up to 1.7T MoE clusters.", "economics: fixed hardware · $0 token fees", "Monthly SaaS Token Spend → $0 recurring API", "✓ Team connected across Win, Mac &amp; Linux"),
+            ],
+            "side": [
+                ("ZERO DEVOPS BARRIER", "Built for Founders &amp; Product Teams", "No CUDA debugging or SSH config syntax needed—connect teams in minutes across all 3 desktop OSes."),
+                ("0.5B TO 1.7T MOE RANGE", "Matches Laptops to H200 Nodes", "Optimize 0.5B–14B laptops offline or drive 70B–1.7T MoE multi-node hardware cleanly."),
+                ("SPLIT-PLANE PRIVACY", "Repositories Stay Local", "Only scoped inference requests traverse your encrypted SSH tunnel; source trees remain on local machines."),
+            ],
+        },
+        "tuxnestlinux": {
+            "heading": "Linux Harness Modes &amp; Hardware Execution",
+            "sub": "Inspect how TuxNest Linux executes bounded local workflows natively with CUDA, ROCm, and SSH compute control.",
+            "tabs": [
+                ("inspect", "Inspect", "Fast Linux repository &amp; config analysis", "Traverse source trees and system configs locally using lightweight GGUF models on Ollama.", "host: linux · local loopback", "$ tuxnest-linux inspect ./service", "0 network calls · context scoped"),
+                ("plan", "Plan Diffs", "Deterministic patch proposals on Linux", "Preview exact unified diffs before touching tracked files or systemd/container configs.", "gate: diff review before write", "[diff] cmd/worker.go (+11 / -3)", "→ Awaiting confirmation"),
+                ("shell", "Bounded Shell", "Supervised command execution &amp; logs", "Run targeted Linux test suites and build commands with verified stdout/exit-code feedback.", "runner: bounded shell check", "$ pytest -q && cargo check", "✓ Exit code 0 · verified"),
+                ("gpu", "CUDA · ROCm", "Native NVIDIA &amp; AMD GPU acceleration", "Pair local Linux workstations with CUDA/ROCm acceleration or forward over OpenSSH tunnels.", "runtime: cuda / rocm / ssh loopback", "[gpu] ROCm 6.x / CUDA device online", "✓ 127.0.0.1:11434 ready"),
+            ],
+            "side": [
+                ("LIGHTWEIGHT FOOTPRINT", "Built for Minimalist Linux Setups", "Low overhead harness tuned for Ubuntu, Debian, Fedora, Arch, and headless dev environments."),
+                ("CUDA &amp; ROCM READY", "Workstation &amp; Laptop Flexibility", "Scale smoothly from CPU/4GB laptop GGUFs to multi-GPU Linux engineering boxes."),
+                ("SOVEREIGN CONTROL", "100% Air-Gap Compatible", "Run strictly offline on loopback or pair with private remote GPU nodes over standard OpenSSH."),
+            ],
+        },
+    }
+
+    cfg = configs[site_key]
+    tab_btns = []
+    tab_panels = []
+    for idx, (tid, tlabel, h3_text, p_text, banner, cmd_line, status_line) in enumerate(cfg["tabs"]):
+        is_first = idx == 0
+        btn_cls = "bg-zinc-900 text-white shadow-xs" if is_first else "bg-white text-zinc-600 hover:text-zinc-950"
+        panel_cls = "" if is_first else "hidden "
+        tab_btns.append(
+            f'<button type="button" role="tab" aria-selected="{"true" if is_first else "false"}" data-tn-tab="{tid}" '
+            f'class="rounded-md {btn_cls} px-3.5 py-1.5 text-xs font-medium transition-colors">{tlabel}</button>'
+        )
+        tab_panels.append(
+            f'<div data-tn-panel="{tid}" class="{panel_cls}mt-6 space-y-4">\n'
+            f'  <h3 class="text-xl font-medium text-zinc-950">{h3_text}</h3>\n'
+            f'  <p class="text-sm text-zinc-500 leading-relaxed">{p_text}</p>\n'
+            '  <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">\n'
+            f'    <div class="mb-2 text-[11px] text-zinc-400">{banner}</div>\n'
+            f'    <div>{cmd_line}</div>\n'
+            f'    <div class="text-emerald-400">{status_line}</div>\n'
+            "  </div>\n"
+            "</div>"
+        )
+
+    side_blocks = "".join(
+        '<div class="p-6 hover:bg-[#F7F8F8] transition-colors">\n'
+        f'  <span class="text-xs font-medium {"text-indigo-700" if idx == 0 else "text-zinc-500"}">{ey}</span>\n'
+        f'  <h3 class="mt-1 text-base font-medium text-zinc-950">{hd}</h3>\n'
+        f'  <p class="mt-1 text-sm text-zinc-500">{bd}</p>\n'
+        "</div>"
+        for idx, (ey, hd, bd) in enumerate(cfg["side"])
+    )
+
+    return f"""
 <div class="px-auto">
   <section class="relative mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white" aria-labelledby="tn-interactive-workflow">
     <div class="border-b border-zinc-200 px-4 py-12 text-center relative">
       <span class="pointer-events-none absolute -bottom-1.5 -left-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span>
       <span class="pointer-events-none absolute -bottom-1.5 -right-1.5 z-20 size-2.5 rotate-45 border border-zinc-200 bg-white" aria-hidden="true"></span>
-      <h2 id="tn-interactive-workflow" class="font-urbanist text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">Interactive Harness Modes &amp; Compute Routing</h2>
-      <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-zinc-500">Switch between Ask, Plan, Agent, and Remote SSH GPU modes to inspect execution boundaries and verified outputs.</p>
+      <h2 id="tn-interactive-workflow" class="font-urbanist text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950">{cfg["heading"]}</h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-zinc-500">{cfg["sub"]}</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-zinc-200 bg-white" data-tn-tabs>
       <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-white p-6 sm:p-8 flex flex-col justify-between">
         <div>
-          <div class="inline-flex flex-wrap gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 p-1" role="tablist" aria-label="TuxNest workflow modes">
-            <button type="button" role="tab" aria-selected="true" data-tn-tab="ask" class="rounded-md bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors">Ask</button>
-            <button type="button" role="tab" aria-selected="false" data-tn-tab="plan" class="rounded-md bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-950 transition-colors">Plan</button>
-            <button type="button" role="tab" aria-selected="false" data-tn-tab="agent" class="rounded-md bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-950 transition-colors">Agent</button>
-            <button type="button" role="tab" aria-selected="false" data-tn-tab="ssh" class="rounded-md bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-950 transition-colors">Remote GPU · SSH</button>
+          <div class="inline-flex flex-wrap gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 p-1" role="tablist" aria-label="Workspace modes">
+            {"".join(tab_btns)}
           </div>
-
-          <div data-tn-panel="ask" class="mt-6 space-y-4">
-            <h3 class="text-xl font-medium text-zinc-950">Read-only local inspection for Small LLMs</h3>
-            <p class="text-sm text-zinc-500 leading-relaxed">Query project files and technical documentation using local Ollama on loopback with zero external API calls.</p>
-            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">
-              <div class="mb-2 text-[11px] text-zinc-400">endpoint: http://127.0.0.1:11434 · local-only</div>
-              <div><span class="text-emerald-400">$</span> ollama list</div>
-              <div class="text-zinc-400">qwen2.5-coder:7b &nbsp; 4.7 GB &nbsp; 100% GPU</div>
-            </div>
-          </div>
-
-          <div data-tn-panel="plan" class="hidden mt-6 space-y-4">
-            <h3 class="text-xl font-medium text-zinc-950">Structured diff-first planning</h3>
-            <p class="text-sm text-zinc-500 leading-relaxed">Inspect proposed file targets and line-level edits before anything is written to disk. Preserves a clean rollback state.</p>
-            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">
-              <div class="mb-2 text-[11px] text-zinc-400">mode: plan · human approval gate</div>
-              <div>1. Inspect project configuration &amp; source targets</div>
-              <div>2. Propose reviewable diff (+18 / -6 lines)</div>
-              <div class="text-sky-300">&#8594; Awaiting explicit operator approval</div>
-            </div>
-          </div>
-
-          <div data-tn-panel="agent" class="hidden mt-6 space-y-4">
-            <h3 class="text-xl font-medium text-zinc-950">Inspect &#8594; Plan &#8594; Propose &#8594; Run &#8594; Verify</h3>
-            <p class="text-sm text-zinc-500 leading-relaxed">Executes bounded tool calls and verifies actual exit codes and test suites rather than relying on unverified model claims.</p>
-            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">
-              <div class="mb-2 text-[11px] text-zinc-400">mode: agent · verified execution</div>
-              <div class="text-sky-300">[read] src/handler.ts (142 lines)</div>
-              <div class="text-emerald-400">[test] exit code 0 · all checks passed</div>
-            </div>
-          </div>
-
-          <div data-tn-panel="ssh" class="hidden mt-6 space-y-4">
-            <h3 class="text-xl font-medium text-zinc-950">Encrypted remote GPU compute over SSH</h3>
-            <p class="text-sm text-zinc-500 leading-relaxed">Keep source code and approvals on a thin laptop while forwarding model inference securely to an authorized GPU workstation.</p>
-            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">
-              <div class="mb-2 text-[11px] text-zinc-400">transport: ssh tunnel · user-controlled</div>
-              <div><span class="text-emerald-400">$</span> ssh -L 11435:127.0.0.1:11434 user@gpu-workstation</div>
-              <div class="text-emerald-400">&#10003; Remote Ollama mapped locally</div>
-            </div>
-          </div>
+          {"".join(tab_panels)}
         </div>
       </div>
 
       <div class="lg:col-span-5 divide-y divide-zinc-200 bg-white">
-        <div class="p-6 hover:bg-[#F7F8F8] transition-colors">
-          <span class="text-xs font-medium text-indigo-700">ZERO-CLOUD LOCAL HARNESS</span>
-          <h3 class="mt-1 text-base font-medium text-zinc-950">Free On-Device Small LLMs</h3>
-          <p class="mt-1 text-sm text-zinc-500">Zero mandatory cloud subscription. Run local Ollama models directly on loopback 127.0.0.1.</p>
-        </div>
-        <div class="p-6 hover:bg-[#F7F8F8] transition-colors">
-          <span class="text-xs font-medium text-zinc-500">HYBRID COMPUTE · SSH</span>
-          <h3 class="mt-1 text-base font-medium text-zinc-950">Authorized Workstation GPU</h3>
-          <p class="mt-1 text-sm text-zinc-500">Connect laptops to desktop or enterprise GPU servers over encrypted SSH tunnels.</p>
-        </div>
-        <div class="p-6 hover:bg-[#F7F8F8] transition-colors">
-          <span class="text-xs font-medium text-zinc-500">OPTIONAL · BYO KEY</span>
-          <h3 class="mt-1 text-base font-medium text-zinc-950">Free-Tier &amp; Enterprise APIs</h3>
-          <p class="mt-1 text-sm text-zinc-500">Bring your own OpenAI-compatible, vLLM, LM Studio, or llama.cpp endpoint with explicit consent.</p>
-        </div>
+        {side_blocks}
       </div>
     </div>
   </section>
@@ -743,41 +915,74 @@ LLM_VRAM_TIERS = [
 
 
 def build_gpu_utilization_and_matrix_section(is_desktop_page: bool = False) -> str:
-    """Shared PrebuiltUI GPU capacity matrix, Desktop reasoning utilization, and Zero-Ops Startup SSH architecture."""
-    badge = "TUXNEST DESKTOP · DEDICATED REASONING & FULL GPU UTILIZATION" if is_desktop_page else "TUXNEST SSH · ZERO-OPS CROSS-PLATFORM GPU ORCHESTRATION"
-    heading = (
-        "Complete GPU Utilization &amp; LLM Sizing Architecture"
-        if is_desktop_page
-        else "From Thin Laptops to Multi-Node Clusters — Matched by Capacity"
-    )
-    sub = (
-        "Run dedicated local reasoning in TuxNest Desktop with 100% GPU/VRAM utilization, or scale effortlessly across owned and remote GPUs via TuxNest SSH on Linux, Windows, and macOS."
-        if is_desktop_page
-        else "Whether optimizing an everyday laptop, saturating dedicated high-VRAM GPU hardware, or launching at startup stage with zero GPU knowledge—TuxNest matches the right architecture to every hardware tier."
-    )
+    """Site-scoped GPU capacity matrix: strictly Desktop reasoning/utilization when is_desktop_page=True, strictly SSH when False."""
+    if is_desktop_page:
+        badge = "TUXNEST DESKTOP · DEDICATED REASONING & FULL GPU UTILIZATION"
+        heading = "Complete GPU Utilization &amp; LLM Sizing Architecture"
+        sub = "Applications in TuxNest Desktop run dedicated multi-step reasoning pipelines with full Windows GPU and RAM utilization—matched cleanly to everyday laptops or high-VRAM workstations."
+        tracks = [
+            (
+                "01 · DEDICATED DESKTOP REASONING",
+                "Complete GPU &amp; LLM Utilization",
+                "Purpose-built desktop pipelines keep local tensor cores saturated on dedicated reasoning, repository analysis, and reviewed artifact synthesis without cloud throttling.",
+            ),
+            (
+                "02 · LAPTOP-FIRST OPTIMIZATION",
+                "Optimized for Windows Laptops (0.5B–14B)",
+                "Working on a standard laptop? TuxNest Desktop ships bounded context loops and quantized Small-LLM profiles (2GB–12GB VRAM or 4GB–24GB system RAM) for cool offline speed.",
+            ),
+            (
+                "03 · OWNED HIGH-PERFORMANCE HARDWARE",
+                "Full VRAM &amp; Workstation Scaling",
+                "Already own an RTX 24GB GPU, dual 48GB workstation, or multi-GPU server? Match Ollama, vLLM, llama.cpp, or MoE layouts directly to your hardware capacity.",
+            ),
+            (
+                "04 · VERIFIED WINDOWS DISTRIBUTION",
+                "Zero Cloud Fees · Microsoft Store India",
+                "Eliminate recurring SaaS token caps completely inside a zero-code desktop harness with local 127.0.0.1 execution and human diff approval before saving files.",
+            ),
+        ]
+        cta_url = MS_STORE_URL
+        cta_lbl = "Get TuxNest Desktop on Microsoft Store &#8599;"
+        bottom_cards = [
+            ("Dedicated Reasoning Engine", "Multi-pass synthesis and structured file generation tuned for maximum local accuracy."),
+            ("Windows Laptop Efficiency", "Smooth GGUF Q4/Q6 profiles on 2GB–12GB VRAM and 4GB–16GB shared system memory."),
+            ("Zero Cloud Dependency", "Complete offline privacy on 127.0.0.1 Ollama with operator-reviewed disk outputs."),
+        ]
+    else:
+        badge = "TUXNEST SSH · ZERO-OPS CROSS-PLATFORM GPU ORCHESTRATION"
+        heading = "From Thin Laptops to Multi-Node Clusters — Matched by Capacity"
+        sub = "Whether optimizing an everyday laptop, saturating dedicated high-VRAM GPU hardware, or launching at startup stage with zero GPU knowledge—TuxNest SSH matches the right architecture across Linux, Windows, and macOS."
+        tracks = [
+            (
+                "01 · ZERO-OPS CROSS-PLATFORM UI",
+                "Linux · Windows · macOS Unified Control",
+                "One consistent guided interface across Linux workstations, Windows laptops, and macOS systems—orchestrating local and remote GPUs with zero DevOps guesswork.",
+            ),
+            (
+                "02 · LAPTOP-FIRST OPTIMIZATION",
+                "Optimized for Laptops (0.5B–14B)",
+                "Working on a standard laptop? Use compact quantized Small-LLM profiles (2GB–12GB VRAM or 4GB–24GB system RAM) locally before tunneling heavy jobs.",
+            ),
+            (
+                "03 · OWNED HIGH-PERFORMANCE HARDWARE",
+                "Capacity-Matched Architectures (22B–1.7T)",
+                "Own a 24GB RTX card, dual 48GB GPUs, or an 8x 80GB node? TuxNest SSH aligns Ollama, vLLM, llama.cpp, and MoE multi-GPU layouts to your exact VRAM tier.",
+            ),
+            (
+                "04 · STARTUP ZERO-KNOWLEDGE INTERFACE",
+                "Cut Startup AI Costs Completely",
+                "At startup stage with zero knowledge of GPUs, CUDA drivers, or SSH CLI flags? TuxNest SSH automates key setup and loopback forwarding to eliminate recurring API bills.",
+            ),
+        ]
+        cta_url = "/startups/"
+        cta_lbl = "Explore Startup AI Cost Reduction &#8594;"
+        bottom_cards = [
+            ("Linux Native UI", "Zero manual terminal flags on Ubuntu, Debian, Fedora &amp; Arch workstations."),
+            ("Windows Native UI", "Zero-code graphical SSH key setup and loopback port mapping on Windows 10 &amp; 11."),
+            ("macOS Unified &amp; SSH UI", "Drive Apple Silicon local memory or tunnel cleanly to remote GPU nodes."),
+        ]
 
-    tracks = [
-        (
-            "01 · DEDICATED DESKTOP REASONING",
-            "Complete GPU &amp; LLM Utilization",
-            "Purpose-built desktop pipelines keep GPU tensor cores saturated on multi-step dedicated reasoning, repository indexing, and reviewed code synthesis without arbitrary cloud throttling.",
-        ),
-        (
-            "02 · LAPTOP-FIRST OPTIMIZATION",
-            "Optimized for Laptops (0.5B–14B)",
-            "Working on a standard laptop? TuxNest ships bounded context loops and quantized Small-LLM profiles (2GB–12GB VRAM or 4GB–24GB system RAM) so laptops stay fast, cool, and 100% offline.",
-        ),
-        (
-            "03 · OWNED HIGH-PERFORMANCE HARDWARE",
-            "Capacity-Matched Architectures",
-            "Already own a 24GB RTX card, dual 48GB GPUs, or an 8x 80GB node? TuxNest automatically aligns Ollama, vLLM, llama.cpp, or MoE multi-GPU layouts to your exact hardware capacity.",
-        ),
-        (
-            "04 · STARTUP ZERO-KNOWLEDGE INTERFACE",
-            "Linux · Windows · macOS · Slash AI Costs",
-            "At startup stage with zero knowledge of GPUs, CUDA drivers, or SSH tunnels? TuxNest SSH provides one guided cross-platform UI on Linux, Windows, and macOS to cut recurring API costs completely.",
-        ),
-    ]
     track_cards = "".join(
         '<article class="border-r border-b border-zinc-200 bg-white hover:bg-[#F7F8F8] p-6 sm:p-8 transition-colors">\n'
         f'  <span class="text-xs font-semibold tracking-wider text-indigo-700">{eyebrow}</span>\n'
@@ -800,8 +1005,10 @@ def build_gpu_utilization_and_matrix_section(is_desktop_page: bool = False) -> s
             "</tr>"
         )
 
-    cross_link_url = "https://tuxnestssh.pages.dev/" if is_desktop_page else "https://tuxnestdesktop.pages.dev/gpu-utilization/"
-    cross_link_lbl = "Open TuxNest SSH Cross-Platform Orchestrator &#8599;" if is_desktop_page else "Explore TuxNest Desktop Dedicated Reasoning &#8599;"
+    bottom_html = "".join(
+        f'<div class="rounded-lg border border-zinc-200 bg-white p-4"><strong class="block text-zinc-950">{bt}</strong><span class="text-zinc-500">{bd}</span></div>'
+        for bt, bd in bottom_cards
+    )
 
     return (
         '<div class="px-auto">\n'
@@ -821,7 +1028,7 @@ def build_gpu_utilization_and_matrix_section(is_desktop_page: bool = False) -> s
         '          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Official Hardware &amp; Memory Planning Table</span>\n'
         '          <h3 class="mt-1 font-urbanist text-2xl font-semibold tracking-tight text-zinc-950">LLM Parameter Scale vs. GPU VRAM &amp; System RAM</h3>\n'
         "        </div>\n"
-        f'        <a href="{cross_link_url}" class="inline-flex items-center rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-800 hover:border-zinc-400 hover:text-zinc-950 transition-colors">{cross_link_lbl}</a>\n'
+        f'        <a href="{cta_url}" class="inline-flex items-center rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-800 hover:border-zinc-400 hover:text-zinc-950 transition-colors">{cta_lbl}</a>\n'
         "      </div>\n"
         '      <div class="overflow-x-auto rounded-lg border border-zinc-200 bg-white shadow-2xs">\n'
         '        <table class="w-full min-w-[720px] border-collapse text-left">\n'
@@ -838,9 +1045,7 @@ def build_gpu_utilization_and_matrix_section(is_desktop_page: bool = False) -> s
         "        </table>\n"
         "      </div>\n"
         '      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">\n'
-        '        <div class="rounded-lg border border-zinc-200 bg-white p-4"><strong class="block text-zinc-950">Linux Native UI</strong><span class="text-zinc-500">Zero manual terminal flags on Ubuntu, Debian, Fedora &amp; Arch workstations.</span></div>\n'
-        '        <div class="rounded-lg border border-zinc-200 bg-white p-4"><strong class="block text-zinc-950">Windows Native UI</strong><span class="text-zinc-500">Seamless bridge alongside TuxNest Desktop &amp; Microsoft Store workflows.</span></div>\n'
-        '        <div class="rounded-lg border border-zinc-200 bg-white p-4"><strong class="block text-zinc-950">macOS Unified &amp; SSH UI</strong><span class="text-zinc-500">Drive Apple Silicon local memory or tunnel cleanly to remote GPU nodes.</span></div>\n'
+        f"        {bottom_html}\n"
         "      </div>\n"
         "    </div>\n"
         "  </section>\n"
@@ -910,16 +1115,214 @@ def build_dashed_cta(site_key: str) -> str:
 
 
 def build_footer(site_key: str) -> str:
-    """Enterprise PrebuiltUI light multi-column footer (no GitHub/private links)."""
+    """Site-scoped PrebuiltUI light footer: Ecosystem indexes all 5 apps; standalone sites list only themselves."""
     logo_src = get_logo_src(site_key)
     names = {
-        "tuxnest": ("tuxnest", "India’s First Hybrid-Compute Agentic AI Ecosystem. Local workspace. Remote compute. Human control."),
-        "tuxnestdesktop": ("tuxnest desktop", "India’s First Local Agentic AI Harness for Small LLMs. Dedicated reasoning and full GPU utilization."),
+        "tuxnest": ("tuxnest", "India’s First Hybrid-Compute Agentic AI Ecosystem. Uniting local workspaces, editor harnesses, and zero-ops GPU control."),
+        "tuxnestdesktop": ("tuxnest desktop", "India’s First Local Agentic AI Harness for Small LLMs. Dedicated reasoning and full Windows GPU utilization."),
         "tuxnestforvscode": ("tuxnest vscode", "India’s First Local Agentic Coding Harness for Small LLMs inside Visual Studio Code."),
-        "tuxnestlinux": ("tuxnest linux", "India’s First Lightweight Agentic AI Harness for Linux. Built for local models and SSH GPUs."),
+        "tuxnestlinux": ("tuxnest linux", "India’s First Lightweight Agentic AI Harness for Linux. Deterministic tooling and native acceleration."),
         "tuxnestssh": ("tuxnest ssh", "India’s First Zero-Ops Cross-Platform SSH GPU AI Orchestrator across Linux, Windows, and macOS."),
     }
     wordmark, desc = names[site_key]
+
+    meta_by_site = {
+        "tuxnest": {
+            "pill": '<span>Local + Hybrid AI</span><span class="text-zinc-300">·</span><span>Desktop · VS Code · SSH · Linux</span>',
+            "dist": [
+                (MS_STORE_URL, "Microsoft Store"),
+                (VSCODE_MARKETPLACE_URL, "VS Code Marketplace"),
+                ("https://tuxnestssh.pages.dev/", "TuxNest SSH"),
+                (INTRO_VIDEO_URL, "Product Demo"),
+            ],
+            "cols": [
+                ("Product Suite", [
+                    ("https://tuxnest.pages.dev/", "TuxNest Ecosystem", ""),
+                    ("https://tuxnestdesktop.pages.dev/", "TuxNest Desktop", ""),
+                    ("https://tuxnestforvscode.pages.dev/", "TuxNest for VS Code", ""),
+                    ("https://tuxnestssh.pages.dev/", "TuxNest SSH", new_badge_with_ticks("NEW")),
+                    ("https://tuxnestlinux.pages.dev/", "TuxNest Linux", new_badge_with_ticks("NEXT")),
+                ]),
+                ("Architecture &amp; GPU", [
+                    ("/local-first-ai/", "Local-First AI", ""),
+                    ("https://tuxnestdesktop.pages.dev/gpu-utilization/", "Desktop GPU Matrix", ""),
+                    ("https://tuxnestssh.pages.dev/gpu-sizing/", "0.5B–1.7T SSH Sizing", ""),
+                    ("/remote-gpu/", "Hybrid Compute", ""),
+                ]),
+                ("Documentation", [
+                    ("/platform/", "Platform Directory", ""),
+                    ("/developer-workflows/", "Workflows Overview", ""),
+                    ("/enterprise/", "Enterprise Readiness", ""),
+                    ("/roadmap/", "Product Roadmap", ""),
+                ]),
+                ("Trust &amp; Governance", [
+                    ("/privacy/", "Privacy &amp; Data Control", ""),
+                    ("/legal/", "Licensing &amp; Legal", ""),
+                    ("/llms.txt", "AI Reference (llms.txt)", ""),
+                    ("/sitemap.xml", "XML Sitemap", ""),
+                ]),
+            ],
+        },
+        "tuxnestdesktop": {
+            "pill": '<span>Windows 10/11 App</span><span class="text-zinc-300">·</span><span>0.5B–1.7T GPU Matrix</span><span class="text-zinc-300">·</span><span>100% Local</span>',
+            "dist": [
+                (MS_STORE_URL, "Microsoft Store"),
+                ("/gpu-utilization/", "GPU Matrix"),
+                ("/download/", "Download Options"),
+                (INTRO_VIDEO_URL, "Working Demo"),
+            ],
+            "cols": [
+                ("TuxNest Desktop", [
+                    ("/", "Overview", ""),
+                    ("/product/", "Desktop Harness", ""),
+                    ("/download/", "Download &amp; Setup", ""),
+                    ("/release/", "Release Notes", ""),
+                ]),
+                ("GPU &amp; Reasoning", [
+                    ("/gpu-utilization/", "Dedicated Reasoning", new_badge_with_ticks("NEW")),
+                    ("/gpu-utilization/", "Laptop 0.5B–14B", ""),
+                    ("/remote-gpu/", "Workstation Offload", ""),
+                    ("/local-only/", "Local 127.0.0.1 Mode", ""),
+                ]),
+                ("Documentation", [
+                    ("/guides/", "Desktop Workflows", ""),
+                    ("/architecture/", "Architecture", ""),
+                    ("/docs/", "Documentation", ""),
+                    ("/faq/", "Desktop FAQ", ""),
+                ]),
+                ("Ecosystem &amp; Trust", [
+                    ("https://tuxnest.pages.dev/", "TuxNest Ecosystem Hub &#8599;", ""),
+                    ("/privacy/", "Privacy &amp; Custody", ""),
+                    ("/llms.txt", "AI Reference (llms.txt)", ""),
+                    ("/sitemap.xml", "XML Sitemap", ""),
+                ]),
+            ],
+        },
+        "tuxnestforvscode": {
+            "pill": '<span>VS Code 1.106+</span><span class="text-zinc-300">·</span><span>Ask · Plan · Agent</span><span class="text-zinc-300">·</span><span>Local Ollama</span>',
+            "dist": [
+                (VSCODE_MARKETPLACE_URL, "VS Code Marketplace"),
+                ("/documentation/", "Documentation"),
+                ("/download/", "Install Guide"),
+                (INTRO_VIDEO_URL, "Working Demo"),
+            ],
+            "cols": [
+                ("TuxNest for VS Code", [
+                    ("/", "Overview", ""),
+                    ("/vscode/", "Coding Harness", ""),
+                    ("/download/", "Extension Install", ""),
+                    ("/releases/", "Releases", ""),
+                ]),
+                ("Modes &amp; Models", [
+                    ("/docs/agent/", "Ask · Plan · Agent", new_badge_with_ticks("NEW")),
+                    ("/models/", "Small LLMs (3B–14B)", ""),
+                    ("/remote-gpu/", "Remote GPU Offload", ""),
+                    ("/use-cases/", "Engineering Use Cases", ""),
+                ]),
+                ("Documentation", [
+                    ("/documentation/", "Docs Hub", ""),
+                    ("/docs/getting-started/", "Getting Started", ""),
+                    ("/articles/", "Engineering Guides", ""),
+                    ("/enterprise/", "Enterprise Teams", ""),
+                ]),
+                ("Ecosystem &amp; Trust", [
+                    ("https://tuxnest.pages.dev/", "TuxNest Ecosystem Hub &#8599;", ""),
+                    ("/faq/", "VS Code FAQ", ""),
+                    ("/llms.txt", "AI Reference (llms.txt)", ""),
+                    ("/sitemap.xml", "XML Sitemap", ""),
+                ]),
+            ],
+        },
+        "tuxnestssh": {
+            "pill": '<span>0.5B–1.7T Models</span><span class="text-zinc-300">·</span><span>Linux · Win · Mac</span><span class="text-zinc-300">·</span><span>Zero-Ops SSH</span>',
+            "dist": [
+                ("/gpu-sizing/", "0.5B–1.7T GPU Matrix"),
+                ("/startups/", "Startup Cost Guide"),
+                ("/platforms/", "Linux · Win · Mac"),
+                (INTRO_VIDEO_URL, "Working Demo"),
+            ],
+            "cols": [
+                ("TuxNest SSH", [
+                    ("/", "Overview", ""),
+                    ("/gpu-sizing/", "0.5B–1.7T Sizing Matrix", new_badge_with_ticks("NEW")),
+                    ("/startups/", "Startup Cost Elimination", ""),
+                    ("/platforms/", "Linux · Win · macOS UI", ""),
+                ]),
+                ("Hardware Scale", [
+                    ("/gpu-sizing/", "Laptop 0.5B–14B Profiles", ""),
+                    ("/gpu-sizing/", "24GB–48GB Owned GPUs", ""),
+                    ("/gpu-sizing/", "120B–1.7T MoE Clusters", ""),
+                    ("/startups/", "Zero GPU Knowledge Flow", ""),
+                ]),
+                ("Architecture", [
+                    ("/architecture/", "Split-Plane SSH Design", ""),
+                    ("/architecture/", "Ollama &amp; vLLM Alignment", ""),
+                    ("/platforms/", "Cross-Platform Keys", ""),
+                    ("/faq/", "SSH &amp; Sizing FAQ", ""),
+                ]),
+                ("Ecosystem &amp; Trust", [
+                    ("https://tuxnest.pages.dev/", "TuxNest Ecosystem Hub &#8599;", ""),
+                    ("https://tuxnest.pages.dev/privacy/", "Security &amp; Data Custody", ""),
+                    ("/llms.txt", "AI Reference (llms.txt)", ""),
+                    ("/sitemap.xml", "XML Sitemap", ""),
+                ]),
+            ],
+        },
+        "tuxnestlinux": {
+            "pill": '<span>Linux Harness</span><span class="text-zinc-300">·</span><span>Local Ollama · GGUF</span><span class="text-zinc-300">·</span><span>CUDA &amp; ROCm</span>',
+            "dist": [
+                ("/features/", "Linux Harness"),
+                ("/hardware/", "CUDA &amp; ROCm"),
+                ("/roadmap/", "Linux Roadmap"),
+                (INTRO_VIDEO_URL, "Working Demo"),
+            ],
+            "cols": [
+                ("TuxNest Linux", [
+                    ("/", "Overview", ""),
+                    ("/features/", "Harness Capabilities", ""),
+                    ("/how-it-works/", "Architecture", ""),
+                    ("/hardware/", "Hardware Support", ""),
+                ]),
+                ("Workflows &amp; Runtime", [
+                    ("/use-cases/", "Linux Use Cases", ""),
+                    ("/roadmap/", "Release Roadmap", new_badge_with_ticks("PLAN")),
+                    ("/faq/", "Linux FAQ", ""),
+                    ("/hardware/", "Ollama &amp; llama.cpp", ""),
+                ]),
+                ("Deployment", [
+                    ("/features/", "Workspace Inspection", ""),
+                    ("/how-it-works/", "Encrypted SSH GPUs", ""),
+                    ("/use-cases/", "Air-Gapped Execution", ""),
+                    ("/roadmap/", "Packaging Track", ""),
+                ]),
+                ("Ecosystem &amp; Trust", [
+                    ("https://tuxnest.pages.dev/", "TuxNest Ecosystem Hub &#8599;", ""),
+                    ("https://tuxnest.pages.dev/privacy/", "Privacy &amp; Custody", ""),
+                    ("/llms.txt", "AI Reference (llms.txt)", ""),
+                    ("/sitemap.xml", "XML Sitemap", ""),
+                ]),
+            ],
+        },
+    }
+
+    m = meta_by_site[site_key]
+    dist_links = []
+    for idx, (href, lbl) in enumerate(m["dist"]):
+        pad = "pr-3" if idx == 0 else ("pl-3" if idx == len(m["dist"]) - 1 else "px-3")
+        dist_links.append(f'<a href="{href}" class="{pad} hover:text-zinc-950">{lbl}</a>')
+
+    cols_html = []
+    for col_title, links in m["cols"]:
+        items_html = "".join(
+            f'<a href="{href}" class="block text-zinc-500 hover:text-zinc-950">{lbl}{badge}</a>'
+            for href, lbl, badge in links
+        )
+        cols_html.append(
+            '<div class="space-y-2.5">\n'
+            f'  <h3 class="text-sm font-medium text-zinc-950 mb-3">{col_title}</h3>\n'
+            f"  {items_html}\n"
+            "</div>"
+        )
 
     return f"""
 <div class="px-auto">
@@ -933,50 +1336,19 @@ def build_footer(site_key: str) -> str:
           </a>
           <p class="mt-3 max-w-sm text-sm text-zinc-500 leading-relaxed">{desc}</p>
           <div class="mt-4 inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-slate-50 px-3 py-1 text-xs text-zinc-600">
-            <span>0.5B–1.7T Models</span><span class="text-zinc-300">·</span><span>Linux · Win · Mac</span><span class="text-zinc-300">·</span><span>Zero-Ops SSH</span>
+            {m["pill"]}
           </div>
         </div>
         <div class="text-left md:text-right">
           <span class="block text-xs font-semibold uppercase tracking-wider text-zinc-900">Official Distribution</span>
           <div class="mt-3 inline-flex flex-wrap items-center divide-x divide-zinc-200 text-sm text-zinc-600">
-            <a href="{MS_STORE_URL}" class="pr-3 hover:text-zinc-950">Microsoft Store</a>
-            <a href="{VSCODE_MARKETPLACE_URL}" class="px-3 hover:text-zinc-950">VS Code Marketplace</a>
-            <a href="https://tuxnestssh.pages.dev/" class="px-3 hover:text-zinc-950">TuxNest SSH</a>
-            <a href="{INTRO_VIDEO_URL}" class="pl-3 hover:text-zinc-950">Product Demo</a>
+            {"".join(dist_links)}
           </div>
         </div>
       </div>
 
       <div class="mt-12 grid grid-cols-2 gap-8 border-t border-zinc-200 pt-12 pb-12 sm:grid-cols-4 text-sm">
-        <div class="space-y-2.5">
-          <h3 class="text-sm font-medium text-zinc-950 mb-3">Product Suite</h3>
-          <a href="https://tuxnest.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest Ecosystem</a>
-          <a href="https://tuxnestdesktop.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest Desktop</a>
-          <a href="https://tuxnestforvscode.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest for VS Code</a>
-          <a href="https://tuxnestssh.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest SSH{new_badge_with_ticks("NEW")}</a>
-          <a href="https://tuxnestlinux.pages.dev/" class="block text-zinc-500 hover:text-zinc-950">TuxNest Linux{new_badge_with_ticks("NEXT")}</a>
-        </div>
-        <div class="space-y-2.5">
-          <h3 class="text-sm font-medium text-zinc-950 mb-3">Architecture &amp; GPU</h3>
-          <a href="https://tuxnestdesktop.pages.dev/gpu-utilization/" class="block text-zinc-500 hover:text-zinc-950">Desktop GPU Utilization</a>
-          <a href="https://tuxnestssh.pages.dev/gpu-sizing/" class="block text-zinc-500 hover:text-zinc-950">0.5B–1.7T Sizing Matrix</a>
-          <a href="https://tuxnestssh.pages.dev/startups/" class="block text-zinc-500 hover:text-zinc-950">Startup Cost Reduction</a>
-          <a href="https://tuxnestforvscode.pages.dev/docs/agent/" class="block text-zinc-500 hover:text-zinc-950">Ask · Plan · Agent</a>
-        </div>
-        <div class="space-y-2.5">
-          <h3 class="text-sm font-medium text-zinc-950 mb-3">Documentation</h3>
-          <a href="https://tuxnestforvscode.pages.dev/docs/getting-started/" class="block text-zinc-500 hover:text-zinc-950">Getting Started</a>
-          <a href="https://tuxnestforvscode.pages.dev/documentation/" class="block text-zinc-500 hover:text-zinc-950">VS Code Docs</a>
-          <a href="https://tuxnestdesktop.pages.dev/guides/" class="block text-zinc-500 hover:text-zinc-950">Desktop Guides</a>
-          <a href="https://tuxnest.pages.dev/roadmap/" class="block text-zinc-500 hover:text-zinc-950">Product Roadmap</a>
-        </div>
-        <div class="space-y-2.5">
-          <h3 class="text-sm font-medium text-zinc-950 mb-3">Trust &amp; Governance</h3>
-          <a href="https://tuxnest.pages.dev/privacy/" class="block text-zinc-500 hover:text-zinc-950">Privacy &amp; Data Control</a>
-          <a href="https://tuxnest.pages.dev/legal/" class="block text-zinc-500 hover:text-zinc-950">Licensing &amp; Legal</a>
-          <a href="/llms.txt" class="block text-zinc-500 hover:text-zinc-950">AI Reference (llms.txt)</a>
-          <a href="/sitemap.xml" class="block text-zinc-500 hover:text-zinc-950">XML Sitemap</a>
-        </div>
+        {"".join(cols_html)}
       </div>
     </div>
 
@@ -997,6 +1369,7 @@ def build_404_page(site_key: str) -> str:
         "tuxnestdesktop": "TuxNest Desktop",
         "tuxnestforvscode": "TuxNest for VS Code",
         "tuxnestssh": "TuxNest SSH",
+        "tuxnestlinux": "TuxNest Linux",
     }
     name = site_names.get(site_key, "TuxNest")
     return f"""<!doctype html>

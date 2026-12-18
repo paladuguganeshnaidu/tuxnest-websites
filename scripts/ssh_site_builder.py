@@ -79,9 +79,6 @@ def _render_ssh_shell(
                 "logo": org_logo,
                 "sameAs": [
                     "https://tuxnest.pages.dev/",
-                    "https://tuxnestdesktop.pages.dev/",
-                    "https://tuxnestforvscode.pages.dev/",
-                    "https://tuxnestlinux.pages.dev/",
                     "https://tuxnestssh.pages.dev/",
                 ],
             },
@@ -120,7 +117,7 @@ def _render_ssh_shell(
     }
 
     extra_ld = ""
-    if include_home_ld:
+    if include_home_ld and rel != "index.html":
         faq_obj = {
             "@context": "https://schema.org",
             "@type": "FAQPage",
@@ -130,24 +127,10 @@ def _render_ssh_shell(
                     "name": q,
                     "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)},
                 }
-                for q, a in get_enterprise_faq_items()
+                for q, a in get_enterprise_faq_items("tuxnestssh")
             ],
         }
-        video_obj = {
-            "@context": "https://schema.org",
-            "@type": "VideoObject",
-            "name": f"{title} — Working Demo & Intro",
-            "description": desc,
-            "thumbnailUrl": [f"{SSH_ORIGIN}/assets/media/tuxnest-social.jpg"],
-            "uploadDate": "2026-11-17T00:00:00+05:30",
-            "embedUrl": INTRO_VIDEO_EMBED,
-            "contentUrl": INTRO_VIDEO_URL,
-            "publisher": {"@type": "Organization", "name": "TuxNest", "url": "https://tuxnest.pages.dev/", "logo": org_logo},
-        }
-        extra_ld = (
-            f'\n<script type="application/ld+json">{json.dumps(faq_obj, ensure_ascii=False)}</script>'
-            f'\n<script type="application/ld+json">{json.dumps(video_obj, ensure_ascii=False)}</script>'
-        )
+        extra_ld = f'\n<script type="application/ld+json">{json.dumps(faq_obj, ensure_ascii=False)}</script>'
 
     return f"""<!doctype html>
 <html lang="en">
@@ -212,20 +195,20 @@ def _subpage_hero(eyebrow: str, h1_text: str, lede: str) -> str:
 def build_desktop_gpu_utilization_page(orig_desktop_index_html: str) -> str:
     """Build dedicated TuxNest Desktop GPU Utilization & Reasoning page matched to PrebuiltUI."""
     title = "TuxNest Desktop GPU Utilization &amp; LLM Sizing Matrix | 0.5B–1.7T"
-    desc = "Run dedicated local reasoning and achieve full GPU &amp; LLM utilization in TuxNest Desktop—covering laptop-optimized 0.5B–14B models, 24GB–48GB workstations, MoE clusters, and TuxNest SSH cross-platform bridging."
+    desc = "Run dedicated local reasoning and achieve full GPU &amp; LLM utilization in TuxNest Desktop—covering laptop-optimized 0.5B–14B models, 24GB–48GB workstations, and multi-GPU capacity layouts."
     canonical = "https://tuxnestdesktop.pages.dev/gpu-utilization/"
 
     body = (
         _subpage_hero(
             "TUXNEST DESKTOP · DEDICATED REASONING & FULL GPU UTILIZATION",
             "Dedicated Reasoning &amp; Full GPU Utilization.",
-            "Applications inside TuxNest Desktop run dedicated multi-step reasoning pipelines with full GPU and unified-memory utilization—matched cleanly to your laptop, workstation, or TuxNest SSH cluster from 0.5B up to 1.7T MoE.",
+            "Applications inside TuxNest Desktop run dedicated multi-step reasoning pipelines with full GPU and unified-memory utilization—matched cleanly to your Windows laptop, workstation, or owned GPU hardware from 0.5B up to 1.7T MoE.",
         )
         + rail_spacer()
         + build_gpu_utilization_and_matrix_section(is_desktop_page=True)
         + rail_spacer()
         + build_interactive_showcase("tuxnestdesktop")
-        + build_prebuilt_faq_section("Desktop GPU &amp; LLM Sizing FAQ", get_enterprise_faq_items())
+        + build_prebuilt_faq_section("Desktop GPU &amp; LLM Sizing FAQ", get_enterprise_faq_items("tuxnestdesktop"))
         + build_dashed_cta("tuxnestdesktop")
     )
 
@@ -250,7 +233,7 @@ def build_desktop_gpu_utilization_page(orig_desktop_index_html: str) -> str:
                         "name": q,
                         "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)},
                     }
-                    for q, a in get_enterprise_faq_items()
+                    for q, a in get_enterprise_faq_items("tuxnestdesktop")
                 ],
             },
         ],
@@ -338,16 +321,16 @@ def build_ssh_site(root: Path, font_files: list[Path], ui_js_src: Path, css_src:
     # Pages
     home_body = (
         build_prebuilt_hero("tuxnestssh")
-        + build_marquee_bar()
+        + build_marquee_bar("tuxnestssh")
         + rail_spacer()
         + build_ecosystem_logos_grid("tuxnestssh")
         + rail_spacer()
         + build_gpu_utilization_and_matrix_section(is_desktop_page=False)
         + rail_spacer()
-        + build_video_showcase()
+        + build_video_showcase("tuxnestssh")
         + rail_spacer()
         + build_interactive_showcase("tuxnestssh")
-        + build_prebuilt_faq_section("Frequently Asked Questions", get_enterprise_faq_items())
+        + build_prebuilt_faq_section("Frequently Asked Questions", get_enterprise_faq_items("tuxnestssh"))
         + build_dashed_cta("tuxnestssh")
     )
 
@@ -371,7 +354,7 @@ def build_ssh_site(root: Path, font_files: list[Path], ui_js_src: Path, css_src:
         + rail_spacer()
         + '<div class="px-auto"><section class="mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white grid grid-cols-1 md:grid-cols-3 border-l border-zinc-200">'
         '<div class="border-r border-b border-zinc-200 p-6 sm:p-8"><span class="text-xs font-semibold text-indigo-700">01 · ZERO CLI COMPLEXITY</span><h2 class="mt-2 font-urbanist text-xl font-semibold text-zinc-950">Visual Tunnel Provisioning</h2><p class="mt-2 text-sm text-zinc-600">Generate verified SSH keys, map remote inference ports safely, and inspect active GPUs without touching raw config files.</p></div>'
-        '<div class="border-r border-b border-zinc-200 p-6 sm:p-8"><span class="text-xs font-semibold text-indigo-700">02 · CAPACITY AUTO-MATCH</span><h2 class="mt-2 font-urbanist text-xl font-semibold text-zinc-950">Smart Model Selection</h2><p class="mt-2 text-sm text-zinc-600">Enter your available VRAM or select your laptop/server preset—TuxNest recommends the highest-accuracy model architecture that fits cleanly.</p></div>'
+        '<div class="border-r border-b border-zinc-200 p-6 sm:p-8"><span class="text-xs font-semibold text-indigo-700">02 · CAPACITY AUTO-MATCH</span><h2 class="mt-2 font-urbanist text-xl font-semibold text-zinc-950">Smart Model Selection</h2><p class="mt-2 text-sm text-zinc-600">Enter your available VRAM or select your laptop/server preset—TuxNest SSH recommends the highest-accuracy model architecture that fits cleanly.</p></div>'
         '<div class="border-r border-b border-zinc-200 p-6 sm:p-8"><span class="text-xs font-semibold text-indigo-700">03 · PREDICTABLE COSTS</span><h2 class="mt-2 font-urbanist text-xl font-semibold text-zinc-950">Eliminate Token Bills</h2><p class="mt-2 text-sm text-zinc-600">Replace unpredictable per-token cloud SaaS billing with full utilization of your own workstations, startup credits, or dedicated servers.</p></div>'
         "</section></div>"
         + rail_spacer()
@@ -387,8 +370,8 @@ def build_ssh_site(root: Path, font_files: list[Path], ui_js_src: Path, css_src:
         )
         + rail_spacer()
         + '<div class="px-auto"><section class="mx-auto max-w-7xl border-x border-b border-zinc-200 bg-white grid grid-cols-1 md:grid-cols-3 border-l border-zinc-200">'
-        '<div class="border-r border-b border-zinc-200 p-6 sm:p-8"><span class="text-xs font-semibold text-indigo-700">LINUX WORKSTATIONS</span><h2 class="mt-2 font-urbanist text-xl font-semibold text-zinc-950">Ubuntu · Debian · Fedora · Arch</h2><p class="mt-2 text-sm text-zinc-600">Guided SSH host keys, systemd-friendly Ollama/vLLM endpoints, and direct pairs with TuxNest Linux.</p></div>'
-        '<div class="border-r border-b border-zinc-200 p-6 sm:p-8"><span class="text-xs font-semibold text-indigo-700">WINDOWS 10 &amp; 11</span><h2 class="mt-2 font-urbanist text-xl font-semibold text-zinc-950">Built Alongside TuxNest Desktop</h2><p class="mt-2 text-sm text-zinc-600">Zero-code Windows bridge connecting TuxNest Desktop and VS Code directly to Linux GPU boxes.</p></div>'
+        '<div class="border-r border-b border-zinc-200 p-6 sm:p-8"><span class="text-xs font-semibold text-indigo-700">LINUX WORKSTATIONS</span><h2 class="mt-2 font-urbanist text-xl font-semibold text-zinc-950">Ubuntu · Debian · Fedora · Arch</h2><p class="mt-2 text-sm text-zinc-600">Guided SSH host keys, systemd-ready Ollama/vLLM endpoints, and clean multi-GPU cluster forwarding.</p></div>'
+        '<div class="border-r border-b border-zinc-200 p-6 sm:p-8"><span class="text-xs font-semibold text-indigo-700">WINDOWS 10 &amp; 11</span><h2 class="mt-2 font-urbanist text-xl font-semibold text-zinc-950">Zero-Code Graphical Bridge</h2><p class="mt-2 text-sm text-zinc-600">Visual key management and local loopback mapping connecting Windows laptops directly to Linux GPU nodes.</p></div>'
         '<div class="border-r border-b border-zinc-200 p-6 sm:p-8"><span class="text-xs font-semibold text-indigo-700">MACOS · APPLE SILICON</span><h2 class="mt-2 font-urbanist text-xl font-semibold text-zinc-950">Unified Memory + Remote GPU</h2><p class="mt-2 text-sm text-zinc-600">Leverage unified memory locally on MacBooks or offload heavy 70B–1.7T MoE runs over SSH seamlessly.</p></div>'
         "</section></div>"
         + rail_spacer()
@@ -405,7 +388,7 @@ def build_ssh_site(root: Path, font_files: list[Path], ui_js_src: Path, css_src:
         + rail_spacer()
         + build_interactive_showcase("tuxnestssh")
         + rail_spacer()
-        + build_video_showcase()
+        + build_video_showcase("tuxnestssh")
         + build_dashed_cta("tuxnestssh")
     )
 
@@ -415,7 +398,7 @@ def build_ssh_site(root: Path, font_files: list[Path], ui_js_src: Path, css_src:
             "Architecture, Hardware Sizing &amp; Startup Deployment FAQ.",
             "Answers on laptop optimization, 0.5B–1.7T GPU capacity selection, Linux/Windows/macOS UI workflows, and security boundaries.",
         )
-        + build_prebuilt_faq_section("TuxNest SSH Questions", get_enterprise_faq_items())
+        + build_prebuilt_faq_section("TuxNest SSH Questions", get_enterprise_faq_items("tuxnestssh"))
         + build_dashed_cta("tuxnestssh")
     )
 
