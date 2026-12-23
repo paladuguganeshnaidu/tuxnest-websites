@@ -1,6 +1,6 @@
 # TuxNest websites
 
-Production source for the three TuxNest websites, owned by **paladuguganeshnaidu**.
+Production source for the TuxNest websites, owned by **paladuguganeshnaidu**.
 
 | Source directory | Existing Cloudflare Pages project | Live URL |
 | --- | --- | --- |
@@ -9,6 +9,12 @@ Production source for the three TuxNest websites, owned by **paladuguganeshnaidu
 | `sites/tuxnestforvscode` | `tuxnestforvscode` | https://tuxnestforvscode.pages.dev/ |
 
 Each directory is a complete static deployment including HTML, CSS, JavaScript, original media, crawler references, public IndexNow verification files, response headers and applicable redirects. No build step is required.
+
+## UI/UX reference preview
+
+The independent [UI/UX preview](ui-ux-preview/README.md) contains 14 frontend-only demo routes, a central dashboard, comparison views and six responsive viewport selectors. It does not call any real model, execute commands, connect accounts or replace a production website. Its source, validation evidence and known limitations are kept together at the repository root.
+
+Production source remains in `sites/`; the existing deployment workflow continues to handle the configured production projects. Changes to the preview folder are independent of production site files.
 
 ## Edit and publish
 
