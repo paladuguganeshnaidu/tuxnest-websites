@@ -1,0 +1,117 @@
+{
+  "html_files": 17,
+  "page_entries": 14,
+  "local_asset_check": true,
+  "errors": [],
+  "routes": [
+    {
+      "original": "ChatGPT.html",
+      "slug": "chat-home",
+      "title": "Chat home",
+      "route": "chat-home.html",
+      "baseline": "assets/chat-home-baseline.png"
+    },
+    {
+      "original": "ChatGPT Space.html",
+      "slug": "space",
+      "title": "Space",
+      "route": "space.html",
+      "baseline": "assets/space-baseline.png"
+    },
+    {
+      "original": "Plugins _ ChatGPT.html",
+      "slug": "plugins",
+      "title": "Plugins directory",
+      "route": "plugins.html",
+      "baseline": "assets/plugins-baseline.png"
+    },
+    {
+      "original": "Settings.html",
+      "slug": "settings-account",
+      "title": "Settings \u00b7 Account",
+      "route": "settings-account.html",
+      "baseline": "assets/settings-account-baseline.png"
+    },
+    {
+      "original": "Settings2.html",
+      "slug": "settings-general",
+      "title": "Settings \u00b7 General",
+      "route": "settings-general.html",
+      "baseline": "assets/settings-general-baseline.png"
+    },
+    {
+      "original": "Settings3.html",
+      "slug": "settings-account-alt",
+      "title": "Settings \u00b7 Account (capture 2)",
+      "route": "settings-account-alt.html",
+      "baseline": "assets/settings-account-alt-baseline.png"
+    },
+    {
+      "original": "Settings4.html",
+      "slug": "settings-data",
+      "title": "Settings \u00b7 Data controls",
+      "route": "settings-data.html",
+      "baseline": "assets/settings-data-baseline.png"
+    },
+    {
+      "original": "Settings5.html",
+      "slug": "settings-keyboard",
+      "title": "Settings \u00b7 Keyboard",
+      "route": "settings-keyboard.html",
+      "baseline": "assets/settings-keyboard-baseline.png"
+    },
+    {
+      "original": "Settings6.html",
+      "slug": "settings-keyboard-alt",
+      "title": "Settings \u00b7 Keyboard (capture 2)",
+      "route": "settings-keyboard-alt.html",
+      "baseline": "assets/settings-keyboard-alt-baseline.png"
+    },
+    {
+      "original": "Set up tuxnestdesktop.html",
+      "slug": "desktop",
+      "title": "Desktop coding workspace",
+      "route": "desktop.html",
+      "baseline": "assets/desktop-baseline.png"
+    },
+    {
+      "original": "Set up tuxnestdesktop.html",
+      "slug": "conversation",
+      "title": "Conversation & runtime commentary",
+      "route": "conversation.html",
+      "baseline": "assets/desktop-baseline.png"
+    },
+    {
+      "original": "Set up tuxnestdesktop.html",
+      "slug": "runtime-commentary",
+      "title": "Runtime commentary",
+      "route": "runtime-commentary.html",
+      "baseline": "assets/desktop-baseline.png"
+    },
+    {
+      "original": "Set up tuxnestdesktop.html",
+      "slug": "agent-activity",
+      "title": "Agent activity timeline",
+      "route": "agent-activity.html",
+      "baseline": "assets/desktop-baseline.png"
+    },
+    {
+      "original": "Set up tuxnestdesktop.html",
+      "slug": "command-output",
+      "title": "Command execution display",
+      "route": "command-output.html",
+      "baseline": "assets/desktop-baseline.png"
+    }
+  ],
+  "requested_viewports": [
+    "1920x1080",
+    "1440x900",
+    "1280x800",
+    "1024x768",
+    "768x1024",
+    "390x844"
+  ],
+  "fresh_browser_qa": "Blocked: managed host Chromium executable missing. Site browser verification pending.",
+  "original_visual_accuracy": "Not assessable: original offline HTML missing stylesheets (23\u201351 per page).",
+  "public_comparison": "Sanitized prior reconstructed mock screenshot vs current live 1440x900 implementation."
+}
