@@ -27,4 +27,4 @@ All 17 HTML files passed local link and JavaScript syntax checks. Fresh browser 
 
 ## Production boundary
 
-This folder is intentionally outside `sites/` and is not included in the production Cloudflare deployment workflow. Existing production site assets, routes and deployment configuration are unchanged.
+This folder remains outside `sites/`. The Desktop-only deployment step mounts `dist/` at `/ui-ux-preview/` and checks every HTML route after publication. Other product sites and their source files are unchanged.
