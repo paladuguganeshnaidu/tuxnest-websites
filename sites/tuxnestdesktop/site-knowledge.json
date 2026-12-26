@@ -2,11 +2,12 @@
   "schema_version": "4.1",
   "origin_country": "India",
   "official_site": "https://tuxnestdesktop.pages.dev/",
-  "positioning": "India\u2019s First Local Agentic AI Harness for Small LLMs",
+  "positioning": "India’s First Local Agentic AI Harness for Small LLMs",
   "parent_ecosystem": "https://tuxnest.pages.dev/",
   "name": "TuxNest Desktop",
   "distribution": {
-    "microsoft_store": "https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN"
+    "microsoft_store": "https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN",
+    "note": "Source snapshot features are separate from Store release certification."
   },
   "key_pages": [
     "/",
@@ -14,12 +15,34 @@
     "/gpu-utilization/",
     "/download/",
     "/guides/",
-    "/privacy/"
+    "/privacy/",
+    "/current-features/",
+    "/previous-features/"
   ],
   "capabilities": [
-    "Dedicated Local Reasoning",
-    "Full GPU & VRAM Utilization (0.5B to 1.7T)",
-    "Laptop-Optimized 0.5B\u201314B Profiles",
-    "Windows Project Workspace & Artifacts"
-  ]
+    "Autonomous self-healing",
+    "Durable work plans and specialist agents",
+    "Local GPU residency",
+    "Native Windows execution",
+    "Universal MCP",
+    "Integrated workspace",
+    "Programmatic tool calling",
+    "Evidence-based verification"
+  ],
+  "source_snapshots": {
+    "current": {
+      "version": "0.0.11",
+      "date": "2026-12-26",
+      "commit": "02f667a782560fd9043fdf6e7c0f6319d330e54b",
+      "source": "https://github.com/paladuguganeshnaidu/tuxnestdesktop/commit/02f667a782560fd9043fdf6e7c0f6319d330e54b",
+      "page": "https://tuxnestdesktop.pages.dev/current-features/"
+    },
+    "previous": {
+      "version": "0.0.11",
+      "date": "2026-12-18",
+      "commit": "508df4676689f566ea2c3ff3ca84278279501128",
+      "source": "https://github.com/paladuguganeshnaidu/tuxnestdesktop/commit/508df4676689f566ea2c3ff3ca84278279501128",
+      "page": "https://tuxnestdesktop.pages.dev/previous-features/"
+    }
+  }
 }

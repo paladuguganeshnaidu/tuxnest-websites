@@ -1,11 +1,32 @@
-# TuxNest Desktop — India’s First Local Agentic AI Harness for Small LLMs
+# TuxNest Desktop — local-first Windows AI workspace
 
-Official Site: https://tuxnestdesktop.pages.dev/
-GPU Utilization & 0.5B–1.7T Matrix: https://tuxnestdesktop.pages.dev/gpu-utilization/
+Official site: https://tuxnestdesktop.pages.dev/
+Current features: https://tuxnestdesktop.pages.dev/current-features/
+Previous features: https://tuxnestdesktop.pages.dev/previous-features/
+GPU matrix: https://tuxnestdesktop.pages.dev/gpu-utilization/
+Download options: https://tuxnestdesktop.pages.dev/download/
 Microsoft Store (India): https://apps.microsoft.com/detail/9mwj3jmm9nhb?hl=en-US&gl=IN
-Parent Ecosystem: https://tuxnest.pages.dev/
+Parent ecosystem: https://tuxnest.pages.dev/
 
-## Product Scope
-- Standalone Windows 10/11 desktop workspace built for zero-code local AI, dedicated reasoning loops, project context, and full GPU/VRAM utilization.
-- Laptop-first execution for 0.5B–14B Small LLMs (2GB–12GB VRAM / 4GB–24GB system RAM) and dedicated workstation GPU scaling up to multi-GPU and MoE architectures.
-- Runs completely offline via loopback Ollama (127.0.0.1) with zero mandatory cloud subscription.
+## Current source snapshot (0.0.11; 2026-12-26)
+Source: https://github.com/paladuguganeshnaidu/tuxnestdesktop/commit/02f667a782560fd9043fdf6e7c0f6319d330e54b
+- Autonomous self-healing: Cloud Allowed mode can research technical errors across sources; Local-Only mode uses offline diagnostic rules. Loop detection and receipts guard repeated failures and unsupported completion claims.
+- Durable work plans and specialist agents: Dependency-ordered work pieces and checkpoints persist in .tuxnest/work-plan.json. Scoped research, analysis, coding and review subagents support multi-stage work; parallelism depends on the selected route.
+- Local GPU residency: Ollama model residency, digest-bound placement caching, VRAM-aware context step-down and full GPU, hybrid or CPU telemetry. Configured SSH inference and provider APIs offer additional compute routes.
+- Native Windows execution: LPAC/AppContainer isolation for supported offline Node.js, Python, PowerShell and CMD tasks. Native desktop and UI Automation hosts support reviewed Windows interaction and hardware telemetry.
+- Universal MCP: Streamable HTTP, SSE and stdio, OAuth with PKCE, API keys, credential storage, @ routing, semantic discovery, bounded read batching and mutation confirmation.
+- Integrated workspace: Personal and Workspace Chat, Side Chat, Space documents, Browser, Terminal, ReSearch papers and Automations in a monochrome light/dark interface.
+- Programmatic tool calling: Sealed JavaScript/TypeScript orchestration, bounded calls, serial writes, schema-preserving compaction and pinned edit snippets.
+- Evidence-based verification: Work-plan checks, actual file and command receipts and bounded recovery support honest completion reports. Qualification depends on hardware, provider and installed build.
+
+## Previous source snapshot (0.0.11; 2026-12-18)
+Source: https://github.com/paladuguganeshnaidu/tuxnestdesktop/commit/508df4676689f566ea2c3ff3ca84278279501128
+- Chat and Work modes: Choose a configured model and reasoning effort, use Chat for conversation or Work/Agent for workspace tasks and enabled tools.
+- Projects and files: Personal conversations, named projects, related project history, scoped folders, reviewable changes and saved artifacts.
+- Workspace panels: Chat, Files, Terminal and Browser views, persistent browser panel, split view on wider windows and recorded command output.
+- Model connections: Local inference and configured model providers; the selected model, provider inventory and permission settings govern tool availability.
+- Plugins and MCP: Account selection, @ picker, tool catalog and input schemas, local MCP servers, hosted connection setup and permission review.
+- Task activity and verification: Recorded actions, command exit status, work summaries, saved diagnostics, results and explicit permission controls.
+
+## Availability
+Source features and Store delivery are separate. Hardware, model, provider, permissions and installed build determine availability. Local-only inference uses compatible local compute; SSH and provider APIs require configured connections.
