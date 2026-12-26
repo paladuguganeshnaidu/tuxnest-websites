@@ -16,11 +16,6 @@ jobs:
       - uses: actions/checkout@v6
       - name: Validate site metadata and assets
         run: python3 scripts/validate_sites.py
-      - name: Validate standalone preview entry points and scripts
-        run: |
-          test -f ui-ux-preview/dist/index.html
-          test -f ui-ux-preview/dist/manifest.js
-          for file in ui-ux-preview/dist/*.js; do node --check "$file"; done
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate
@@ -36,14 +31,6 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: bff080445a634be21049bdf2b88fcff3
     steps:
       - uses: actions/checkout@v6
-      - name: Mount standalone UI/UX preview
-        if: matrix.project == 'tuxnestdesktop'
-        run: |
-          test -f ui-ux-preview/dist/index.html
-          test ! -e sites/tuxnestdesktop/ui-ux-preview
-          mkdir -p sites/tuxnestdesktop/ui-ux-preview
-          cp -a ui-ux-preview/dist/. sites/tuxnestdesktop/ui-ux-preview/
-          printf '\n/ui-ux-preview/*\n  X-Robots-Tag: noindex, nofollow\n' >> sites/tuxnestdesktop/_headers
       - name: Check deployment credential
         env:
           DEPLOY_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -62,17 +49,6 @@ jobs:
       - name: Verify published pages and crawler files
         if: matrix.project != 'tuxnestlinux'
         run: python3 scripts/verify_live.py ${{ matrix.project }}
-      - name: Verify UI/UX preview routes
-        if: matrix.project == 'tuxnestdesktop'
-        run: |
-          base=https://tuxnestdesktop.pages.dev/ui-ux-preview
-          curl --fail --silent --show-error --location --retry 3 "$base/" | grep -F 'TuxNest UI/UX Preview' >/dev/null
-          for file in ui-ux-preview/dist/*.html; do
-            route="$(basename "$file")"
-            expected="$(grep -o '<title>[^<]*</title>' "$file" | head -1)"
-            test -n "$expected"
-            curl --fail --silent --show-error --location --retry 3 "$base/$route" | grep -F "$expected" >/dev/null
-          done
       - name: Verify Linux crawler files and routes
         if: matrix.project == 'tuxnestlinux'
         run: |
