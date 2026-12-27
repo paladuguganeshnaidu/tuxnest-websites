@@ -13,7 +13,16 @@ for site in SITES:
     root = ROOT / 'sites' / site
     origin = f'https://{site}.pages.dev'
     sitemap = ET.parse(root / 'sitemap.xml')
-    listed = {e.text for e in sitemap.findall('.//{*}loc')}
+    urls = [e.text for e in sitemap.findall('.//{*}loc')]
+    listed = set(urls)
+    expected = {origin + '/' + p.relative_to(root).as_posix().removesuffix('index.html') for p in root.rglob('index.html')}
+    if not urls or len(urls) != len(listed) or listed != expected:
+        errors.append(f'{site}: sitemap missing, duplicate or noncanonical routes: {listed ^ expected}')
+    if sitemap.getroot().tag != '{http://www.sitemaps.org/schemas/sitemap/0.9}urlset':
+        errors.append(f'{site}: invalid sitemap namespace')
+    robots = (root / 'robots.txt').read_text()
+    if f'Sitemap: {origin}/sitemap.xml' not in robots:
+        errors.append(f'{site}: missing canonical robots sitemap')
     facts = json.loads((root / 'site-knowledge.json').read_text())
     titles = set()
     for path in root.rglob('*.html'):
@@ -32,6 +41,8 @@ for site in SITES:
             errors.append(f'{path}: expected one H1')
         if f'rel="canonical" href="{canonical}"' not in source:
             errors.append(f'{path}: incorrect canonical')
+        if re.search(r'<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*noindex', source, re.I):
+            errors.append(f'{path}: listed page contains noindex')
         if canonical not in listed:
             errors.append(f'{path}: not in sitemap')
         for block in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', source, re.S):
