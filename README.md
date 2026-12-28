@@ -1,14 +1,27 @@
 # TuxNest websites
 
-Production source for the three TuxNest websites, owned by **paladuguganeshnaidu**.
+Production source for the five TuxNest websites, owned by **paladuguganeshnaidu**.
 
 | Source directory | Existing Cloudflare Pages project | Live URL |
 | --- | --- | --- |
 | `sites/tuxnest` | `tuxnest` | https://tuxnest.pages.dev/ |
 | `sites/tuxnestdesktop` | `tuxnestdesktop` | https://tuxnestdesktop.pages.dev/ |
 | `sites/tuxnestforvscode` | `tuxnestforvscode` | https://tuxnestforvscode.pages.dev/ |
+| `sites/tuxnestssh` | `tuxnestssh` | https://tuxnestssh.pages.dev/ |
+| `sites/tuxnestlinux` | `tuxnestlinux` | https://tuxnestlinux.pages.dev/ |
 
-Each directory is a complete static deployment including HTML, CSS, JavaScript, original media, crawler references, public IndexNow verification files, response headers and applicable redirects. No build step is required.
+Four sites use static folders. Linux serves its HTML, reference files and UI assets from the `FILES` map in `_worker.js`. All outputs are checked in.
+
+## Update the design and search index
+
+Edit `src/styles/experience.css`, `src/js/tuxnest-ui.js` or `src/range.svg`. The small transparent penguin in `src/mascot.webp` comes from the owner's portfolio. Run the following after UI changes and after adding, renaming or retitling pages.
+
+```sh
+python3 scripts/refresh_ui.py
+python3 scripts/validate_sites.py
+```
+
+The refresh command reuses the existing Tailwind layer, updates the presentation assets and derives a local index from each page's title and canonical URL. The search dialog opens from the header or Ctrl/Command + K. Each product starts with its own results. Choose All products to search the full suite. Queries stay in the browser. The older `refactor_ui.py` is a historical content migration that regenerates pages from an earlier commit. Use the refresh command for routine updates.
 
 ## Edit and publish
 
